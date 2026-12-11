@@ -1,7 +1,7 @@
 ---
 name: file-organizer
-description: "Measure, plan, then move: clean up a cluttered folder or a full disk without losing a file. Use when downloads are unsorted, a tree is a mess, storage is short, or old work needs archiving."
-version: 0.1.0
+description: "Clean up a cluttered folder or a full disk without losing a file. Use when downloads are unsorted, a tree is a mess, storage is short, or old work needs archiving."
+version: 0.2.0
 author: Leviath
 license: MIT
 metadata:
@@ -11,46 +11,52 @@ metadata:
 
 # File Organizer
 
-Clean up a folder the way an engineer would: measure, decide, move, log,
-verify. No file leaves the tree without a record that reverses the move.
+Tidy a folder, or a whole disk, without losing anything.
+
+The files decide the plan. Your job is to measure honestly, propose once, and
+leave a way back.
 
 ## When to Use
 
 - A folder is cluttered: Downloads, Desktop, a project root.
-- A disk is low and you need to know what is large.
+- A disk is low and nobody knows what is large.
 - Files are duplicated across folders.
 - Old projects need archiving.
-- A build or cache directory grows without a clear reason.
+- A cache or build tree grows without a clear owner.
 
-## Rules
+## Done When
 
-1. Never delete on your own. Show the file, state the cost, wait for a yes.
-   Archive before delete. A move is reversible; a delete is not.
-2. Measure before you propose. Sizes come from a tool, not a guess.
-3. Every move goes into a CSV log. The log is the undo.
-4. Leave `.git`, `node_modules`, lockfiles, dotfiles, and app state alone
-   unless the user asks for them.
-5. Report bytes freed as measured numbers, and say what did not get freed.
+- Sizes were measured with the same tool and the same path, before and after.
+- The user approved the plan, including what stays.
+- Every move is in one record that can restore the tree.
+- The report gives bytes moved, bytes freed, and what was left alone.
 
-## Step 1 — Measure
+## Boundaries
 
-Prefer `bdu`. It is cross-platform, about 8x faster than `du`, and counts
-hardlinks once, so totals match what is actually on disk.
+A few things are worth fixing in advance. Everything else is judgment.
+
+- **Deletion needs an explicit yes**, duplicates included. File loss is the one
+  outcome here that cannot be undone in place.
+- **Every move stays reversible.** Record it as you make it, not afterwards: a
+  record written at the end is lost with the process.
+- **Stay inside the path the user named.** Moving files to another drive is a
+  separate decision with its own costs.
+- **Leave version control, dependency trees, and app state alone** unless asked:
+  `.git`, `node_modules`, lockfiles, dotfiles, databases.
+
+## Measure
+
+Sizes decide the plan. Measure before proposing, and say which tool produced
+the numbers, because before/after comparisons hold only within one tool.
+
+`bdu` is the default. It counts hardlinks once, does not follow junctions, and
+runs about 8x faster than `du`.
 
 ```powershell
-# Windows
 bdu -d 1 --top 20 $root
 bdu --by-ext --top 20 $root
 bdu --json $root | ConvertFrom-Json | Select-Object total_bytes, file_count, dir_count
 ```
-
-```bash
-# macOS / Linux
-bdu -d 1 --top 20 "$root"
-bdu --by-ext --top 20 "$root"
-```
-
-Install it when missing. Read the install script before you run it.
 
 ```bash
 brew install anomalyco/tap/bdu
@@ -61,34 +67,31 @@ curl -fsSL https://blood-lang.org/install-bdu.sh | sh   # Linux
 irm https://blood-lang.org/install-bdu.ps1 | iex          # Windows
 ```
 
-Fallback without bdu: `du -sh "$root"/* | sort -rh | head -20` on Unix.
-On Windows `Get-ChildItem -Recurse | Measure-Object Length -Sum` works but is
-slow and counts hardlinked content more than once.
+Fallbacks, with their traps:
 
-Write down the baseline: total bytes, file count, top five entries. Step 6
-compares against it.
+- `du -sh "$root"/* | sort -rh | head -20` reads disk blocks, so totals differ
+  from apparent size on sparse or compressed files. `du --apparent-size` gives
+  bytes.
+- `Get-ChildItem -Recurse | Measure-Object Length -Sum` on Windows counts
+  hardlinked content more than once, and it is slow on large trees.
 
-## Step 2 — Classify
+## What To Look At
 
-Group by what the files are, then by what they are for.
+Use the distribution to pick what matters. A group with little space is not
+worth reorganizing.
 
-| Group | Extensions |
-|---|---|
-| Documents | pdf, docx, txt, md, rtf |
-| Images | png, jpg, heic, webp, svg |
-| Video | mp4, mov, mkv, webm |
-| Audio | mp3, wav, flac, m4a |
-| Archives | zip, 7z, tar, gz |
-| Installers | exe, msi, dmg, pkg, appimage |
-| Code | git repos, package.json, pyproject.toml |
-| Scratch | tmp, log, cache, tool output |
+- Extension mix from `--by-ext`: video, installers, and archives usually carry
+  the bytes.
+- Age: exports, old project trees, completed work.
+- Project markers (`.git`, `package.json`, `pyproject.toml`): that folder is a
+  unit, not loose files.
+- Duplicates across sibling folders.
+- Tool output, caches, and build trees that nothing owns.
 
-`bdu --by-ext` gives the real distribution. Use it to pick the groups that
-carry weight. Ignore groups that hold almost no space.
+## Duplicates
 
-## Step 3 — Find duplicates (cheap first)
-
-Do not hash the whole tree. Group by size, then hash only groups of two or more.
+Cheap before expensive: group by size, then hash only groups with two or more
+files.
 
 ```powershell
 Get-ChildItem -LiteralPath $root -Recurse -File -Force |
@@ -102,102 +105,24 @@ find "$root" -type f -printf '%s\t%p\n' | sort -n |
   awk -F'\t' '{c[$1]++; l[$1]=l[$1]"\n"$2} END {for (s in c) if (c[s]>1) print s, l[s]}'
 ```
 
-For each set, show path, size, and modification time. Recommend one keeper:
-the newest copy in the right place, or the one a project references. Wait for
-a yes before removing the rest. If the copies are hardlinks, deleting one frees
-nothing; say so.
+Show each set with path, size, and modification time, and name one keeper: the
+newest copy in the right place, or the one a project references.
 
-## Step 4 — Propose a plan
-
-Present the plan before touching anything. Keep it short.
-
-```markdown
-# Plan for <folder>
-
-## Now
-- 1,240 files, 18.4 GiB
-- 61% video, 22% installers, 9% images
-- 12 duplicate sets, 1.8 GiB
-
-## After
-<folder>/
-├── Documents/
-├── Images/
-├── Video/
-├── Installers/   (deleted after your yes)
-├── Archive/2025/
-└── To-Sort/
-
-## Moves
-- 812 files -> Documents/, Images/, Video/
-- 96 files older than 12 months -> Archive/2025/
-- 12 duplicate sets -> keep one each, delete the rest (1.8 GiB)
-
-## Needs your decision
-- 7 files with no extension
-- 2 folders that look like old project copies
-```
-
-Include what stays and why. A plan with no "keep" list invites accidental
-deletion.
-
-## Step 5 — Execute
-
-Move, then log. Never copy and delete in two steps.
+Hardlinks look like duplicates but free nothing when one link is removed. Check
+before recommending a delete:
 
 ```powershell
-$log = Join-Path $root "_organize-$(Get-Date -Format yyyy-MM-dd).csv"
-$rows = [System.Collections.Generic.List[object]]::new()
-
-function Move-Tracked([string]$from, [string]$to) {
-    $size = (Get-Item -LiteralPath $from).Length
-    if (Test-Path -LiteralPath $to) { $to = "$to (2)$([IO.Path]::GetExtension($from))" }
-    New-Item -ItemType Directory -Force -Path (Split-Path -LiteralPath $to) | Out-Null
-    Move-Item -LiteralPath $from -Destination $to
-    $rows.Add([pscustomobject]@{
-        Time  = (Get-Date).ToString('o')
-        From  = $from
-        To    = $to
-        Bytes = $size
-    })
-}
+Get-ChildItem -LiteralPath $root -Recurse -File -Force | Where-Object LinkType -eq 'HardLink'
 ```
 
-After the last move:
+## Propose and Record
 
-```powershell
-$rows | Export-Csv -LiteralPath $log -NoTypeInformation
-```
+Before moving anything, state: current size, target structure, what moves, what
+stays and why, and what needs the user's decision. A plan with no keep list
+invites accidental deletion.
 
-- Preserve modification times. `Move-Item` and `mv` do; verify on one file
-  after a cross-volume move.
-- Resolve name collisions by adding a suffix. Never overwrite.
-- Handle one group at a time and show the result. Stop on anything unexpected.
-- When unsure, send to the Recycle Bin instead of deleting:
-
-```powershell
-Add-Type -AssemblyName Microsoft.VisualBasic
-[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile(
-    $path, 'OnlyErrorDialogs', 'SendToRecycleBin')
-```
-
-## Step 6 — Verify and report
-
-Measure again with the same tool and the same path. Report real numbers.
-
-```powershell
-$after = bdu --json $root | ConvertFrom-Json
-"before {0:N1} GiB -> after {1:N1} GiB" -f ($before.total_bytes/1GB), ($after.total_bytes/1GB)
-```
-
-Then state:
-
-- Bytes moved and bytes freed. They differ when the target is on another disk.
-- Files kept and the rule that kept them.
-- Anything skipped, with the reason.
-- The log path and the one command that undoes it.
-
-## Undo
+For the record, one CSV next to the tree is enough: time, source, target, bytes.
+Write a row as each move completes. Restoring is that file read backwards.
 
 ```powershell
 Import-Csv -LiteralPath $log | Sort-Object Time -Descending | ForEach-Object {
@@ -208,15 +133,22 @@ Import-Csv -LiteralPath $log | Sort-Object Time -Descending | ForEach-Object {
 }
 ```
 
-Moves back are safe only while the log exists. Keep it until the user says the
-result is good.
+When the target is on another volume, bytes moved is not bytes freed. Report
+both.
 
-## Platform notes
+## Platform Notes
 
-- **Windows**: `Move-Item` keeps timestamps. Cross-volume moves copy and delete
-  the source. Neither follows junctions, so a junction target is not counted
+- Windows: `Move-Item` keeps timestamps; a cross-volume move copies and deletes.
+  Neither `Move-Item` nor `bdu` follows junctions, so targets are not counted
   twice.
-- **macOS / Linux**: `mv` keeps timestamps. Use `trash` or a staging folder
-  before any delete.
-- **Network and removable paths**: measure them, but expect slower scans and
-  stale caches. Recheck a subfolder before you trust a total.
+- Unsure about a delete? Send to the Recycle Bin instead:
+
+```powershell
+Add-Type -AssemblyName Microsoft.VisualBasic
+[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($path, 'OnlyErrorDialogs', 'SendToRecycleBin')
+```
+
+- macOS / Linux: `mv` keeps timestamps; `trash` or a staging folder is safer
+  than `rm`.
+- Network and removable paths scan slower and cache stale. Recheck a subfolder
+  before trusting a total.
