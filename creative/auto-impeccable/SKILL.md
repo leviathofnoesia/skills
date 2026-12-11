@@ -41,20 +41,12 @@ feeds the decision rules with concrete signals instead of vibes.
 
 ## Setup
 
-1. **Resolve impeccable's base dir once** and reuse the resolved path (below,
-   `<imp>`). Try, in order:
-   - `skill_view(name='impeccable')` — resolves when the harness loader sees it;
-   - filesystem discovery in the harness's skill trees:
-     ```bash
-     ls -d "$HOME/AppData/Local/hermes/skills/creative/impeccable" \
-            "$HOME/AppData/Local/hermes/profiles/"*/skills/creative/impeccable \
-            "$HOME/.hermes/skills/creative/impeccable" \
-            "$HOME/.claude/skills/impeccable" 2>/dev/null
-     ```
-     (Windows Hermes home is `AppData\Local\hermes`; macOS/Linux is
-     `~/.hermes`. Check the `hermes-agent` skill if unsure.)
-   - If neither finds it, stop and tell the user impeccable is not installed
-     in any skill tree this machine loads.
+1. **Resolve impeccable's base dir once** and reuse it (below, `<imp>`): the
+   directory holding the impeccable SKILL.md your harness loaded. If it isn't
+   loaded, look in the harness's skill folders (for example
+   `~/.claude/skills/impeccable`, `~/.agents/skills/impeccable`, or a plugin
+   cache). If you can't find it, stop and tell the user impeccable is not
+   installed where this harness loads skills.
 2. Run `node <imp>/scripts/context.mjs` once, with `--target <path>` when a
    source file or route is known. Keep cwd at the user's project. Follow its
    directives (`MODE`, `PLATFORM`, `NO_PRODUCT_MD`, `CONTEXT_STALE`) — report
@@ -218,31 +210,17 @@ one verb per button, sentence case, no exclamation points.
 ### Phase 5 — Iterate (optional)
 Only if the dev server with HMR is running — or the target is a
 browser-accessible static HTML file — AND the user wants visual variants:
-`live` for in-browser alternatives. Web-only — skip on
-`ios`/`android`/`adaptive` platforms. **Completion: user accepted or
+`live` for in-browser alternatives. `live` and the detector are web-only —
+skip them on `ios`/`android`/`adaptive` platforms. **Completion: user accepted or
 discarded variants; tour ends.**
 
-## Decision Rules (finding → command)
+## Tell → command
 
-| Finding / signal | Command |
+The command table above maps general findings. Tells from the sweep map like
+this:
+
+| Tell | Command |
 |---|---|
-| P0/P1 functional, a11y, broken path | `clarify` / `adapt` / `optimize` / `harden` |
-| Missing loading/empty/error/success/disabled states | `harden` / `onboard` |
-| Bland, generic, "safe", low specificity | `bolder` (then `colorize` if palette is gray) |
-| Too loud, overwhelming, garish | `quieter` |
-| Cluttered, cognitive overload, too many options | `distill` |
-| Type hierarchy, measure, font choices | `typeset` |
-| Spacing, rhythm, grid, alignment | `layout` |
-| Flat/gray palette | `colorize` |
-| No motion or scattered motion | `animate` (one authored moment, not many) |
-| Functional but joyless | `delight` |
-| Slow, janky, big bundle | `optimize` |
-| Confusing copy, jargon, bad errors | `clarify` |
-| Breakpoints, touch targets, cross-device | `adapt` |
-| System drift, repeated patterns | `extract` |
-| Onboarding/empty-state/activation gaps | `onboard` |
-| Final pass / pre-ship | `polish` |
-| Visual alternatives in browser | `live` (dev server with HMR or static HTML target; web-only) |
 | Tell: tech gradient / generic tech hue (`#6366F1`) | `colorize` (OKLCH-first, 60-30-10, never default indigo) |
 | Tell: feature tile grid / center stack | `layout` (name the job first; one focal point leads) |
 | Tell: icon topper / stat monument | `distill` / `polish` |
@@ -252,39 +230,8 @@ discarded variants; tour ends.**
 | Tell: accent rail | `extract` / `polish` |
 | Tell clustering (3+ in one viewport) | direction question → `layout` / `distill` / `bolder` |
 
-## Common Pitfalls
+## Report
 
-1. **Running a command without loading its reference.** Every executed command
-   must follow impeccable's own playbook (e.g. critique's dual-agent rule,
-   polish's triage order). The tour sequences; impeccable executes.
-2. **Open-ended self-QA.** The whole point of the bounded rule is to stop.
-   One batched inspection round, one fix batch, one confirmation round.
-3. **Critique without sub-agent separation.** Assessments A and B must be
-   isolated; a silent single-context critique is a failed critique. Emit the
-   degraded banner if you had to fall back.
-4. **Repairing drift as a side effect.** `CONTEXT_STALE` is reported, not
-   acted on, unless the user asks.
-5. **`live` and `detect` on native platforms.** They're web-only; skip on
-   `ios`/`android`/`adaptive`.
-6. **Running `craft`.** It's a deprecated alias; route new-work through
-   `shape` / new-work flow.
-7. **Refining past the direction problem.** If two rounds don't move the
-   score, the issue is direction, not polish — stop and ask the user, don't
-   keep polishing the wrong world.
-8. **Forgetting the tour is a loop, not a checklist.** Only run commands the
-   signals justify; never run all 23 for the sake of completeness.
-9. **Treating a clustered-tell identity failure as a polish backlog.** 3+ tells
-   in one viewport (gradient hero + three equal tiles + centered stack) is a
-   direction problem, not a patch queue — run `layout` / `distill` / `bolder`
-   after naming the job and surface the direction question to the user.
-
-## Verification Checklist
-
-- [ ] `context.mjs` ran once; `MODE`/`PLATFORM`/`NO_PRODUCT_MD` directives followed
-- [ ] Phase 1 artifacts present: PRODUCT.md, DESIGN.md (or user declined)
-- [ ] Baseline critique ran dual-agent (A: design review · B: detector); snapshot persisted, or skip-persistence reason recorded for a null-slug target; trend readable when persisted
-- [ ] Tell sweep scored at baseline (backward: 10/10 = clean) with file:line evidence recorded in the report
-- [ ] Each Phase 3 command followed its impeccable reference and loaded `craft-floor.md` before UI edits
-- [ ] Refine loop exited on a real condition: bar met, flat-for-2, budget spent, or user direction
-- [ ] Final `polish` done with one batched verification round; source diff clean
-- [ ] Tour report delivered: commands run, score trend with denominators (e.g. 24/40 → 30/40), remaining gaps, next-step suggestion
+End the tour with: the commands run and why, the score trend with denominators
+(e.g. 24/40 → 30/40) and the tell score, the exit condition that ended the
+loop, the remaining gaps, and a suggested next step.

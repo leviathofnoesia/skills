@@ -48,5 +48,3 @@ must be made.
 - **Acceptance criteria** — every task has measurable acceptance criteria.
 - **Scope boundaries** — every task defines what is NOT included.
 - **Dependency clarity** — every dependent task specifies prerequisites.
-
-Remember: systematic QA prevents wasted effort and implementation failures.

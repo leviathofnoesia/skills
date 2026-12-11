@@ -15,8 +15,7 @@ metadata:
 Upgrade a raw user brief/prompt into a build-grade prompt (spec) using the
 kraken-gauntlet-loop quality loop composed with kraken-cartographer planning.
 The artifact under iteration is the PROMPT itself; the bar is buildability
-(completeness, specificity, executability, coherence, low ambiguity). Proven
-on the Solar Glide → "Solar Glide: Aurora" 404-minigame prompt (2026-08-14).
+(completeness, specificity, executability, coherence, low ambiguity).
 
 ## When to Use
 - User asks to "upgrade/overhaul this prompt", "make this brief build-ready",
@@ -59,18 +58,16 @@ axes, verified code facts, instructions to return axes+scores, builder
 questions, and THE SINGLE BIGGEST GAP + concrete fix. Require it to verify
 grounding claims against the real tree.
 
-### 5. Phase 4 Arithmetic Pass (MANDATORY, before/after every rebuild)
-Recompute every claim from the constants table yourself:
-- Reachability: can the player actually reach the new layer (equilibrium math
-  vs engine constants — e.g. thermal equilibrium vs ceiling sink)?
-- Economy: do earn rates and costs support the stated pacing promises (first
-  upgrade by run N, meta goal by run M)? Sum every cost column.
-- Time: does the run length match the intended cadence (flight time =
-  distance / speed, not vibes)?
-- Cross-check prose against the table after ANY constant change — stale prose
-  numbers are the #1 source of "tie" verdicts.
-Pitfall: a critic's suggested numbers may themselves be unverified (e.g. a
-30km gate at 5.4 u/s = 92 min of flight) — re-derive, don't copy.
+### 5. Phase 4 Arithmetic Pass (before and after every rebuild)
+Recompute every numeric promise in the spec from its constants table, in code
+where you can. For a game brief, for example:
+- Reachability: can the player reach the new state given the engine constants?
+- Economy: do earn rates and costs support the stated pacing (first upgrade by
+  run N)? Sum every cost column.
+- Time: does run length follow from distance / speed?
+After any constant change, cross-check the prose against the table; stale prose
+numbers are the most common cause of "tie" verdicts. A critic's suggested
+numbers can be wrong too: re-derive them, don't copy them.
 
 ### 6. Rebuild → Confirm
 Apply the critic's fix verbatim + your Phase 4 corrections. Then dispatch a
@@ -86,14 +83,13 @@ two rounds.
   copy/paste when the user asks.
 
 ## Pitfalls
-- Never trust your own prose after changing a constant — recompute every
-  dependent number (net per cycle, ride count, run length, totals).
-- Verify terrain/physics facts against the code comments, not your memory
-  (e.g. terrain height range).
+- Verify facts about the target (ranges, limits, constants) against its code,
+  not memory.
 - Scan the constants table for placeholders: "tune", "small", "~", "etc",
   "adjust" — every one is a builder decision in disguise.
-- Make the spine mechanic an explicit, testable rule set (regimes, spawn
-  bands, gates, handoffs) — vagueness there is what loses rounds.
-- Keep 404/surface constraints hard requirements, not suggestions.
-- Economic promises need mechanical levers (a hangar upgrade that shortens
-  the story path), not hopes ("3-5 runs" must follow from the numbers).
+- Make the spine mechanic an explicit, testable rule set — vagueness there is
+  what loses rounds.
+- Keep the brief's hard constraints (platform, budget, entry point) as
+  requirements, not suggestions.
+- A promised outcome ("done in 3-5 runs") needs a mechanism in the spec that
+  produces it, and the numbers must show it.

@@ -6,20 +6,24 @@ description: "Quality loop: build, blind-critic, rebuild until it wins."
 # kraken-gauntlet-loop
 
 Gauntlet Loop composed into the kraken-engineer method family. The quality
-loop itself is **inherited verbatim** from [`gauntlet-loop`](../../meta/gauntlet-loop/SKILL.md)
-(standalone meta skill) — its [references/bar.md](../../meta/gauntlet-loop/references/bar.md)
-and [references/prompt.md](../../meta/gauntlet-loop/references/prompt.md) are shared. This
+loop itself is **inherited verbatim** from [`gauntlet-loop`](../../../meta/gauntlet-loop/SKILL.md)
+(standalone meta skill) — its [references/bar.md](../../../meta/gauntlet-loop/references/bar.md)
+and [references/prompt.md](../../../meta/gauntlet-loop/references/prompt.md) are shared. This
 skill adds only the disciplinary wrapper: how the loop sits inside kraken-engineer's
 PDSA cycle and how the kraken family's specialist gates strengthen each phase.
 
 Use this variant when you also want kraken-engineer's process rigor (planning,
-evidence-gated completion, cross-validation) applied around the loop. For a lean
+evidence-gated completion, stalemate escalation) applied around the loop. For a lean
 standalone run with no process overhead, use `gauntlet-loop` directly.
 
 ## When to Use
 
-- Gauntlet Loop method — the quality-iteration loop that runs inside kraken-engineer's PDSA: build→critic→rebuild against a concrete, inspectable quality bar until the agent's real output wins or ties the bar in blind A/B, never settling for "improved". The bar is chosen first (a real shipped comparable, spec, or benchmark — or a measurable property if none exists), then the goal is decomposed into the smallest independently-judgeable pieces, each fanning out a builder and a separate harsh critic. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process, kraken-scylla for the critic's measurable-criteria gates, and kraken-architect for choosing the bar when the reference is a design/trade-off decision.
+- An artifact has to reach a concrete, inspectable quality bar, and you want
+  kraken-engineer's process (planning, test-first builds, stalemate escalation)
+  around the build → blind critic → rebuild loop.
+- Part of the kraken-engineer family: adopt it directly, alongside
+  kraken-engineer for process.
+
 ## How it sits inside kraken-engineer's PDSA
 
 kraken-engineer runs four phases. The Gauntlet Loop is not a phase replacement —
@@ -43,14 +47,14 @@ governing how each iteration is judged and what the next iteration attacks.
    design/trade-off decision rather than a shipped artifact, adopt
    `kraken-architect` to turn it into an inspectable design reference.
 3. **Decomposition** — slice the goal into the smallest pieces that can be
-   improved and judged independently. Each piece gets its own builder + critic
-   subagent pair with fresh context.
+   improved and judged independently. Each piece gets a builder and a critic;
+   the critic always runs with fresh context.
 
 ## The loop (inherited from `gauntlet-loop` — no changes to the protocol)
 
 > The protocol below is **identical** to `gauntlet-loop`. This skill does not
 > re-author it; it composes it with kraken-family gates. Read
-> [`gauntlet-loop`'s SKILL.md](../../meta/gauntlet-loop/SKILL.md) for the
+> [`gauntlet-loop`'s SKILL.md](../../../meta/gauntlet-loop/SKILL.md) for the
 > canonical round protocol, critic constraints, and the lead-agent duties.
 
 ### Round protocol (per piece)
@@ -83,20 +87,17 @@ governing how each iteration is judged and what the next iteration attacks.
   round with piece | bar | output | axis | verdict | gap | round.
 - Does **not** prescribe architecture or a fixed round count — constrains only the
   bar and the protocol; the builder/critic decide within each piece.
-- Fans out per-piece builder + critic via subagents; drives real environments
-  (browser, GPU, server) through ultracode.
+- Runs each critic as a sub-agent; runs builders as sub-agents when pieces are
+  independent and big enough to repay the hand-off, otherwise builds them
+  itself. Drives real environments (browser, GPU, server) through ultracode.
 
 ## Study phase: kraken validation (the crux)
 
-This is where the kraken wrapper earns its keep. After the critic names the gap,
-kraken-engineer's Study phase adds:
-
-- **Cross-validation** — the verdict is not accepted until two independent
-  signals agree (e.g. a `kraken-nautilus` evidence sweep + a `kraken-pearl`
-  visual inspection, or a code result + a `kraken-blitzkrieg-tdd` test result).
-- **Measurable-criteria gates** (`kraken-scylla`) — reference completeness,
-  acceptance clarity, ambiguity index, dependency clarity, testability, scope
-  boundedness. The critic's verdict must pass these before the loop proceeds.
+This is where the kraken wrapper earns its keep: the critic's verdict rests on
+real evidence, gathered with the family's methods — a `kraken-nautilus` sweep
+for code, `kraken-pearl` for visuals, a `kraken-blitzkrieg-tdd` test run for
+behavior. Where the bar is quantitative, the verdict cites the measured figure
+against the bar's figure.
 
 ## Act phase: kraken escalation (the stalemate handler)
 
@@ -124,7 +125,6 @@ wrong and the loop should not continue).
 - [ ] The critic named **one** biggest remaining gap per round, not a list.
 - [ ] The verdict on each axis is **win / tie / lose**, with a number where the
   bar is quantitative (`kraken-scylla` measurable-criteria gate).
-- [ ] Verdict was **cross-validated** by two independent signals.
 - [ ] The live progress page reflects the latest verdict for every piece.
 - [ ] Stop only on win/tie, explicit stop, or a stalemate escalation — never a
   timer.
@@ -157,9 +157,9 @@ wrong and the loop should not continue).
 
 ## See also
 
-- [`gauntlet-loop`](../../meta/gauntlet-loop/SKILL.md) — the standalone loop
-  (shared [references/bar.md](../../meta/gauntlet-loop/references/bar.md) and
-  [references/prompt.md](../../meta/gauntlet-loop/references/prompt.md)).
+- [`gauntlet-loop`](../../../meta/gauntlet-loop/SKILL.md) — the standalone loop
+  (shared [references/bar.md](../../../meta/gauntlet-loop/references/bar.md) and
+  [references/prompt.md](../../../meta/gauntlet-loop/references/prompt.md)).
 - `kraken-engineer` — the PDSA process this composes with.
 - `kraken-scylla` — the critic's measurable-criteria gates and stalemate
   escalation.

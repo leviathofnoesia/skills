@@ -5,26 +5,27 @@ description: Verify repo, branch, remote before any git write.
 
 # kraken-git-verify
 
-Git discipline when working across multiple cloned repositories (e.g. an outer
-`hermes-agent` repo and an inner `skills` repo, or any nested checkout). Prevents
-the #1 silent-failure class in agent sessions: a command that looks right but
-lands on the wrong repo/branch/remote.
+Git discipline when several repositories sit close together: a repo nested in
+another repo, sibling clones of the same project, or worktrees. The failure it
+prevents is quiet: a git command that looks right lands on the wrong repo,
+branch, or remote, while your file edits went somewhere else.
 
-## When this skill fires
+## When to Use
 
-- A `git checkout`/`git push` created a branch on the wrong remote.
-- `git status` in directory X shows files from directory Y.
-- A branch you just deleted still shows in `git ls-remote`.
-- `npx skills add` discovers N skills but you just wrote a new one and it's not
-  in the count.
-- Any moment where "did that actually land where I think it did?" arises.
+- A `git checkout` or `git push` created a branch on an unexpected remote.
+- `git status` in one directory shows files from another.
+- A branch you deleted still shows in `git ls-remote`.
+- A skill or package scan misses a file you just wrote.
+- You are about to commit, push, or delete a branch in a session that touched
+  more than one repo.
 
 ## The rule
 
-**Always confirm the repo → branch → remote → file path chain before acting,
-and again after.** Treat any `cwd`/`-C` discrepancy as a hard stop.
+Confirm the chain repo → branch → remote → file path before a git write, and
+again after it. A shell's working directory and a file tool's absolute path can
+point at different repos, so a mismatch is a stop signal.
 
-## Checklist (run verbatim)
+## Checklist
 
 ```bash
 # 1. Confirm this is the repo you intend to modify.
@@ -34,80 +35,60 @@ git config remote.origin.url      # must be the expected remote
 # 2. Confirm the branch.
 git branch --show-current
 
-# 3. Confirm local == remote tracking line is sensible.
-git status -sb                    # should show the branch name + ahead/behind
+# 3. Confirm the tracking state.
+git status -sb                    # branch name + ahead/behind
 
 # 4. Confirm the remote you will push to.
-git remote -v                     # origin fetch/push must match intended remote
+git remote -v
 
-# 5. Confirm the file you edited actually lives in THIS repo's tree.
+# 5. Confirm the file you edited lives in THIS repo's tree.
 git ls-files --error-unmatch <path>
-#   -> if this errors, <path> is NOT tracked in this repo. Stop.
+#   -> if this errors, <path> is not tracked here. Stop.
 
-# 6. After any write operation, re-verify.
-git diff --stat                   # should be empty after a clean commit/push
+# 6. After any write, re-verify.
+git status --short                # nothing unexpected left behind
 git rev-parse HEAD                # must match the commit you think you made
 ```
 
-## The pitfall this prevents
+## How it goes wrong
 
-A common failure mode: the terminal's cwd defaults to repo A
-(`/c/Users/billy/AppData/Local/hermes/hermes-agent`), but you intend to work in
-repo B (`/c/Users/billy/skills`). Git commands then operate against repo A
-while `write_file` (absolute paths) silently writes to repo B's files.
-Result: `git status` looks clean, the commit lands on the wrong project, the
-branch appears in the wrong GitHub org, and a `npx skills` re-install discovers
-stale state because repo B's tree was never the target of the git op.
+The shell starts in repo A, but you mean to work in repo B. File tools take
+absolute paths, so your edits land in repo B. Git commands run in repo A.
+`git status` looks clean, the commit lands on the wrong project, and the branch
+appears on the wrong remote.
 
-Worse: `--cwd`-style path flags can resolve differently than absolute
-`write_file`/read paths, so even "I pointed at the right dir" is untrustworthy
-unless you verify with `git rev-parse --show-toplevel` *after* the cd.
+## How to disambiguate (most reliable first)
 
-## How to disambiguate (ordered, most reliable first)
+1. **`cd` to the repo at the start of each command chain**, or pass
+   `git -C <repo>`. Don't assume the shell's starting directory.
+2. **`git rev-parse --show-toplevel`** right after, to see which repo git
+   resolved.
+3. **`git config remote.origin.url`**: nested or sibling repos have different
+   origins, so a surprise here means you are in the wrong repo.
+4. **`git ls-files --error-unmatch <file>`**: if git can't find a file you
+   edited, the commit will not include it.
+5. **After a push, compare SHAs:** `git rev-parse <branch>` against
+   `git rev-parse origin/<branch>`. A difference means the push did not land
+   where you think.
 
-1. **Explicit `cd` at the start of every command chain.** A leading `cd /path/to/repo`
-   resolves consistently in bash. Do **not** rely on `cwd`/`-C` params for git —
-   they diverge between the terminal harness and direct file tools.
-2. **`git rev-parse --show-toplevel`** immediately after the cd — confirms the
-   canonical path git resolved.
-3. **`git config remote.origin.url`** — confirms which remote "origin" maps to
-   in the resolved repo (the outer hermes-agent repo's origin is
-   `NousResearch/hermes-agent.git`; the skills repo's origin is
-   `github.com/leviathofnoesia/skills.git`). These differ; a mismatch means
-   you're in the wrong repo.
-4. **`git ls-files --error-unmatch <file>`** — confirms a file lives in this
-   repo's index. (If a `read_file`/`write_file`/terminal command referenced a
-   file that `git ls-files` cannot find, the file is outside git's view and the
-   commit will not include it.)
-5. **Local == remote SHA after a push:** compare
-   `git rev-parse <branch>` with `git rev-parse origin/<branch>`. Diverging SHAs
-   mean the push did not land where you think, or an extra commit is ahead.
+## Before deleting a branch
 
-## Merge-status discipline (before deleting branches)
-
-Before pruning a branch, check merge status against the branch it should fold
-into:
+Check that it is merged into its target:
 
 ```bash
-git checkout <target>          # e.g. main
-git merge-base --is-ancestor <branch> <target> && echo "SAFE: fully merged" \
-  || echo "CHECK: not an ancestor — verify PR status"
+git fetch origin
+git merge-base --is-ancestor <branch> origin/<target> && echo "merged" \
+  || echo "not an ancestor: check the PR"
 ```
 
-If an ancestor check is inconclusive (e.g., a PR was merged by a merge commit
-rather than a fast-forward), confirm by:
+A squash or rebase merge leaves the branch tip outside the target's history.
+Then confirm through the PR (`gh pr view <branch> --json state,mergedAt`)
+or by finding its merge commit in `git log origin/<target>`.
 
-```bash
-git log --oneline --all | grep -i "<branch-keywords>\|#N"
-# If the PR's merge commit (with (#N) in message) appears in <target>'s history,
-# the branch is merged even if its tip is not an ancestor.
-```
-
-Only delete when confirmed. Use `-D` (force) only after confirming the
-underlying commits survive elsewhere (e.g., via a merged PR reference).
+Delete with `-D` only after you confirm the work survives elsewhere.
 
 ## See also
 
-- `kraken-engineer` — the PDSA process this git discipline serves.
-- `references/repo-ambiguity-cheatsheet.md` — quick one-page reminder of the
-  disambiguation commands above.
+- `kraken-engineer`: the process this git discipline serves.
+- `references/repo-ambiguity-cheatsheet.md`: one-page version of the commands
+  above.

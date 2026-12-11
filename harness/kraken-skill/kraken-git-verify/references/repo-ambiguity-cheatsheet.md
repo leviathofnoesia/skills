@@ -1,43 +1,41 @@
 # Repo-Ambiguity Disambiguation — Quick Reference
 
-When `git` and `write_file`/`read_file` disagree on where files live (common
-with nested checkouts like `hermes-agent` containing a `skills` repo, or any
-shared-parent directory layout), run this sequence before *any* git write:
+When git and your file tools disagree on where files live (a repo nested in
+another, sibling clones, worktrees), run this before any git write:
 
 ```bash
-# 0. Explicit cd (do NOT rely on cwd/-C params for git)
-cd /c/Users/billy/skills
+# 0. Go to the repo explicitly (or use git -C <repo>)
+cd <repo>
 
 # 1. Am I in the repo I mean to be?
-git rev-parse --show-toplevel          # must be …/skills
-git config remote.origin.url           # must be …/leviathofnoesia/skills.git
+git rev-parse --show-toplevel          # must be the repo you expect
+git config remote.origin.url           # must be the remote you expect
 
 # 2. Am I on the right branch?
 git branch --show-current
 
-# 3. Is the file I just edited actually in THIS repo's index?
+# 3. Is the file I just edited in THIS repo's index?
 git ls-files --error-unmatch <path/to/file.ext>
 
 # 4. After write/push: local == remote?
 git rev-parse HEAD
 git rev-parse origin/$(git branch --show-current)   # must match
-git status -sb                          # should be clean after push
+git status -sb
 ```
 
 ## Red flags (stop and disambiguate)
 
 | Symptom | Likely cause |
 |---|---|
-| `git checkout -b feat/X` created a repo in a different GitHub org | cwd is a nested repo parent; `git` operated on the outer checkout |
-| `npx skills add . --list` discovers stale skill count | git op targeted wrong repo; `write_file` wrote to the intended repo |
-| `git push` says "everything up-to-date" but the branch is new on remote | you pushed to the wrong origin |
-| `git status` clean but files you edited appear missing in `--stat` | `git ls-files` does not find them → they live outside this repo's tree |
+| A new branch appears on an unexpected remote | git ran in the outer or sibling repo |
+| A skill or package scan misses a file you just wrote | the edit and the git command hit different repos |
+| `git push` says "everything up-to-date" for a branch you just made | you pushed from the wrong repo |
+| `git status` is clean but your edits are missing from `--stat` | the files live outside this repo's tree |
 
-## Merge-confirm when ancestor check is inconclusive
+## Merge check when the ancestor test says no
 
 ```bash
-git checkout main
-git log --oneline --all | grep -iE "deepsec-luna|#3"
-# If PR #3's merge commit appears in main's history → merged, safe to delete
-git merge-base --is-ancestor <branch> main && echo merged || echo check-pr
+git fetch origin
+git merge-base --is-ancestor <branch> origin/main && echo merged || echo check-pr
+gh pr view <branch> --json state,mergedAt   # squash/rebase merges show here
 ```

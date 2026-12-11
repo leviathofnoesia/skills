@@ -11,13 +11,16 @@ here prevents planning failures, scope creep, and implementation surprises.
 
 ## When to Use
 
-- Poseidon pre-planning constraint method — apply formal constraint satisfaction before planning to surface requirements, boundaries, and hidden ambiguities. Use when a request is ambiguous, complex, or multi-faceted: classify intent (refactoring/greenfield/enhancement/integration/investigation), extract functional/non-functional/boundary/resource constraints, detect ambiguity, and emit a structured specification. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- A request is ambiguous, complex, or multi-faceted and its requirements,
+  boundaries, and hidden ambiguities need surfacing before planning.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## Constraint Satisfaction Framework
 
-### Phase 1: Intent Classification (mandatory first step)
+### Phase 1: Intent Classification
 
-Before any analysis, classify the intent — it sets your whole strategy.
+Classify the intent first; it sets what the rest of the analysis focuses on.
 
 | Intent | Indicators | Primary focus |
 |--------|------------|---------------|
@@ -69,9 +72,9 @@ Rationale: [brief]
 [1-2 sentence summary]
 ```
 
-## Constraint Enforcement
+## What the specification must carry
 
-- **Mandatory classification** — never skip intent classification.
-- **Complete constraint set** — never proceed without boundary constraints.
-- **Ambiguity transparency** — never mask uncertainty as certainty.
-- **Actionable output** — every finding must enable a planning decision.
+- Boundary constraints. When the request states none, write down the boundary
+  you assumed.
+- Uncertainty stated as uncertainty, not resolved by guessing.
+- Findings that each change a planning decision; drop the ones that don't.
