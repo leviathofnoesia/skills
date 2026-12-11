@@ -21,7 +21,8 @@ Protocol:
 1. Pick the bar before round 1 (it is already chosen above — do not renege).
 2. Decompose the goal into the smallest pieces a builder + separate critic can
    judge independently.
-3. For each important piece, fan out a builder and a critic with fresh context.
+3. For each important piece, run a builder and a critic; the critic gets fresh
+   context.
 4. Round per piece: BUILD real output → CRITIQUE blind side-by-side vs bar →
    COMPARE (verdict: win/tie/lose per axis) → LOOP on the named gap.
 5. The critic names ONE biggest remaining gap only, verbatim as the next build
@@ -37,8 +38,9 @@ If BUILDER: produce the real, runnable artifact for your piece. Do not critique.
 If CRITIC: open the bar AND the builder's real output side by side, blind. Name
 the single biggest gap and the win/tie/lose verdict per axis. Do not redesign.
 
-Use subagents for fan-out. Drive real environments (browser/GPU/server) through
-ultracode — never describe output instead of producing it.
+Run critics as sub-agents; run builders as sub-agents when pieces are
+independent. Drive real environments (browser/GPU/server) with the
+harness's own tools — never describe output instead of producing it.
 
 References:
 - Bar template: references/bar.md

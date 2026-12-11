@@ -23,7 +23,8 @@ nodes for the next model/harness/API set.
 
 ## 1. Configure (MANDATORY — collect the full set list before anything runs)
 
-Refuse to start until the user provides **all** of:
+Refuse to start until the user provides the first four fields. Stop criteria
+have defaults; state them back and use them if the user gives none.
 
 - **target** — one absolute path.
 - **sets** — a list of ≥1 scanner configurations. Each set = `{model id,
@@ -39,7 +40,7 @@ Refuse to start until the user provides **all** of:
   rule (default: a full pass with **no new P0/P1 true-positives**), and whether
   deepsec `--reinvestigate <N>` re-scan waves are allowed.
 
-Missing any field → ask. Never assume a model id, endpoint, provider, or key env.
+Missing any of the first four → ask. Never assume a model id, endpoint, provider, or key env.
 
 ## 2. The graph
 

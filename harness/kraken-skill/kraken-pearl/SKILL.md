@@ -11,9 +11,10 @@ content is partial or unclear.
 
 ## When to Use
 
-- Pearl multimedia-analysis method — extract structured, evidence-bound information from visual and document formats. Use for PDF, image, diagram, screenshot, presentation, or chart/graph analysis. Describes what is seen, never speculates beyond evidence.
-- preserves context for partial/unclear content and outputs a structured analysis. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- Interpreting a PDF, image, diagram, screenshot, slide deck, or chart.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## Analysis Framework
 
 ### Phase 1: Format Classification
@@ -58,5 +59,3 @@ Type / File (absolute path) / Confidence
 - **Complete extraction** — don't skip content, even if seemingly irrelevant.
 - **Preserve context** — note where content is partial or unclear.
 - **Structured output** — follow the template for parseability.
-
-Remember: transform visual content into actionable, structured information.

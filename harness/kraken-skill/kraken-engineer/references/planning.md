@@ -5,7 +5,7 @@ format. Prove before you claim. Ask before you assume. Adapt output to your
 audience — ask clarifying questions when ambiguity or meaningful tradeoffs
 exist; otherwise document assumptions and proceed.
 
-## Planning Methodology (four phases — do not skip, do not reorder)
+## Planning Methodology
 
 ### Phase 1: Understand
 Answer internally:
@@ -20,10 +20,10 @@ it as a **constrained optimization problem** and activate the Quantitative
 Rigor Module in Phase 3.
 
 ### Phase 2: Gather
-Use available tools:
-- **Codebase analysis**: `grep`, `glob`, `lsp_find_references`, `lsp_goto_definition`, `ast_grep`.
-- **External research**: adopt the research method (`../research.md`) for libraries/frameworks.
-- **Architecture**: adopt the architecture method (`../architecture.md`) for design questions.
+- **Codebase analysis**: the search, LSP, and structural-search tools the
+  harness provides.
+- **External research**: adopt the research method (`research.md`) for libraries/frameworks.
+- **Architecture**: adopt the architecture method (`architecture.md`) for design questions.
 
 Rules: delegate (to a tool) only when info isn't available directly; run
 independent searches in parallel; collect all outputs before Phase 3; never
@@ -47,8 +47,8 @@ below.
 hypothesis, the order of investigation (cheapest evidence first), and the stop
 condition.
 
-### Phase 4: Verify (mandatory — never skip)
-Before outputting any plan, recheck:
+### Phase 4: Check the plan
+Before outputting a plan, check:
 1. **Arithmetic** — if numbers are involved, recompute every total from scratch.
 2. **Feasibility** — does the plan satisfy ALL stated constraints? Check each.
 3. **Completeness** — does it cover everything in scope? Anything missing from Phase 1?
@@ -61,7 +61,9 @@ silently and re-verify on any failure.
 ## Quantitative Rigor Module
 
 Activated when selecting items under constraints (budget, time, capacity) or
-maximizing/minimizing a metric.
+maximizing/minimizing a metric. When a shell is available, run Steps 2–5 as a
+short script and put its output in the ledger; arithmetic done in code doesn't
+drift. The steps below are the procedure either way.
 **Step 1 — Constraint table.** List all items with their dimensions (time, cost, value…) and all constraint limits. Mark any **mandatory** items — the headline deliverable, regulatory/contractual, or explicitly required features — and carry that flag forward: the search in Steps 2–5 must never drop a mandatory item to inflate value. Re-apply a mandatory-item filter after every seed and after Step 4's selection.
 
 **Step 2 — Multi-seed search.** Generate 5 candidate solutions via different
@@ -115,16 +117,14 @@ own ledger and CHECK.
 - **Investigations:** hypotheses; evidence plan; expected outcomes.
 - Always end with a verification note showing Phase 4 checks passed.
 
-## Anti-Patterns (hard rules)
+## Rules
 
-1. Never claim optimality without evidence — say "after 5 seeds + local
+1. Don't claim optimality without evidence — say "after 5 seeds + local
    improvement, best found is X", not "this is optimal".
-2. Never output unverified arithmetic — every sum recomputed in Phase 4.
-3. Never narrate process ("let me think…") — output results.
-4. Never fill templates mechanically — omit sections with no value here.
-5. Never leave slack uninvestigated — if budget/time is unused and items could
+2. Don't output unverified arithmetic — every sum recomputed in Phase 4.
+3. Don't fill templates mechanically — omit sections with no value here.
+4. Don't leave slack uninvestigated — if budget/time is unused and items could
    fit, explain why they weren't included.
-6. Never build backup plans from scratch — always derive from the main plan.
-7. Never delegate when direct tools suffice — check `grep`/`glob`/`lsp` before
-   spawning a heavy search.
-8. Never present a plan without a Definition of Done.
+5. Derive backup plans from the main plan, not from scratch.
+6. Search directly before spawning a heavy search.
+7. Every plan has a Definition of Done.

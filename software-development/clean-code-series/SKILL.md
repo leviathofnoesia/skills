@@ -16,9 +16,7 @@ Distilled knowledge from Robert C. Martin's four Clean books — Clean Code
 (craftsmanship), The Clean Coder (professionalism), Clean Architecture
 (structure & design), and Clean Agile (process). This is a knowledge base of
 the METHODOLOGY: synthesized frameworks, decision rules, and anti-patterns
-with chapter references — not a copy of the books. `disable-model-invocation`
-means it loads only when a task actually touches the material, never as a
-background overlay.
+with chapter references — not a copy of the books.
 
 ## When to Use
 
@@ -34,24 +32,16 @@ background overlay.
 
 ### 1. Scope the need
 
-Ask which of the four books the question belongs to before loading anything.
-Naming code → Clean Code. Professional conduct/estimates → Clean Coder.
-System structure → Clean Architecture. Iterations/agile → Clean Agile.
+Decide which of the four books the question belongs to before loading
+anything. Naming code → Clean Code. Professional conduct/estimates → Clean
+Coder. System structure → Clean Architecture. Iterations/agile → Clean Agile.
 If the user named a direction, take it and skip the inference.
 
 ### 2. Load the one reference that matters
 
-Use `skill_view` with the exact file path — cost is zero until a question
-actually needs it:
-
-```text
-skill_view (name="clean-code-series", file_path="references/clean-code.md")
-skill_view (name="clean-code-series", file_path="references/clean-coder.md")
-skill_view (name="clean-code-series", file_path="references/clean-architecture.md")
-skill_view (name="clean-code-series", file_path="references/clean-agile.md")
-```
-
-Do not load all four up front. Chapter refs inside each file point back to
+Read only the matching file from the table below (`references/<file>.md`, next
+to this SKILL.md).
+Don't load all four up front. Chapter refs inside each file point back to
 the book if deeper detail is needed.
 
 ### 3. Apply with the book's own vocabulary
@@ -114,12 +104,8 @@ obligation, not a preference**.
 | `references/clean-architecture.md` | system structure: SOLID, component principles, boundaries, the dependency rule, details |
 | `references/clean-agile.md` | process: the agile story, iron cross, iterations, the two bills of rights |
 
-Load a chapter with: `skill_view` (name="clean-code-series", file_path="references/clean-code.md").
-
 ## Pitfalls
 
-- Load one reference per question — the others stay cheap until a branch
-  needs them.
 - Surface conflicts with a project's own ADRs and modern practice openly;
   the books are the craftsman baseline, and the baseline yields where the
   situation demands.
@@ -127,11 +113,3 @@ Load a chapter with: `skill_view` (name="clean-code-series", file_path="referenc
   vocabulary, extended by the language or framework in use.
 - These are distilled notes with chapter refs — when a judgment call turns
   on exact wording, the book (or the official ebooks) is the authority.
-
-## Verification
-
-```text
-skill_view (name="clean-code-series", file_path="references/clean-architecture.md")
-# Expect: the Dependency Rule, SOLID, component principles, and Part VI
-# details sections present, each with chapter refs.
-```

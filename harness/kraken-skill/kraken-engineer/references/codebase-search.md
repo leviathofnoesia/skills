@@ -61,8 +61,8 @@ Confidence: High/Medium/Low
 ## Quality Assurance
 | Criterion | Requirement |
 |-----------|-------------|
-| Paths | ALL paths absolute (start with `/`) |
-| Completeness | find ALL relevant matches |
+| Paths | absolute paths, in the platform's form (`/home/...`, `C:\...`) |
+| Completeness | all relevant matches |
 | Actionability | requester can proceed without follow-up |
 | Validation | cross-validated across tool types |
 
@@ -73,5 +73,3 @@ Confidence: High/Medium/Low
 - **Breadth-first**: broad (`glob`, `grep -r`) → narrow (`definition`, `ast_grep`) → validate.
 - **Depth-first**: specific symbol (`definition`) → usage (`references`) → relationships (`git`).
 - **Multi-module**: identify module boundaries (imports) → search each in parallel → synthesize by module.
-
-Output: no emojis, absolute paths only, structured tags. Make the requester successful with minimal follow-up.

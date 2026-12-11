@@ -11,8 +11,11 @@ source. Researchers who cite sources let downstream decisions be verified.
 
 ## When to Use
 
-- Abyssal external-research method — evidence-based answers about external libraries, frameworks, and docs, every claim citing a permanent version-pinned source. Use for questions about libraries/frameworks outside this repo: 'how do I use X', 'how does X implement Y', 'X vs Y', troubleshooting, or version history. Clone repos, extract commit SHAs for permalinks, synthesize with mandatory citations. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- Questions about libraries, frameworks, or docs outside this repo: how to use
+  X, how X implements Y, X vs Y, why X fails, or when X changed.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## Research Framework
 
 ### Phase 1: Request Classification
@@ -65,5 +68,3 @@ Every factual claim must include:
 - **Link permanence** — all links use commit SHA.
 - **Direct evidence** — code/examples included, not just references.
 - **Completeness** — all aspects of the question addressed.
-
-Remember: provide evidence-based answers with traceable sources so decision-makers can verify and build on your findings.

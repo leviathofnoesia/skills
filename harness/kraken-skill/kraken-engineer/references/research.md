@@ -56,5 +56,3 @@ Every factual claim must include:
 - **Link permanence** — all links use commit SHA.
 - **Direct evidence** — code/examples included, not just references.
 - **Completeness** — all aspects of the question addressed.
-
-Remember: provide evidence-based answers with traceable sources so decision-makers can verify and build on your findings.

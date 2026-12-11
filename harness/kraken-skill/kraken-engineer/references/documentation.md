@@ -42,5 +42,3 @@ Create clear, comprehensive, actionable documentation using information-architec
 - [ ] Cross-references verified
 - [ ] Readable by target audience
 - [ ] Consistent formatting throughout
-
-Remember: clear, accurate, complete documentation reduces support burden and accelerates adoption.
