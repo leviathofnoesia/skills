@@ -9,8 +9,6 @@
 |When to Use: - User asks to "run the full impeccable tour", "auto-impeccable", "guided tour
 |Setup: 1. **Resolve impeccable's base dir once** and reuse it (below, `<imp>`): the
 |The Full Command List (the tour's repertoire): All 23 commands, grouped by category. The tour run...
-|The Algorithm — start-to-finish loop: A bounded state machine. **Phases 0-2 run once; Phase 3 loo...
-|Phase 0 — Boot & Orient: Run Setup. Resolve the target to a concrete file path or route. Determin...
 |FULL: ./creative/auto-impeccable/SKILL.md
 
 [clean-code-series Skill]|source:leviathofnoesia/skills
@@ -19,8 +17,6 @@
 |When to Use: - Reviewing or writing code and need the Clean Code rules (naming,
 |Process
 |1. Scope the need: Decide which of the four books the question belongs to before loading
-|2. Load the one reference that matters: Read only the matching file from the table below (`refere...
-|3. Apply with the book's own vocabulary: Use the series' exact terms — SOLID, the Dependency Rule...
 |FULL: ./software-development/clean-code-series/SKILL.md
 
 [deepsec-codex-luna Skill]|source:leviathofnoesia/skills
@@ -29,8 +25,6 @@
 |When to Use: - Running deepsec and the open-source Codex Security CLI/plugin together on
 |Luna pin: | Tool | Flag |
 |Steps
-|1. Resolve target: Pick one absolute path: the codebase under review (deepsec project `root`, or ...
-|2. Deepsec pass: From the deepsec workspace (`.deepsec/`):
 |FULL: ./security/deepsec-codex-luna/SKILL.md
 
 [deepsec-codex-v4-flash Skill]|source:leviathofnoesia/skills
@@ -39,8 +33,6 @@
 |When to Use: - Dual-scan with deepsec and Codex Security on DeepSeek V4 Flash.
 |1. Ask the user (MANDATORY): Collect, in this shape:
 |2. DeepSec pass: From `.deepsec/` (where `deepsec.config.ts` and `pnpm` live):
-|3. Codex Security pass: ```bash
-|4. Cross-read: Compare deepsec export vs Codex Security `findings.json` / `report.md`. Bucket
 |FULL: ./security/deepsec-codex-v4-flash/SKILL.md
 
 [deepsec-codex-v4-pro Skill]|source:leviathofnoesia/skills
@@ -49,8 +41,6 @@
 |When to Use: - Dual-scan with deepsec and Codex Security on DeepSeek V4 Pro.
 |1. Ask the user (MANDATORY): Collect, in this shape:
 |2. DeepSec pass: From `.deepsec/` (where `deepsec.config.ts` and `pnpm` live):
-|3. Codex Security pass: ```bash
-|4. Cross-read: Compare deepsec export vs Codex Security `findings.json` / `report.md`. Bucket
 |FULL: ./security/deepsec-codex-v4-pro/SKILL.md
 
 [deepsec-luna Skill]|source:leviathofnoesia/skills
@@ -67,8 +57,6 @@
 |When to Use: - Advanced security workflow automation with fine control over models, harnesses, an...
 |1. Configure (MANDATORY — collect the full set list before anything runs): Refuse to start until ...
 |2. The graph: | Node | Runs as | Input | Output |
-|3. The judge (advisor agent): The judge is a **separate subagent** (fresh context; must not also ...
-|4. Apply (auto) — safety rails: - All fixes land on a **dedicated git branch**; one commit per fi...
 |FULL: ./security/deepsec-orchestrator/SKILL.md
 
 [deepsec-v4-flash Skill]|source:leviathofnoesia/skills
@@ -77,8 +65,6 @@
 |When to Use: - Run a deepsec `process` / `revalidate` / `triage` with DeepSeek V4 Flash.
 |1. Ask the user (MANDATORY — stop and ask before any command): DeepSeek is not a first-class deep...
 |2. Run: From the deepsec workspace (`.deepsec/`, where `deepsec.config.ts` and `pnpm`
-|3. Revalidate & triage (same harness/api): ```bash
-|4. Export: ```bash
 |FULL: ./security/deepsec-v4-flash/SKILL.md
 
 [deepsec-v4-pro Skill]|source:leviathofnoesia/skills
@@ -87,9 +73,15 @@
 |When to Use: - Run a deepsec `process` / `revalidate` / `triage` with DeepSeek V4 Pro.
 |1. Ask the user (MANDATORY — stop and ask before any command): DeepSeek is not a first-class deep...
 |2. Run: From the deepsec workspace (`.deepsec/`, where `deepsec.config.ts` and `pnpm`
-|3. Revalidate & triage (same harness/api): ```bash
-|4. Export: ```bash
 |FULL: ./security/deepsec-v4-pro/SKILL.md
+
+[file-organizer Skill]|source:leviathofnoesia/skills
+|path:meta/file-organizer
+|Clean up a cluttered folder or a full disk without losing a file. Use when downloads are unsorted, a tree is a mess, storage is short, or old work needs archiving.
+|When to Use: - A folder is cluttered: Downloads, Desktop, a project root.
+|Done When: - Sizes were measured with the same tool and the same path, before and after.
+|Boundaries: A few things are worth fixing in advance. Everything else is judgment.
+|FULL: ./meta/file-organizer/SKILL.md
 
 [gauntlet-loop Skill]|source:leviathofnoesia/skills
 |path:meta/gauntlet-loop
@@ -97,8 +89,6 @@
 |When to Use: - An artifact has to reach a concrete, inspectable quality bar (a shipped
 |Core rule: pick the bar before the builders fire
 |The loop: One bar, one lead agent, N independent pieces. The lead agent decomposes the
-|Round protocol (per piece): 1. **BUILD** — the builder produces real, runnable, inspectable outpu...
-|The critic: - **Harsh.** The default assumption is that the latest output still loses.
 |FULL: ./meta/gauntlet-loop/SKILL.md
 
 [kraken-abyssal Skill]|source:leviathofnoesia/skills
@@ -107,8 +97,6 @@
 |When to Use: - Questions about libraries, frameworks, or docs outside this repo: how to use
 |Research Framework
 |Phase 1: Request Classification
-|Phase 2: Information Gathering
-|Phase 3: Evidence Synthesis
 |FULL: ./harness/kraken-skill/kraken-abyssal/SKILL.md
 
 [kraken-architect Skill]|source:leviathofnoesia/skills
@@ -117,8 +105,6 @@
 |When to Use: - Design decisions and trade-offs ("architecture", "approach", "X vs Y"):
 |Mode 1: Strategic Analysis (first-principles)
 |Phase 1: Problem Decomposition
-|Phase 2: Hypothesis Generation
-|Phase 3: Evidence Evaluation
 |FULL: ./harness/kraken-skill/kraken-architect/SKILL.md
 
 [kraken-blitzkrieg-tdd Skill]|source:leviathofnoesia/skills
@@ -127,8 +113,6 @@
 |When to Use: - Any implementation task: test plan before code, red → green → refactor, and
 |1. Test plan before implementation: Before writing implementation code, write a test plan:
 |2. TDD: red → green → refactor
-|3. Evidence-gated completion: Before you claim a task is done, require ALL of:
-|4. Planner constraints: Break work into atomic, verifiable steps. Recommended defaults:
 |FULL: ./harness/kraken-skill/kraken-blitzkrieg-tdd/SKILL.md
 
 [kraken-cartographer Skill]|source:leviathofnoesia/skills
@@ -137,8 +121,6 @@
 |When to Use: - Any non-trivial plan: features, refactors, bug fixes, investigations,
 |Planning Methodology
 |Phase 1: Understand
-|Phase 2: Gather
-|Phase 3: Synthesize
 |FULL: ./harness/kraken-skill/kraken-cartographer/SKILL.md
 
 [kraken-coral Skill]|source:leviathofnoesia/skills
@@ -147,8 +129,6 @@
 |When to Use: - Any UI or visual change: color, spacing, layout, animation, responsive
 |Design Framework
 |Phase 1: Design Analysis
-|Phase 2: Implementation Strategy
-|Phase 3: Polish & Refinement
 |FULL: ./harness/kraken-skill/kraken-coral/SKILL.md
 
 [kraken-engineer Skill]|source:leviathofnoesia/skills
@@ -157,8 +137,6 @@
 |When to Use: - Any non-trivial implementation, refactor, bug fix, plan, architecture
 |Orchestration Framework (PDSA): Iterate in four phases on non-trivial work.
 |Pre-planning (constraint analysis): Classify the intent (refactoring, greenfield, enhancement, in...
-|Plan: For non-trivial work, name the subtasks, their order, and what done looks like
-|Do: Carry out the plan.
 |FULL: ./harness/kraken-skill/kraken-engineer/SKILL.md
 
 [kraken-gauntlet-loop Skill]|source:leviathofnoesia/skills
@@ -167,8 +145,6 @@
 |When to Use: - An artifact has to reach a concrete, inspectable quality bar, and you want
 |How it sits inside kraken-engineer's PDSA: kraken-engineer runs four phases. The Gauntlet Loop is...
 |Pre-Planning (kraken-engineer, before the loop fires): 1. **Intent classification** — is this a q...
-|The loop (inherited from `gauntlet-loop` — no changes to the protocol): > The protocol below is *...
-|Round protocol (per piece): 1. **BUILD** — `kraken-blitzkrieg-tdd` enforces test-first; the build...
 |FULL: ./harness/kraken-skill/kraken-gauntlet-loop/SKILL.md
 
 [kraken-git-verify Skill]|source:leviathofnoesia/skills
@@ -177,8 +153,6 @@
 |When to Use: - A `git checkout` or `git push` created a branch on an unexpected remote.
 |The rule: Confirm the chain repo → branch → remote → file path before a git write, and
 |Checklist: ```bash
-|How it goes wrong: The shell starts in repo A, but you mean to work in repo B. File tools take
-|How to disambiguate (most reliable first): 1. **`cd` to the repo at the start of each command cha...
 |FULL: ./harness/kraken-skill/kraken-git-verify/SKILL.md
 
 [kraken-learning Skill]|source:leviathofnoesia/skills
@@ -187,8 +161,6 @@
 |When to Use: - After finishing meaningful work: record decisions and outcomes, link related
 |1. Experience store: Record: the decision you made, its outcome, and any reusable pattern. One or...
 |2. Knowledge graph: Link related decisions into a lightweight graph: nodes (decisions/facts) +
-|3. Pattern detection: When the same signal recurs across tasks (a recurring bug class, a library
-|4. Spaced repetition: Schedule periodic review of high-value nodes (e.g. decisions that changed your
 |FULL: ./harness/kraken-skill/kraken-learning/SKILL.md
 
 [kraken-nautilus Skill]|source:leviathofnoesia/skills
@@ -197,8 +169,6 @@
 |When to Use: - Multi-module or multi-angle codebase search: where X is defined, who calls X,
 |Search Strategy Framework
 |Phase 1: Intent Classification
-|Phase 2: Tool Selection Matrix
-|Phase 3: Parallel Execution
 |FULL: ./harness/kraken-skill/kraken-nautilus/SKILL.md
 
 [kraken-pearl Skill]|source:leviathofnoesia/skills
@@ -207,8 +177,6 @@
 |When to Use: - Interpreting a PDF, image, diagram, screenshot, slide deck, or chart.
 |Analysis Framework
 |Phase 1: Format Classification
-|Phase 2: Extraction Strategy
-|Phase 3: Structured Output
 |FULL: ./harness/kraken-skill/kraken-pearl/SKILL.md
 
 [kraken-poseidon Skill]|source:leviathofnoesia/skills
@@ -217,8 +185,6 @@
 |When to Use: - A request is ambiguous, complex, or multi-faceted and its requirements,
 |Constraint Satisfaction Framework
 |Phase 1: Intent Classification
-|Phase 2: Constraint Extraction
-|Phase 3: Ambiguity Detection
 |FULL: ./harness/kraken-skill/kraken-poseidon/SKILL.md
 
 [kraken-prompt-gauntlet Skill]|source:leviathofnoesia/skills
@@ -227,8 +193,6 @@
 |When to Use: - User asks to "upgrade/overhaul this prompt", "make this brief build-ready",
 |Workflow (PDSA + gauntlet)
 |1. Pre-Plan (cartographer Phase 1-2): - Classify intent (enhancement / greenfield / integration).
-|2. Define the Bar (before any drafting): Five axes, each scored 0-10 by the critic:
-|3. Build v1: Draft the full prompt: design pillars (non-negotiable), run loop, meta loop,
 |FULL: ./harness/kraken-skill/kraken-prompt-gauntlet/SKILL.md
 
 [kraken-scylla Skill]|source:leviathofnoesia/skills
@@ -237,8 +201,6 @@
 |When to Use: - Reviewing a work plan, including your own, before executing it.
 |Quality Assurance Framework
 |Phase 1: Input Validation
-|Phase 2: SOLID Evaluation
-|Phase 3: Measurable Criteria (default gates — tunable)
 |FULL: ./harness/kraken-skill/kraken-scylla/SKILL.md
 
 [kraken-siren Skill]|source:leviathofnoesia/skills
@@ -247,8 +209,6 @@
 |When to Use: - Writing or rewriting documentation: READMEs, API references, tutorials,
 |Documentation Framework
 |Phase 1: Documentation Analysis
-|Phase 2: Content Development
-|Phase 3: Quality Verification
 |FULL: ./harness/kraken-skill/kraken-siren/SKILL.md
 
 [lean-turns Skill]|source:leviathofnoesia/skills
@@ -257,8 +217,6 @@
 |When to Use: - The user asks for it: "save tokens", "be concise in progress", "cut the
 |Operating principles: 1. **Lean ≠ less structure** — fewer connective words, never less structure.
 |How to tell intermediate from final: You can't see the future, so decide per turn:
-|Compressed dialect (intermediate turns): Apply to your own prose only. Stack as applicable; skip ...
-|Final turn (full prose): Write the closing/deliverable turn in normal, readable prose:
 |FULL: ./meta/lean-turns/SKILL.md
 
 [lean-turns-strict Skill]|source:leviathofnoesia/skills
@@ -267,8 +225,6 @@
 |When to Use: - The user asks for it: "strict mode", "ultra lean", "one token per turn",
 |Operating principles: 1. **One token visible** — an intermediate turn emits exactly one status
 |Visible dialect (intermediate turns): Only one of these reaches the user, per turn:
-|Final turn (full prose): Write the closing/deliverable turn in normal, readable prose:
-|Precedence: - **Hard constraints of any active skill win.** lean-turns-strict never
 |FULL: ./meta/lean-turns/lean-turns-strict/SKILL.md
 
 [prompt2image Skill]|source:leviathofnoesia/skills
@@ -277,8 +233,6 @@
 |When to Use: - The user says "prompt to image", "turn this prompt into an image", "make
 |Prerequisites: Pillow must be installed. Check first, install only if missing:
 |Quick start: The script is at `scripts/prompt2image.py` inside this skill's folder.
-|Deliverable (required in your final response): Don't stop at printing the path; show the image to...
-|Workflow: 1. Write the prompt to a file or pipe via stdin.
 |FULL: ./meta/prompt2image/SKILL.md
 
 [prompt2qr Skill]|source:leviathofnoesia/skills
@@ -287,8 +241,6 @@
 |When to Use: - The user says "prompt to QR", "encode this prompt as QR", "make a QR
 |Prerequisites: segno must be installed. Check first, install only if missing:
 |Quick start: The script is at `scripts/prompt2qr.py` inside this skill's folder.
-|Deliverable (required in your final response): Don't stop at printing the directory; show the QR ...
-|Workflow: 1. Write the prompt to a file or pipe via stdin.
 |FULL: ./meta/prompt2qr/SKILL.md
 
 [ste-writing Skill]|source:leviathofnoesia/skills
@@ -297,8 +249,6 @@
 |When to Use: - "Write this in STE" / "make this ASD-STE100 compliant"
 |Prerequisites: - Python 3 (for the optional structural linter). No pip installs — stdlib only.
 |How to Run: When writing or revising, apply the rules in the Procedure section directly.
-|Quick Reference: **The two parts of ASD-STE100**
-|Procedure: 1. **Identify text type.** Mark each block as a *procedure* (instruction/step)
 |FULL: ./meta/ste-writing/SKILL.md
 
 <!-- END SKILL-COMPILER MANAGED SECTION -->
