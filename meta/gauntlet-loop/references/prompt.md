@@ -39,8 +39,8 @@ If CRITIC: open the bar AND the builder's real output side by side, blind. Name
 the single biggest gap and the win/tie/lose verdict per axis. Do not redesign.
 
 Run critics as sub-agents; run builders as sub-agents when pieces are
-independent. Drive real environments (browser/GPU/server) with the
-harness's own tools — never describe output instead of producing it.
+independent. Drive real environments (browser/GPU/server) through
+ultracode — never describe output instead of producing it.
 
 References:
 - Bar template: references/bar.md

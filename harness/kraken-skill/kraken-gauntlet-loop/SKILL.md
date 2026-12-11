@@ -89,7 +89,7 @@ governing how each iteration is judged and what the next iteration attacks.
   bar and the protocol; the builder/critic decide within each piece.
 - Runs each critic as a sub-agent; runs builders as sub-agents when pieces are
   independent and big enough to repay the hand-off, otherwise builds them
-  itself. Drives real environments (browser, GPU, server) with the harness's own tools.
+  itself. Drives real environments (browser, GPU, server) through ultracode.
 
 ## Study phase: kraken validation (the crux)
 

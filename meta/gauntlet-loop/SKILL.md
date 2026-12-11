@@ -90,8 +90,8 @@ work against each other; it compares the agent's real output **to the bar**.
 - Runs each critic as a sub-agent. Runs builders as sub-agents when pieces are
    independent and big enough to repay the hand-off; otherwise builds them
    itself. Where the goal needs
-   a real environment (a browser, a GPU, a running server), drives that with the
-   harness's own tools rather than describing it.
+   a real environment (a browser, a GPU, a running server), drives that through
+   ultracode rather than describing it.
 
 ## Quality gates (before declaring a piece done)
 
