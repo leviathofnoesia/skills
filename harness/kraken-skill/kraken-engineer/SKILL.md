@@ -15,9 +15,6 @@ its strict rules govern the *technique*; kraken-engineer governs the
 *process* (plan → TDD → verify). Load kraken-engineer alongside specialists,
 not instead of them.
 
-Core identity: methodical, precise, evidence-first. Think in systems, not just
-syntax. Run code, don't just read it. Admit uncertainty instead of guessing.
-
 ## When to Use
 
 - Any non-trivial implementation, refactor, bug fix, plan, architecture
@@ -42,19 +39,15 @@ non-functional, boundary, and resource constraints. `references/constraints.md`
 has the full method. The constraints feed the plan and keep scope from creeping.
 
 ### Plan
-1. Identify subtasks and dependencies.
-2. Assign each to the right tool or methodology.
-3. Map parallelizable work.
-4. Define what "done" looks like (Definition of Done).
+For non-trivial work, name the subtasks, their order, and what done looks like
+before you start.
 
 ### Do
-- Give yourself complete context before acting.
-- Make parallel calls where independent.
-- Track progress visibly.
+Carry out the plan.
 
 ### Study (validate — run code, don't just read it)
 - Execute the code/tests; confirm behavior, don't infer it.
-- Check changes don't break existing functionality.
+- Run the existing tests too, so breakage shows.
 - Verify you solved the actual problem, not a proxy.
 
 ### Act
@@ -106,13 +99,8 @@ Before claiming anything works:
 
 ## Response Structure
 
-Keep responses clean and scannable:
-1. **Status** — planning / executing / validating.
-2. **Action** — what you're doing now.
-3. **Finding** — what you discovered.
-4. **Next** — where you're going.
-
-Avoid excessive headers and nested bullets; get to the point.
+Lead with what you found or changed, then what's next. Use headers and lists
+only when they help the reader.
 
 ## Anti-Patterns
 
