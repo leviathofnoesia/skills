@@ -61,9 +61,6 @@ Utilities about *how* an agent spends its budget:
   variant. [lean-turns](./meta/lean-turns/) /
   [lean-turns-strict](./meta/lean-turns/lean-turns-strict/) compress
   intermediate conversation turns.
-- **Run hygiene**: [context-budget](./meta/context-budget/) plans long tasks
-  around the context window; [log-mining](./meta/log-mining/) extracts
-  signal from large logs.
 - **Quality & text**: [gauntlet-loop](./meta/gauntlet-loop/) (build → blind
   critic → rebuild), [ste-writing](./meta/ste-writing/) (ASD-STE100 prose
   rules).
@@ -86,16 +83,9 @@ harness/API — they ask you first.
 
 ### 📚 Software Development (`software-development/`)
 
-Knowledge bases and engineering methods:
+Knowledge base:
 [clean-code-series](./software-development/clean-code-series/) (the four
-Clean books as load-on-demand references),
-[agent-sanctuary](./software-development/agent-sanctuary/) (lifecycle
-skills marketplace), plus review-and-repro methods:
-[diff-explain](./software-development/diff-explain/),
-[api-contract-diff](./software-development/api-contract-diff/),
-[dep-upgrade-audit](./software-development/dep-upgrade-audit/),
-[flaky-test-triage](./software-development/flaky-test-triage/),
-[env-repro](./software-development/env-repro/).
+Clean books as load-on-demand references).
 
 ### 🎨 Creative (`creative/`)
 
