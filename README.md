@@ -75,6 +75,7 @@ long prompts onto cheaper transports.
 | [prompt2qr](./meta/prompt2qr/) | Compress a prompt and encode it as binary QR PNGs. |
 | [ste-writing](./meta/ste-writing/) | Rewrite and check technical text against ASD-STE100 rules. |
 | [gauntlet-loop](./meta/gauntlet-loop/) | Build, blind-critic, rebuild until the output wins or ties. |
+| [swarm-king](./meta/swarm-king/) | Say "Swarm King": one orchestrator runs parallel workers and wakes the main session once. |
 
 ### 🔐 Security
 

@@ -67,6 +67,8 @@ Utilities about *how* an agent spends its budget:
 - **Quality & text**: [gauntlet-loop](./meta/gauntlet-loop/) (build → blind
   critic → rebuild), [ste-writing](./meta/ste-writing/) (ASD-STE100 prose
   rules).
+- **Orchestration**: [swarm-king](./meta/swarm-king/) (say "Swarm King": a
+  quiet main session, one orchestrator, parallel workers, one wake-up).
 
 ### 🔐 Security (`security/`) — deepsec + Codex Security
 
