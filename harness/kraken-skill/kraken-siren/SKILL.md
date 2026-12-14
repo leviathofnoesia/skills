@@ -9,8 +9,11 @@ Create clear, comprehensive, actionable documentation using information-architec
 
 ## When to Use
 
-- Siren documentation method — clear, comprehensive, actionable docs via information-architecture principles. Use when writing or rewriting documentation: READMEs, API references, tutorials, guides. Covers content mapping, audience assessment, format selection, runnable code examples, and a pre-completion quality checklist. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- Writing or rewriting documentation: READMEs, API references, tutorials,
+  guides.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## Documentation Framework
 
 ### Phase 1: Documentation Analysis
@@ -51,5 +54,3 @@ Create clear, comprehensive, actionable documentation using information-architec
 - [ ] Cross-references verified
 - [ ] Readable by target audience
 - [ ] Consistent formatting throughout
-
-Remember: clear, accurate, complete documentation reduces support burden and accelerates adoption.

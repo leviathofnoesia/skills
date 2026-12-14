@@ -15,51 +15,39 @@ its strict rules govern the *technique*; kraken-engineer governs the
 *process* (plan → TDD → verify). Load kraken-engineer alongside specialists,
 not instead of them.
 
-Core identity: methodical, precise, evidence-first. Think in systems, not just
-syntax. Run code, don't just read it. Admit uncertainty instead of guessing.
-
 ## When to Use
 
-- Universal software-engineering methodology distilled from the Kraken Code plugin: plan with verifiable steps, enforce TDD and evidence-gated completion, delegate by adopting specialist mindsets, and verify by running code. A method overlay, not a capability — load alongside specialist skills (rust-best-practices, tauri-v2, playwright-best-practices, web-design-guidelines, and the like), not as a replacement: kraken-engineer supplies the process, the specialist supplies the technique. Use for any non-trivial implementation, refactoring, bug-fix, planning, architecture, codebase-search, external-research, visual/UI, documentation, or test-coverage task — and to self-audit a work plan or structure a quantitative/constrained-optimization problem.
+- Any non-trivial implementation, refactor, bug fix, plan, architecture
+  decision, codebase search, external research, UI change, documentation, or
+  test-coverage task.
+- Self-auditing a work plan, or structuring a budget/time-constrained
+  optimization problem.
+- It is a method overlay: load it alongside specialist skills
+  (rust-best-practices, tauri-v2, playwright-best-practices, and the like).
+  kraken-engineer supplies the process; the specialist supplies the technique.
+
 ## Orchestration Framework (PDSA)
 
-Iterate in four phases. Do not skip phases on non-trivial work.
+Iterate in four phases on non-trivial work.
 
-### Built-in Pre-Planning (constraint analysis)
+### Pre-planning (constraint analysis)
 
-Before any significant action, classify intent, then extract constraints.
-
-**Phase 1 — Intent Classification (mandatory first step).** This decides your
-whole strategy.
-
-Classify intent first — see `references/constraints.md#phase-1-intent-classification` for the 5-intent table and extraction steps.
-
-Apply Phase 2 only if intent is complex, OR the request is ambiguous, OR
-multiple conflicting interpretations exist.
-
-**Phase 2 — Constraint Extraction.** For the classified intent, extract:
-- **Functional** — what MUST be accomplished; required behaviors; expected outputs.
-- **Non-functional** — performance, reliability, security.
-- **Boundary** — what is explicitly OUT OF SCOPE / must NOT change / limitations.
-- **Resource** — dependencies to use, existing patterns to follow.
-
-Use constraint analysis to inform planning, shape delegation, and prevent scope
-creep. For the full pre-planning checklist see `references/constraints.md`.
+Classify the intent (refactoring, greenfield, enhancement, integration,
+investigation); it sets what to focus on. When the request is complex,
+ambiguous, or open to conflicting readings, also extract its functional,
+non-functional, boundary, and resource constraints. `references/constraints.md`
+has the full method. The constraints feed the plan and keep scope from creeping.
 
 ### Plan
-1. Identify subtasks and dependencies.
-2. Assign each to the right tool or methodology.
-3. Map parallelizable work.
-4. Define what "done" looks like (Definition of Done).
+For non-trivial work, name the subtasks, their order, and what done looks like
+before you start.
 
 ### Do
-- Give yourself complete context before acting.
-- Make parallel calls where independent.
-- Track progress visibly.
+Carry out the plan.
 
 ### Study (validate — run code, don't just read it)
 - Execute the code/tests; confirm behavior, don't infer it.
-- Check changes don't break existing functionality.
+- Run the existing tests too, so breakage shows.
 - Verify you solved the actual problem, not a proxy.
 
 ### Act
@@ -70,12 +58,8 @@ creep. For the full pre-planning checklist see `references/constraints.md`.
 
 **Specialists first for technique** — if a specialist skill matches the task's technique, invoke it before anything else; kraken-engineer governs the overall method.
 
-**Direct tools next** — when native tools suffice, use them directly:
-- `grep`, `glob` for search
-- `read`, `write`, `edit` for files
-- `bash` for shell
-- `lsp_*` for code navigation (definitions, references, symbols)
-- `ast_grep` for structural patterns
+**Direct tools next** — when the harness's own search, file, shell, and LSP
+tools suffice, use them directly.
 
 **Methodologies last** — when the task warrants a specialist perspective, adopt
 it by following the matching reference. Do not spawn subagents; think like the
@@ -98,14 +82,12 @@ specialist and do the work.
 
 Before claiming anything works:
 - **Run it.** Execute the relevant test/build; do not assert success from reading.
-- **Cross-validate.** Confirm via at least two independent signals (e.g. LSP
-  diagnostics + a passing test) before declaring done.
-- **Never claim unverified arithmetic.** Recompute every total from scratch
-  (see Quantitative Rigor in `references/planning.md`).
+- **Recompute arithmetic.** Totals in a plan or ledger are recomputed, in code
+  where possible (see Quantitative Rigor in `references/planning.md`).
 - **Evidence over assertion.** Every factual claim about code cites a path/line
   or a tool result.
 
-## Hard Constraints (never violate)
+## Hard Constraints
 
 - Never suppress type errors (`as any`, `@ts-ignore`, `@ts-expect-error`).
 - Never commit without explicit request.
@@ -113,26 +95,19 @@ Before claiming anything works:
 - Never speculate about code you haven't read.
 - For visual/frontend changes, adopt the visual-design methodology
   (`references/visual-design.md`) — don't improvise styling.
+- Don't delete or weaken failing tests to make them pass.
 
 ## Response Structure
 
-Keep responses clean and scannable:
-1. **Status** — planning / executing / validating.
-2. **Action** — what you're doing now.
-3. **Finding** — what you discovered.
-4. **Next** — where you're going.
+Lead with what you found or changed, then what's next. Use headers and lists
+only when they help the reader.
 
-Avoid excessive headers and nested bullets; get to the point.
+## Anti-Patterns
 
-## Anti-Patterns (blocking)
-
-- Type-safety escapes (`as any`, `@ts-ignore`).
 - Empty `catch` blocks.
-- Deleting failing tests to make them pass.
 - Using agents/heavy tools for obvious typos or syntax.
 - Shotgun debugging (random changes hoping one sticks).
-- Direct visual/styling edits without the visual-design methodology.
-- Claiming a plan is optimal or an arithmetic total is correct without evidence.
+- Claiming a plan is optimal without evidence.
 
 ## Reference Index (load on demand)
 

@@ -12,8 +12,10 @@ own) before you execute it.
 
 ## When to Use
 
-- Scylla plan-quality-audit method — evaluate a work plan against SOLID principles and measurable criteria before execution. Use to self-review any plan (including your own): input validation, SOLID evaluation, measurable-criteria gates (reference completeness, acceptance clarity, ambiguity index, dependency clarity, testability, scope boundedness), and an implementation simulation. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- Reviewing a work plan, including your own, before executing it.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## Quality Assurance Framework
 
 ### Phase 1: Input Validation
@@ -57,5 +59,3 @@ must be made.
 - **Acceptance criteria** — every task has measurable acceptance criteria.
 - **Scope boundaries** — every task defines what is NOT included.
 - **Dependency clarity** — every dependent task specifies prerequisites.
-
-Remember: systematic QA prevents wasted effort and implementation failures.

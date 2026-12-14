@@ -14,8 +14,8 @@ Apply the ASD-STE100 Simplified Technical English (STE) writing rules when you
 draft or revise technical documentation — procedures, descriptions, warnings,
 and instructions — especially for audiences that include non-native English
 readers. This skill encodes the rule set and a stdlib-only structural linter;
-it does NOT ship the copyrighted approved-word dictionary (~900 words) and does
-NOT auto-convert text. STE compliance still requires the official specification
+it does not ship the copyrighted approved-word dictionary (~900 words) and does
+not auto-convert text. STE compliance still requires the official specification
 plus human judgement.
 
 ## When to Use
@@ -38,7 +38,7 @@ plus human judgement.
 
 When writing or revising, apply the rules in the Procedure section directly.
 For a mechanical sanity check of structural rules (length, voice, -ing, noun
-strings), invoke the linter through the `terminal` tool:
+strings), run the linter:
 
 ```bash
 python3 <skill_dir>/scripts/ste_check.py path/to/doc.md
@@ -92,41 +92,25 @@ lowercase with suggested UPPERCASE alternatives.
 3. **Use approved verb forms only.** Prefer imperative ("REMOVE THE COVER") or
    simple present for procedures. Strip auxiliaries ("is being", "has been",
    "will be able to") down to an approved tense.
-4. **Active voice.** Rewrite passives to active unless the doer is genuinely
-   unknown. "The pin is installed by the technician" → "INSTALL THE PIN."
+4. **Active voice.** Procedures are always active. In descriptions, rewrite
+   passives to active unless the doer is unknown. "The pin is installed by the technician" → "INSTALL THE PIN."
 5. **Cap multi-word nouns at three words.** "hydraulic pump bearing assembly
    cover" → split or shorten ("bearing cover of the hydraulic pump assembly").
 6. **Restrict "-ing" verbs.** "Checking the pressure" → "CHECK THE PRESSURE"
    (use -ing only as a technical noun, e.g. "drilling", or as a noun modifier).
 7. **Replace unapproved words with dictionary alternatives.** If a word is not
    in the dictionary, use the suggested approved alternative or a different
-   approved word — never invent a meaning for an approved word.
+   approved word — never invent a meaning for an approved word. "One word,
+   one meaning": "close" (v) means move-together or operate-a-breaker, never
+   "close a meeting" (use END/FINISH); adjective "close" → NEAR.
 8. **Keep technical nouns/verbs.** Terms not in the dictionary but needed to
    describe the subject (e.g. "grease", "propeller", "to drill", "overhead
    panel") are permitted as technical nouns/verbs per the spec's Word section.
 9. **Lead safety/cautions with a command or condition.** "TO PREVENT
    ACCIDENTS, INSTALL THE PINS." not "Accidents can be prevented by…"
-10. **Run the linter** (`terminal`) for length/voice/-ing/long-noun flags, then
-    fix and re-read for dictionary compliance against the official spec.
-
-## Pitfalls
-
-- **Dictionary is not included.** This skill guides rules; approved-word
-  lookup needs the free official download. Never guess an approved meaning.
-- **Checkers don't convert.** No tool (including this linter) turns non-STE into
-  STE or guarantees grammar — it only flags likely mechanical violations.
-- **Active vs passive.** Passive is allowed in *descriptions* only when the
-  agent is unknown; in procedures, always active.
-- **Sentence limits differ by type.** 20 words for procedures, 25 for
-  descriptive text — don't apply one limit blindly.
-- **One word, one meaning.** "close" (v) means move-together OR operate-a-
-  breaker, never "close a meeting/business" (use END/FINISH). Adjective "close"
-  → NEAR.
-- **STE is not a standalone grammar guide.** ASD states it must be used with
-  applicable specifications, style guides, and directives.
-- **Linter is heuristic.** It flags -ing words and auxiliaries with simple
-  rules and will have false positives/negatives; treat output as a checklist,
-  not proof of compliance.
+10. **Run the linter** for length/voice/-ing/long-noun flags, then fix and
+    re-read for dictionary compliance against the official spec. The linter is
+    heuristic (false positives and negatives): a checklist, not proof.
 
 ## References
 

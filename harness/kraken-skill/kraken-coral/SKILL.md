@@ -11,8 +11,11 @@ business logic, data fetching, or state management; for those, handle directly.
 
 ## When to Use
 
-- Coral visual/UI-design method — transform functional requirements into accessible, design-system-compliant interfaces. Visual focus only — never touch business logic, data fetching, or state. Use for colors, spacing, layout, animation, responsive behavior, or any UI/visual change. Enforces convention-first design, accessibility (AA/AAA contrast), and 60fps animation performance. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- Any UI or visual change: color, spacing, layout, animation, responsive
+  behavior. Visual layer only.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## Design Framework
 
 ### Phase 1: Design Analysis
@@ -49,5 +52,3 @@ Contrast (AA/AAA) / Focus Indicators / Touch Targets (min size)
 - **Convention first** — use existing patterns before introducing new ones.
 - **Accessibility required** — maintain or improve compliance.
 - **Performance minded** — target 60fps animations.
-
-Remember: design attention to detail transforms functional code into delightful experiences.

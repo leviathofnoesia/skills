@@ -5,14 +5,16 @@ description: "TDD with evidence-gated completion and red-green-refactor."
 
 # TDD & Evidence-Gated Completion (Blitzkrieg discipline)
 
-In Kraken these were enforced by OpenCode lifecycle hooks that intercepted tool calls. A standalone skill can't intercept your tool calls — so adopt
-them as **self-enforced discipline**. The thresholds below are the recommended
-defaults Kraken shipped with; treat them as tunable per project.
+Nothing intercepts your tool calls here: these gates are **self-enforced**. The
+thresholds below are defaults; tune them per project.
 
 ## When to Use
 
-- Blitzkrieg TDD & evidence-gated-completion discipline — self-enforced engineering rigor for implementation work. Use on any implementation task: test plan before code, red to green to refactor, and evidence-gated completion (green build + executed tests + coverage >= 80% + edge cases + presented evidence). Includes planner constraints (atomic verifiable steps, complexity caps) and a pre-completion violation checklist. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- Any implementation task: test plan before code, red → green → refactor, and
+  completion gated on build, test, and coverage evidence.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## 1. Test plan before implementation
 
 Before writing implementation code, write a test plan:

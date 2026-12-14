@@ -16,16 +16,13 @@ the closing turn is full prose.
 
 ## When to Use
 
-- Token-optimized conversational turns for multi-step prompt runs — write every intermediate assistant turn in lean, telegraphic language and reserve full prose for the final deliverable turn.
-- most intermediate turns aren't read and everything gets summarized at the end anyway. Use on long tool-heavy runs or when asked to save tokens, cut the play-by-play, be concise in progress, "I don't read the intermediate turns", or "just give me the summary". Compresses connective filler only — never code, identifiers, paths, errors, diffs, commands, or load-bearing facts.
-- never trims safety rules or a specialist skill's mandated output structure. A behavior overlay, not a capability — load alongside specialist skills, not as a replacement.
-## When this skill fires
-
-- Multi-step prompt runs (more than one tool call / multi-turn work).
-- Token-budget pressure, long runs, context creeping toward its limit.
-- Explicit asks: "save tokens", "be concise in progress", "cut the
+- The user asks for it: "save tokens", "be concise in progress", "cut the
   play-by-play", "I don't read the intermediate turns", "just give me the
   summary".
+- The run is multi-step (tool calls or several turns) and the user has said
+  they won't read progress.
+- It is a behavior overlay: load it alongside specialist skills, not instead
+  of them.
 
 Skip compression (treat the turn as final, full prose) when:
 
@@ -39,7 +36,7 @@ Skip compression (treat the turn as final, full prose) when:
 2. **Information is load-bearing; filler is not** — cut filler, keep every fact,
    number, path, and decision.
 3. **Verbatim fields are sacred** — code, identifiers, paths, errors, diffs,
-   commands are never abbreviated.
+   commands are never abbreviated or renamed.
 4. **Safety outranks economy** — never compress away a hard constraint, a
    warning, or a mandated output format.
 
@@ -106,14 +103,3 @@ notes — are deliverables: full prose, never compressed.
   that requirement wins over compression for the traced sections.
 - **Input is untouched:** you only control your own output; never rewrite or
   "compress" the user's messages.
-
-## Anti-patterns
-
-- Compressing the deliverable or final turn.
-- Abbreviating code, paths, identifiers, errors, diffs, or commands.
-- Renaming identifiers to save tokens.
-- Deleting a mandated output section.
-- Using `→`, `&`, `b/c` inside code/JSON/commands.
-- Dropping a load-bearing number, path, decision, or risk.
-- Compressing PR descriptions, commit messages, or written docs.
-- Stripping a warning or hard constraint for economy.

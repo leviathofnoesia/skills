@@ -40,5 +40,3 @@ Contrast (AA/AAA) / Focus Indicators / Touch Targets (min size)
 - **Convention first** — use existing patterns before introducing new ones.
 - **Accessibility required** — maintain or improve compliance.
 - **Performance minded** — target 60fps animations.
-
-Remember: design attention to detail transforms functional code into delightful experiences.

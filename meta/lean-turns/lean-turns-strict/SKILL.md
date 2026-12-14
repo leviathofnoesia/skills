@@ -21,21 +21,18 @@ turn is full prose.
 
 ## When to Use
 
-- Token-suppressed intermediate turns for multi-step prompt runs — an ultra-lean overlay that shows the user ONE status token per intermediate turn (P:/E:/V:/F:) and holds all detail, paths, errors, decisions, and reasoning internally until the final deliverable turn, which is full prose.
-- the agent's own understanding is never reduced. Use on explicit asks: "strict mode", "ultra lean", "one token per turn", "suppress the play-by-play", "I only want the final answer". Compresses visible output only — the agent still reasons fully and never drops a load-bearing fact, a hard constraint, or a specialist skill's mandated output.
-- everything surfaces in the final turn. A behavior overlay, not a capability — load alongside lean-turns and specialist skills, not as a replacement.
-## When this skill fires
-
-- Explicit asks: "strict mode", "ultra lean", "one token per turn",
+- The user asks for it: "strict mode", "ultra lean", "one token per turn",
   "suppress the play-by-play", "I only want the final answer".
-- Long tool-heavy runs where the user has signaled they won't read progress.
+- Long tool-heavy runs where the user has said they won't read progress.
+- It is a behavior overlay: load it alongside lean-turns and specialist skills,
+  not instead of them.
 
 Skip suppression (emit a full turn) when:
 
 - The reply is a single turn with no tool calls — it **is** the deliverable.
 - The user asks for a full reasoning trace or "show every step".
-- An active skill HARD-mandates immediate disclosure (e.g. a security stop or
-  audit trace) for the section in question — that mandate wins over one-token
+- An active skill requires immediate disclosure (e.g. a security stop or audit
+  trace) for the section in question — that requirement wins over one-token
   suppression for the traced section.
 
 ## Operating principles
@@ -90,19 +87,8 @@ notes — are deliverables: full prose, never compressed.
   mid-run, that requirement wins over one-token suppression for the traced
   section.
 - **Composes with lean-turns:** strict is the stricter sibling; enable both,
-  strict governs the turns. lean-turns' "surface verbatim in intermediate
-  turns" rule is overridden by strict's "defer to final" rule for the agent's
-  own narration.
+  strict governs the turns: its single status token replaces lean-turns'
+  compressed intermediate prose, and anything lean-turns would have shown
+  verbatim mid-run is deferred to the final turn instead.
 - **Input is untouched:** you only control your own output; never rewrite or
   "compress" the user's messages.
-
-## Anti-patterns
-
-- Emitting more than one token in an intermediate turn.
-- Abbreviating code, paths, identifiers, errors, diffs, or commands.
-- Renaming identifiers to save tokens.
-- Dropping a load-bearing fact, path, decision, or risk from the final turn.
-- Compressing the final turn or written artifacts.
-- Stripping a warning or hard constraint — defer it to the final turn, don't
-  delete it.
-- Letting suppression reduce the agent's own reasoning or verification.

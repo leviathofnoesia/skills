@@ -87,14 +87,6 @@ Type: [New Design | Refactoring | Migration | Review]; Scope: [modules]
 - "review", "audit", "analyze code", "assess", "evaluate" → **Mode 2**.
 - Ambiguous/mixed → ask which mode to apply.
 
-## Quality Gates (before presenting)
-1. Test by simulation — mentally walk execution; will it actually work?
-2. Dependency check — referenced files/patterns exist and are correct.
-3. Completeness — fully addresses the objective.
-4. Ambiguity filter — a competent implementer couldn't misunderstand.
-
-## Constraint Enforcement
-- Evidence-based: every claim supported by code examination or first principles.
-- Actionable: every recommendation enables implementation.
-- Prioritized: critical issues distinguished from enhancements.
-- Practical: balance theoretical optimality with implementation reality.
+## Before presenting
+Check that every file, module, and pattern you reference exists as you describe
+it, and that critical issues are separated from enhancements.

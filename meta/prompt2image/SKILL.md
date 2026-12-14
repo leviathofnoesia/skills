@@ -9,7 +9,12 @@ Renders text as a PNG a vision model can OCR for token savings. For long prompts
 
 ## When to Use
 
-- Render a text prompt as a compact monospace PNG image that a vision-capable agent can read for far fewer tokens than the raw text. Use when the user says "prompt to image", "turn this prompt into an image", "make this prompt token-cheap", "compress this prompt visually", or wants to send a long prompt to a vision model without paying full text-token cost. Differentiator: lossless visual encoding via OCR-readable monospace render — no QR decoder needed on the receiving side.
+- The user says "prompt to image", "turn this prompt into an image", "make
+  this prompt token-cheap", or "compress this prompt visually", or wants to
+  send a long prompt to a vision model for fewer tokens than the raw text.
+- The receiver reads the image directly, with no QR decoder. OCR can introduce
+  small errors; for exact transmission use `prompt2qr`.
+
 ## Prerequisites
 
 Pillow must be installed. Check first, install only if missing:
@@ -34,13 +39,9 @@ Run `<skill_dir>/scripts/prompt2image.py --help` for all flags (`--width`, `--fo
 
 ## Deliverable (required in your final response)
 
-Do NOT just print the path and stop. Surface the image for the user:
-1. Print the absolute output path (e.g. `/home/leviath/.../prompt.png`) so the user can open it directly.
-2. Display it inline by reading the file with the `read` tool (`read` on a `.png` renders it in the terminal for the user to see):
-   ```bash
-   # after generating, surface it:
-   # read path=/abs/prompt.png
-   ```
+Don't stop at printing the path; show the image to the user:
+1. Print the absolute output path so the user can open it directly.
+2. Show the image inline with whatever your harness uses to display an image (most file-read tools render a `.png`).
 3. If the render is too large to be useful inline (very tall image), say so and fall back to the path/link only.
 
 

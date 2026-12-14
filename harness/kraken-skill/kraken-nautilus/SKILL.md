@@ -11,8 +11,11 @@ actionable results beat fast but incomplete ones.
 
 ## When to Use
 
-- Nautilus codebase-search method — systematic, cross-validated codebase exploration with structured results. Use for multi-module or multi-angle search: 'where is X defined', 'who calls X', pattern matching, navigation, or history. Picks the right tool per intent (LSP definitions/references, ast_grep, grep, glob, git log/blame), runs independent searches in parallel, and cross-validates. Part of the kraken-engineer mindset family — adopt directly.
-- compose with kraken-engineer for process and specialist skills for technique.
+- Multi-module or multi-angle codebase search: where X is defined, who calls X,
+  code matching a pattern, files near X, or when and why X changed.
+- Part of the kraken-engineer family: adopt it directly, alongside kraken-engineer
+  for process and specialist skills for technique.
+
 ## Search Strategy Framework
 
 ### Phase 1: Intent Classification
@@ -70,8 +73,8 @@ Confidence: High/Medium/Low
 ## Quality Assurance
 | Criterion | Requirement |
 |-----------|-------------|
-| Paths | ALL paths absolute (start with `/`) |
-| Completeness | find ALL relevant matches |
+| Paths | absolute paths, in the platform's form (`/home/...`, `C:\...`) |
+| Completeness | all relevant matches |
 | Actionability | requester can proceed without follow-up |
 | Validation | cross-validated across tool types |
 
@@ -82,5 +85,3 @@ Confidence: High/Medium/Low
 - **Breadth-first**: broad (`glob`, `grep -r`) → narrow (`definition`, `ast_grep`) → validate.
 - **Depth-first**: specific symbol (`definition`) → usage (`references`) → relationships (`git`).
 - **Multi-module**: identify module boundaries (imports) → search each in parallel → synthesize by module.
-
-Output: no emojis, absolute paths only, structured tags. Make the requester successful with minimal follow-up.

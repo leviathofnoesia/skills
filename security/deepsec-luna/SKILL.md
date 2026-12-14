@@ -9,7 +9,9 @@ Every deepsec AI invocation runs on **Luna**.
 
 ## When to Use
 
-- Pin deepsec AI runs to Luna. Use when running deepsec process, revalidate, triage, or sandbox AI commands, or when the user mentions Luna, 5.6-luna, or gpt-5.6-luna for a scan.
+- Running deepsec `process`, `revalidate`, `triage`, or `sandbox` AI commands
+  when the user wants Luna (mentions Luna, 5.6-luna, or gpt-5.6-luna).
+
 ## Pin
 
 On `process`, `revalidate`, and `triage` (including under `sandbox`), always pass:

@@ -1,9 +1,7 @@
 # Learning Habit (collapsed from Kraken's learning-memory)
 
-Kraken persisted learning in a SQLite-backed knowledge system (experience store,
-knowledge graph, pattern detection, spaced repetition). That implementation is
-runtime-bound and not portable — but the **habit** is. After finishing a
-non-trivial task, spend a moment on these four practices. They compound.
+After finishing a non-trivial task, spend a moment on these four practices so
+the next task doesn't re-learn the same lesson.
 
 ## 1. Experience store
 Record: the decision you made, its outcome, and any reusable pattern. One or two

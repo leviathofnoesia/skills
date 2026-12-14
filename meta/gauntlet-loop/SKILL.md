@@ -11,11 +11,13 @@ against a real reference.
 
 ## When to Use
 
-- The original Gauntlet Loop — a self-contained build→critic→rebuild loop that drives an artifact toward a concrete, inspectable quality bar until the agent's real output wins or ties the bar in blind A/B comparison. Pick the bar first.
-- decompose into smallest judgeable pieces.
-- per piece fan out a builder and a separate harsh critic.
-- critic inspects real output vs bar blind, names the single biggest remaining gap, verdict win/tie/lose.
-- loop until win or stop. Lead agent keeps a live progress page. Use when a task needs to get good, not just done.
+- An artifact has to reach a concrete, inspectable quality bar (a shipped
+  comparable, a spec, a benchmark), not just be finished.
+- You want blind build → critic → rebuild rounds until the real output wins or
+  ties the bar.
+- For the same loop wrapped in kraken-engineer's process, use
+  `kraken-gauntlet-loop`.
+
 ## Core rule: pick the bar before the builders fire
 
 The bar is the **single concrete, inspectable, comparable** artifact a critic
@@ -32,7 +34,7 @@ open and judge blind.
 The bar sentence for this task:
 
 > The bar is a real, in-production reference artifact — a shipped comparable
-> product for functional quality, an published spec/RFC for correctness, or a
+> product for functional quality, a published spec/RFC for correctness, or a
 > public benchmark leaderboard for performance — that the critic inspects
 > side-by-side with the agent's real output, blind, and judges on the same axes
 > until the agent wins or ties, or the run is stopped.
@@ -46,8 +48,8 @@ judgment.
 
 One bar, one lead agent, N independent pieces. The lead agent decomposes the
 goal into the smallest pieces that can be improved and judged independently,
-then for each important piece fans out **a builder** and **a separate critic**
-with fresh context.
+then runs **a builder** and **a separate critic** for each important piece.
+The critic always gets fresh context, so it judges blind.
 
 ### Round protocol (per piece)
 
@@ -85,7 +87,9 @@ work against each other; it compares the agent's real output **to the bar**.
 - Does **not** prescribe the architecture or a fixed round count. It constrains
    only the bar and the protocol; the builder and critic decide the approach
    within each piece.
-- Uses subagents for the per-piece builder/critic fan-out. Where the goal needs
+- Runs each critic as a sub-agent. Runs builders as sub-agents when pieces are
+   independent and big enough to repay the hand-off; otherwise builds them
+   itself. Where the goal needs
    a real environment (a browser, a GPU, a running server), drives that through
    ultracode rather than describing it.
 
@@ -125,7 +129,7 @@ work against each other; it compares the agent's real output **to the bar**.
 - [references/bar.md](references/bar.md) — bar template + Claude-of-Duty
    comparison sentence.
 - [references/prompt.md](references/prompt.md) — the copy-pasteable agent prompt.
-- [`kraken-gauntlet-loop`](../harness/kraken-skill/kraken-gauntlet-loop/SKILL.md)
+- [`kraken-gauntlet-loop`](../../harness/kraken-skill/kraken-gauntlet-loop/SKILL.md)
    — the Kraken-family version that composes this loop with kraken-engineer's
    PDSA process, kraken-scylla's measurable-criteria gates, and kraken-architect
    for bar selection.

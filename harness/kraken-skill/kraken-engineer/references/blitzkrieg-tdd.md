@@ -1,8 +1,7 @@
 # TDD & Evidence-Gated Completion (Blitzkrieg discipline)
 
-In Kraken these were enforced by OpenCode lifecycle hooks that intercepted tool calls. A standalone skill can't intercept your tool calls — so adopt
-them as **self-enforced discipline**. The thresholds below are the recommended
-defaults Kraken shipped with; treat them as tunable per project.
+Nothing intercepts your tool calls here: these gates are **self-enforced**. The
+thresholds below are defaults; tune them per project.
 
 ## 1. Test plan before implementation
 

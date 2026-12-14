@@ -6,9 +6,9 @@ here prevents planning failures, scope creep, and implementation surprises.
 
 ## Constraint Satisfaction Framework
 
-### Phase 1: Intent Classification (mandatory first step)
+### Phase 1: Intent Classification
 
-Before any analysis, classify the intent — it sets your whole strategy.
+Classify the intent first; it sets what the rest of the analysis focuses on.
 
 | Intent | Indicators | Primary focus |
 |--------|------------|---------------|
@@ -60,9 +60,9 @@ Rationale: [brief]
 [1-2 sentence summary]
 ```
 
-## Constraint Enforcement
+## What the specification must carry
 
-- **Mandatory classification** — never skip intent classification.
-- **Complete constraint set** — never proceed without boundary constraints.
-- **Ambiguity transparency** — never mask uncertainty as certainty.
-- **Actionable output** — every finding must enable a planning decision.
+- Boundary constraints. When the request states none, write down the boundary
+  you assumed.
+- Uncertainty stated as uncertainty, not resolved by guessing.
+- Findings that each change a planning decision; drop the ones that don't.

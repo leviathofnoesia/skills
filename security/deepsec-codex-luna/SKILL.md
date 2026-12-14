@@ -9,7 +9,9 @@ Run **both** scanners on the same target, both pinned to **Luna**.
 
 ## When to Use
 
-- Dual-scan with deepsec and Codex Security on Luna. Use when combining deepsec with the open-source Codex Security CLI/plugin, running both scanners together, or asking for a Luna dual security scan.
+- Running deepsec and the open-source Codex Security CLI/plugin together on
+  one target, both on Luna (a "Luna dual scan").
+
 ## Luna pin
 
 | Tool | Flag |

@@ -5,12 +5,17 @@ description: "Compress a prompt and encode it as binary QR PNGs."
 
 # Prompt to QR
 
-Gzip-compresses text and splits it across a sequence of QR codes (PNG). Lossless: the receiving agent decodes and gunzips to recover the exact original text. For long prompts — compare the zero text-token cost (QR images are scanned by the receiving agent) versus raw text-token count.
+Gzip-compresses text and splits it across a sequence of QR codes (PNG). Lossless: the receiving agent decodes the codes with a QR decoder and gunzips them to recover the exact original text. The text never passes through the receiver's context as tokens until it is decoded.
 
 ## When to Use
 
-- Compress a text prompt with gzip and encode it as a sequence of lossless binary QR codes (PNG). Use when the user says "prompt to QR", "encode this prompt as QR", "make a QR sequence", "lossless prompt compression", or wants to transmit a prompt via QR codes without any token cost. Differentiator: lossless gzip+binary-QR — exact byte-for-byte reconstruction, unlike the OCR-based prompt2image. Encode-only on this side.
-- decoding documented in references/decoding.md.
+- The user says "prompt to QR", "encode this prompt as QR", "make a QR
+  sequence", or "lossless prompt compression", or wants to send a prompt as QR
+  codes.
+- Exact byte-for-byte reconstruction matters. For an image a vision model reads
+  directly (lossy, OCR), use `prompt2image` instead.
+- This skill encodes only; decoding is in `references/decoding.md`.
+
 ## Prerequisites
 
 segno must be installed. Check first, install only if missing:
@@ -35,14 +40,9 @@ Run `<skill_dir>/scripts/prompt2qr.py --help` for all flags.
 
 ## Deliverable (required in your final response)
 
-Do NOT just print the directory and stop. Surface the QR codes for the user:
-1. Print the absolute output directory (e.g. `/home/leviath/.../qr_out`) so the user can open the files directly.
-2. Display each QR PNG inline by reading it with the `read` tool (`read` on a `.png` renders it in the terminal for the user to scan):
-   ```bash
-   # after generating, surface each code:
-   # read path=/abs/qr_out/qr_000.png
-   # read path=/abs/qr_out/qr_001.png   # ...one per file
-   ```
+Don't stop at printing the directory; show the QR codes to the user:
+1. Print the absolute output directory so the user can open the files directly.
+2. Show each QR PNG inline with whatever your harness uses to display an image (most file-read tools render a `.png`), one per file, so the user can scan them.
 3. If there are many codes (tall list), print the directory path/link and note the count instead of inlining all of them.
 
 

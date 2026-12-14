@@ -48,5 +48,3 @@ Type / File (absolute path) / Confidence
 - **Complete extraction** — don't skip content, even if seemingly irrelevant.
 - **Preserve context** — note where content is partial or unclear.
 - **Structured output** — follow the template for parseability.
-
-Remember: transform visual content into actionable, structured information.
