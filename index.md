@@ -83,6 +83,14 @@
 |Boundaries: A few things are worth fixing in advance. Everything else is judgment.
 |FULL: ./meta/file-organizer/SKILL.md
 
+[game-mode Skill]|source:leviathofnoesia/skills
+|path:meta/game-mode
+|Free RAM for gaming by stopping processes left over from old agent and coding work. Use when the user says game mode, wants max gaming performance, or asks to clear leftover dev or agent processes.
+|Done When: - RAM was measured before and after, with the same command.
+|Boundaries: - **Never stop the live session or harness.** That includes the agent you run
+|Measure: ```powershell
+|FULL: ./meta/game-mode/SKILL.md
+
 [gauntlet-loop Skill]|source:leviathofnoesia/skills
 |path:meta/gauntlet-loop
 |Build, blind-critic, rebuild until the output wins or ties.
