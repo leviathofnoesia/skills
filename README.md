@@ -35,6 +35,21 @@ Skills are grouped by topic to avoid collisions as the collection grows. Each
 skill lives at `TOPIC/SKILL-NAME/` and is a self-contained package
 (`SKILL.md` + optional `scripts/`, `references/`, `assets/`).
 
+### 🎯 Gauntlet Loop
+
+Build, have a separate critic compare the real output blind against a real
+bar, fix the biggest gap, and repeat until ours wins. Each skill first writes
+the kit the loop runs on: a master vision from the owner's own words, one bar
+a critic can open, verified references (uncut footage, papers, moodboards) and
+a prompt in the owner's voice. Pick by budget. Each skill is complete on its
+own, and the one you call is the one that runs.
+
+| Skill | Budget | How it runs |
+|-------|---------|-------------|
+| [gaunt-lite-loop](./meta/gauntlet/gaunt-lite-loop/) | Low limits | One agent, no subagents. Cleared-context critique, script-shuffled blind pairs, measurements first. |
+| [juice-mode](./meta/gauntlet/juice-mode/) | No limits | Departments of subagents, an independent critic bureau with mixed-model panels, QA, and ultra or persistent mode. Chat, we're going in. |
+| [john-wick](./meta/gauntlet/john-wick/) | Cheap subagents | Cheap models (OpenCode with DeepSeek, free tiers) do the mechanical work. The main model keeps art, animation, UI, effects, physics and every taste verdict. |
+
 ### ⚙️ Kraken
 
 Engineering methodology family. A process overlay — load alongside
@@ -49,7 +64,6 @@ constraints, audit, TDD, multimedia analysis, learning-memory).
 | [kraken-cartographer](./harness/kraken-skill/kraken-cartographer/) | Planning with correct, complete, verifiable steps. |
 | [kraken-nautilus](./harness/kraken-skill/kraken-nautilus/) | Codebase search: systematic, cross-validated exploration. |
 | [kraken-abyssal](./harness/kraken-skill/kraken-abyssal/) | External research with every claim version-pinned and cited. |
-| [kraken-gauntlet-loop](./harness/kraken-skill/kraken-gauntlet-loop/) | Quality loop: build, blind-critic, rebuild until it wins. |
 | [kraken-coral](./harness/kraken-skill/kraken-coral/) | UI design: accessible, design-system-compliant. |
 | [kraken-siren](./harness/kraken-skill/kraken-siren/) | Documentation: clear, actionable, quality-checked. |
 | [kraken-poseidon](./harness/kraken-skill/kraken-poseidon/) | Pre-planning constraints: surface requirements, boundaries. |
@@ -72,7 +86,6 @@ long prompts onto cheaper transports.
 | [prompt2image](./meta/prompt2image/) | Render a text prompt as a compact monospace PNG image. |
 | [prompt2qr](./meta/prompt2qr/) | Compress a prompt and encode it as binary QR PNGs. |
 | [ste-writing](./meta/ste-writing/) | Rewrite and check technical text against ASD-STE100 rules. |
-| [gauntlet-loop](./meta/gauntlet-loop/) | Build, blind-critic, rebuild until the output wins or ties. |
 | [swarm-king](./meta/swarm-king/) | Say "Swarm King": one orchestrator runs parallel workers and wakes the main session once. |
 | [file-organizer](./meta/file-organizer/) | Clean up a folder or disk without losing a file. |
 | [game-mode](./meta/game-mode/) | Free RAM for gaming by stopping leftover agent and dev processes. |
@@ -144,12 +157,10 @@ per-skill charts live in each skill's `human.md`.
 | deepsec-orchestrator | 0.41 | 0.98 | +0.57 |
 | auto-impeccable | 0.17 | 0.73 | +0.57 |
 | prompt2image | 0.22 | 0.72 | +0.50 |
-| kraken-gauntlet-loop | 0.43 | 0.90 | +0.48 |
 | kraken-scylla | 0.57 | 1.00 | +0.43 |
 | kraken-pearl | 0.56 | 0.94 | +0.39 |
 | deepsec-v4-pro | 0.21 | 0.58 | +0.36 |
 | clean-code-series | 0.47 | 0.80 | +0.33 |
-| gauntlet-loop | 0.28 | 0.61 | +0.33 |
 | kraken-learning | 0.67 | 1.00 | +0.33 |
 | kraken-engineer | 0.39 | 0.72 | +0.33 |
 | lean-turns | 0.00 | 0.33 | +0.33 |
@@ -168,10 +179,13 @@ per-skill charts live in each skill's `human.md`.
 | kraken-siren | 0.50 | 0.44 | −0.06 |
 | lean-turns-strict | 0.50 | 0.42 | −0.08 |
 
-Mean delta +0.33 across 30 skills; 27 of 30 positive. The three flat/negative
+Mean delta +0.32 across 28 skills; 25 of 28 positive. The three flat/negative
 results are honest: `kraken-nautilus` (the base model already does systematic
 code search well), `kraken-siren` and `lean-turns-strict` (the task did not
 bind to the skill's specific rules).
+
+The three Gauntlet Loop skills are not benchmarked yet: they produce a kit and
+a loop prompt, and their result is the output of a run, not a single answer.
 
 Benchmarks run with internal tooling; the methodology (SkillsBench-style
 with/without A/B, deterministic rubric grading) is described in each

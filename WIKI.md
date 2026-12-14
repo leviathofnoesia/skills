@@ -49,7 +49,7 @@ evidence gates); every other member is a phase or discipline spun out of it:
 | Universal method | kraken-engineer |
 | Plan | kraken-poseidon (constraints) → kraken-cartographer (planning) → kraken-scylla (plan audit) |
 | Explore | kraken-nautilus (codebase search), kraken-abyssal (external research, cited & pinned) |
-| Build | kraken-blitzkrieg-tdd, kraken-gauntlet-loop (quality iteration) |
+| Build | kraken-blitzkrieg-tdd (TDD), [gauntlet skills](./meta/gauntlet/) (quality iteration) |
 | Review/record | kraken-architect, kraken-siren (docs), kraken-pearl (multimedia analysis), kraken-learning (memory), kraken-git-verify (safe git writes) |
 
 ### 🧭 Meta (`meta/`) — prompt economy and agent operations
@@ -61,7 +61,7 @@ Utilities about *how* an agent spends its budget:
   variant. [lean-turns](./meta/lean-turns/) /
   [lean-turns-strict](./meta/lean-turns/lean-turns-strict/) compress
   intermediate conversation turns.
-- **Quality & text**: [gauntlet-loop](./meta/gauntlet-loop/) (build → blind
+- **Quality & text**: [gauntlet skills](./meta/gauntlet/) (build → blind
   critic → rebuild), [ste-writing](./meta/ste-writing/) (ASD-STE100 prose
   rules).
 - **Orchestration**: [swarm-king](./meta/swarm-king/) (say "Swarm King": a
