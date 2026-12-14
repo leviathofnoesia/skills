@@ -152,7 +152,8 @@ ln -s "$PWD/meta/gauntlet/juice-mode" ~/.claude/skills/juice-mode
 
 ## Layout
 
-Each skill is a folder with a `SKILL.md` and, if it needs them, `references/`,
+Each skill is a folder with a `SKILL.md` for the agent, a `README.md` for you
+and, if it needs them, `references/`,
 `scripts/` and `assets/`. Folders group skills by family: `harness/` for
 Kraken, `meta/` for loops, tokens, writing and operations, `security/` for
 scanners, `creative/` for UI work and `software-development/` for method

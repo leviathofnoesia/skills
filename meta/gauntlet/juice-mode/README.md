@@ -1,48 +1,90 @@
 # 🧃 Juice-Mode
 
-**Chat, we're going in.** Juice-Mode is the swarm version of the
-[Gauntlet Loop](../README.md). Huge limits, a harness that can fan out, and the
-whole team cooking at once. JUICERS ONLY.
+**CHAT. CHAT. WE'RE GOING IN.**
 
-## Is this you?
+Juice-Mode is the swarm version of the [Gauntlet Loop](../README.md). Huge
+limits, a harness that fans out, every department cooking at once, and a
+14-hour stream that "ends in 5 minutes" and doesn't. JUICERS ONLY.
+
+## Is this you, Chat?
 
 - ✅ Your limits are huge and your harness runs subagents in parallel.
-- ✅ You want departments, a critic bureau and QA, all at once.
-- ❌ Low limits? Use [`gaunt-lite-loop`](../gaunt-lite-loop/).
+- ✅ You want departments, a critic bureau and QA, all live, all at once.
+- ✅ You have more monitors than sense. Good. You need them.
+- ❌ Low limits? Use [`gaunt-lite-loop`](../gaunt-lite-loop/). Don't be Pepega.
 - ❌ Subagents on cheap models? Use [`john-wick`](../john-wick/).
 
-Juice-Mode burns tokens on purpose. WAYTOODANK for a $20 plan.
+Juice-Mode burns tokens on purpose. On a $20 plan this is WAYTOODANK. You were
+warned. D:
 
-## The lineup
+## The squad
 
-| Who | What they do |
+| Who | Their bit |
 | --- | --- |
-| **The lead** | Owns the vision and the budget. Folds owner notes in at round boundaries. |
-| **Departments** | A head plus parallel builders. Each builder works in its own worktree on files it owns, so nobody's work gets overwritten. |
-| **The critic bureau** | Reports to the lead, not to the departments. Judges come from Claude, GPT and Gemini, because a model that judges its own work is just watching its own stream back at 2× speed. |
-| **Reference runners** | Shoot matched bar and build captures, on/off proofs and regression views from the capture cards. |
-| **QA** | Runs the existing checks, the saved regression views, and cold-play agents. One of them skips every tutorial, like a viewer who says "just skip it" while the guide is still on screen. |
+| **The lead** | The streamer. Owns the vision and the budget. Reads chat (your notes) at round boundaries, not mid-sentence. |
+| **Departments** | A head plus parallel builders, each in its own worktree on files it owns. Nobody's work gets overwritten. Nobody "accidentally" alt-F4s someone else's tab. |
+| **The critic bureau** | Reports to the lead, never to the departments. Judges come from Claude, GPT and Gemini, because a model judging its own work is just watching its own VOD back at 2× speed and calling it a W. |
+| **Reference runners** | Own `CAPTURES.md`. They shoot bar and build with the same camera, same state, same exposure. Uncut. No-commentary. No reaction cam in the corner. |
+| **QA** | Runs the checks, the saved regression views, and the cold-play agents. One of them skips every tutorial, like a viewer typing "SKIP SKIP SKIP" while the guide is still on screen. If that guy can't finish the first session, the UI loses. |
 
-The run stays in the harness's strongest persistent mode: ultracode with a
-self-paced `/loop` in Claude Code, `ultra` or `persistent` effort in Codex, and
-`delegate_task` in T3 Code. It does not block on chat. The owner can try the
-early build and send notes at any time.
+## Stream schedule
+
+It runs in the harness's strongest persistent mode, and it does not stop to
+read chat:
+
+| Harness | Setting |
+| --- | --- |
+| Claude Code | ultracode plus a self-paced `/loop` |
+| Codex | `ultra` or `persistent` effort |
+| T3 Code | `delegate_task` |
+
+The early build goes out fast. You try it, you send notes, and the lead folds
+them in at the next round boundary. No restart. The stream never ends. "Last
+round, Chat." (It is not the last round.)
 
 ## Rules, chat edition
 
 - **No gamba.** A verdict that flips when you swap A and B is a tie, not a W.
-- **One verdict is not a trend.** Rank builds over many blind rounds. One W
-  in chat is not a W on the scoreboard.
-- **Same camera or it didn't happen.** Bar and build are captured with the
-  same view, state and exposure. A better angle is not a better build.
-- **Stalled department? Next video.** If two rounds close no gap, the lead
-  moves that department's budget to the one furthest behind.
-- **Calibrate first.** A critic that cannot find the owner's old complaints on
-  the old build is Clueless and does not vote.
+  We don't spin the wheel on quality.
+- **One W is not a trend.** Builds get ranked over many blind rounds with
+  Bradley-Terry. One W in chat is not a W on the scoreboard. Chat is this
+  real? Only after the order swap.
+- **Same camera or it didn't happen.** A better angle is not a better build.
+  Auto-exposure doing the heavy lifting is COPIUM.
+- **Calibrate first.** A critic that can't find your old complaints on the old
+  build is Clueless and does not vote.
+- **Name the cheat.** Every critic says how a builder could pass without
+  improving anything. Goodhart sends his regards. monkaS
+- **Stalled department? NEXT VIDEO.** Two rounds with no gap closed, and the
+  lead moves that budget to the department furthest behind. No sunk-cost
+  rewatches.
+- **Bugs get a VOD timestamp.** Your bug report becomes a saved view and a
+  regression check that reruns every round, forever. It doesn't come back.
 
-## Files
+## Viewer questions
+
+**Will this cost a lot?** Yes. That is the content.
+
+**Can I talk to it while it runs?** Yes. Your notes become dated quotes and
+calibration items. They steer the next round without a restart.
+
+**Can I make it stop?** It stops on a win, a tie, or you saying stop. Not on a
+timer. Not on vibes. Not when it gets bored. It does not get bored.
+
+**Does it actually beat the bar or does it just say it did?** The critics are
+blind, the pairs are swapped, the panels mix model families, and every claim
+needs a matched capture. GIGACHAD standards. Clueless critics get benched.
+
+## Install
+
+```bash
+npx skills add https://github.com/leviathofnoesia/skills --skill juice-mode
+```
+
+## What's inside
 
 - [SKILL.md](./SKILL.md): the steps, the kit, the gates, how to swarm them,
   and the loop paragraph for the prompt.
 - [references/](./references/): harvest, vision, bar, references, captures,
-  prompt and critics.
+  prompt and critics. Shared with the other two Gauntlet skills.
+- [How the ideas fit together, and who we credit →](../README.md)

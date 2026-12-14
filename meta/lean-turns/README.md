@@ -1,51 +1,63 @@
-# lean-turns
+# 🪶 lean-turns
 
-Token-optimized conversational turns for multi-step prompt runs.
+**You don't read the play-by-play. So the agent stops writing essays
+between tool calls.**
 
-## What it does
+On a long run, an agent writes many in-between turns: "Now I'll look at the
+file…", "Great, that worked, next I'll…". You skip them. You pay for them
+anyway. lean-turns makes those turns short and telegraphic, and saves full
+prose for the one turn you actually read: the final one.
 
-Across a multi-step task an assistant emits many intermediate turns (status,
-narration, tool preamble) that the user largely doesn't read — what matters is
-the **final** turn that hands off the result. lean-turns governs the *economy*
-of the run:
+## Before and after
 
-- **Intermediate turns** → lean, telegraphic language: drop filler/articles, use
-  fragments, status prefixes (`P:`/`E:`/`V:`/`F:`), and symbol shorthand
-  (`→`, `&`, `b/c`, `w/`) in prose only.
-- **Final turn** → full readable prose that delivers the result and cites
-  verification.
+```text
+Before:  I'll start by reading the config file to understand how the
+         routes are set up, and then I'll check the handler.
+After:   P: read config → routes, then handler
+```
 
-It is a **behavior overlay, not a capability** — it composes with specialist
-skills and never overrides their hard constraints or mandated output structure.
+| Prefix | Means |
+| --- | --- |
+| `P:` | planning |
+| `E:` | executing |
+| `V:` | verifying |
+| `F:` | finalizing |
 
-## When it fires
+Shorthand like `→`, `&`, `b/c` and `w/` is allowed in prose only.
 
-- Multi-step runs (more than one tool call / multi-turn work).
-- Token-budget pressure or long runs.
-- Explicit asks: "save tokens", "be concise in progress", "cut the
-  play-by-play", "I don't read the intermediate turns", "just give me the
-  summary".
+## Use it when
 
-Compression is skipped (treat the turn as final) for single-turn deliverables,
-explicit "show every step" requests, and audit/security contexts mandating a
-full trace.
+- A run has many steps or many tool calls.
+- You say "save tokens", "cut the play-by-play", "just give me the summary".
 
-## Hard rules
+It turns itself off for single-turn answers, for "show every step", and for
+audit or security work that needs a full trace.
 
-- Verbatim fields are sacred: code, identifiers, paths, errors, diffs, commands,
-  JSON, URLs, versions are **never** abbreviated.
-- Safety outranks economy: never strip a constraint, warning, or mandated format.
-- Input is untouched — only your own output is governed.
+## Never compressed
 
-See [`SKILL.md`](./SKILL.md) for the full dialect, precedence, and anti-patterns.
+- Code, identifiers, paths, errors, diffs, commands, JSON, URLs and versions
+  stay verbatim.
+- Warnings, constraints and required formats always survive. Safety beats
+  savings.
+- Only the agent's own output changes. Your input is untouched.
 
-## Related
+It is an overlay, not a capability. It sits on top of other skills and never
+overrides their rules.
 
-- [`lean-turns-strict/`](./lean-turns-strict/) — the ultra-lean sibling: one
-  status token per intermediate turn, all detail deferred to the final turn.
+## Measured
+
+With/without A/B on a clean base agent: **0.00 → 0.33 (+0.33)**.
+[Method and chart →](./human.md)
 
 ## Install
 
 ```bash
-npx skills add leviathofnoesia/skills/meta/lean-turns
+npx skills add https://github.com/leviathofnoesia/skills --skill lean-turns
 ```
+
+## Related
+
+- [lean-turns-strict](./lean-turns-strict/): the extreme sibling. One status
+  token per in-between turn, nothing else.
+- [SKILL.md](./SKILL.md): the full dialect, precedence and anti-patterns.
+- [human.md](./human.md): the human guide and the benchmark.

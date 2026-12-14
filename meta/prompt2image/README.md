@@ -1,61 +1,69 @@
-# prompt2image
+# 🖼️ prompt2image
 
-Render a text prompt as a compact monospace PNG that a vision-capable agent can
-OCR for far fewer tokens than the raw text.
+**A picture is worth a thousand tokens. Sometimes literally.**
 
-## What it does
+prompt2image renders a long prompt as a compact black-on-white monospace PNG.
+A vision model reads the image for fewer tokens than the raw text would cost.
 
-Reads text from a file or stdin and renders it as a black-on-white monospace
-PNG. Short lines pass through unchanged; only lines physically wider than
-`--width` are word-wrapped (at a space boundary, no continuation indent). A
-single token wider than `--width` is hard-broken.
+> ⚠️ **Lossy.** OCR can misread a character. When every byte must survive,
+> use [prompt2qr](../prompt2qr/).
 
-This is **not lossless** — OCR can introduce minor transcription errors. For
-exact byte-for-byte transmission, use `prompt2qr`.
+## Use it when
 
-## Usage
+- A prompt is long, and the receiver is a vision model.
+- Small read errors are acceptable.
+
+## Quick start
 
 ```bash
 # From stdin
 echo "Your long prompt here" | python3 <skill_dir>/scripts/prompt2image.py --out prompt.png
 
-# From file
+# From a file
 python3 <skill_dir>/scripts/prompt2image.py input.txt --out prompt.png
 ```
 
-`<skill_dir>` is this skill's folder (canonical: `~/.agents/skills/prompt2image`).
+`<skill_dir>` is this skill's folder, for example
+`~/.agents/skills/prompt2image`.
 
-### Flags
+| Flag | Default | Meaning |
+| --- | --- | --- |
+| `--out` | `./prompt.png` | Output PNG path |
+| `--width` | `1200` | Max image width in px |
+| `--fontsize` | `14` | Font size in px |
 
-| Flag         | Default   | Meaning                          |
-|--------------|-----------|----------------------------------|
-| `--out`      | `./prompt.png` | Output PNG path            |
-| `--width`    | `1200`    | Max image width in px            |
-| `--fontsize` | `14`      | Font size in px                  |
+Short lines pass through unchanged. Only lines wider than `--width` wrap, at a
+space. A single word wider than the image is hard-broken.
 
-## Prerequisites
+## Needs
 
-Pillow. Check first, install only if missing:
+Pillow. Install it only if it is missing:
 
 ```bash
 python3 -c "import PIL" 2>/dev/null || pip install Pillow --break-system-packages
 ```
 
-## Deliverable
+## Good to know
 
-After generating, surface the PNG in your final response: print the absolute
-output path and also render it inline with the `read` tool (`read` on a `.png`
-displays it in the terminal). For very tall renders, say so and give the path
-only.
+- The agent shows the PNG in its final answer: the absolute path plus the
+  image inline. For very tall renders, it gives the path only.
+- Empty input prints `No input` and exits 1.
+- It uses Noto Sans Mono if present, otherwise Pillow's default font with a
+  warning.
+- Invalid UTF-8 is read with replacement characters, not a crash.
 
-## Behavior notes
+## Measured
 
-- Empty / whitespace-only input → `No input` on stderr, exit 1.
-- Font: `/usr/share/fonts/noto/NotoSansMono-Regular.ttf` if present, else
-  `ImageFont.load_default()` with a stderr warning.
-- Invalid UTF-8 → read with `errors='replace'`.
+With/without A/B on a clean base agent: **0.22 → 0.72 (+0.50)**.
+[Method and chart →](./human.md)
 
-## Relationship to prompt2qr
+## Install
 
-`prompt2qr` is the lossless alternative (gzip + binary QR codes). Use it when
-you need exact reconstruction and the receiving side can scan QR codes.
+```bash
+npx skills add https://github.com/leviathofnoesia/skills --skill prompt2image
+```
+
+## What's inside
+
+- [SKILL.md](./SKILL.md) · [scripts/prompt2image.py](./scripts/prompt2image.py)
+  · [human.md](./human.md)

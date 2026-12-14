@@ -1,56 +1,60 @@
-# lean-turns-strict
+# 🤐 lean-turns-strict
 
-Token-suppressed intermediate turns — the ultra-lean sibling of
-[`lean-turns`](../).
+**One token per turn. `P:` `E:` `V:` `F:`. Then the full story at the end.**
 
-## What it does
+The extreme sibling of [lean-turns](../). Every in-between turn shows exactly
+one status token and nothing else. Every path, error, decision and finding is
+kept, then delivered in full prose in the final turn. Nothing is lost. It is
+only held back.
 
-strict mode collapses the *visible* surface of every intermediate turn to
-**exactly one status token**:
+## What you see
 
-| Token | Meaning    |
-|-------|------------|
-| `P:`  | planning   |
-| `E:`  | executing  |
-| `V:`  | verifying  |
-| `F:`  | finalizing |
+```text
+P:
+E:
+E:
+V:
+F:
+<the full final answer>
+```
 
-All substance — paths, errors, decisions, risks, findings, and the agent's full
-reasoning — is retained internally and emitted **only** in the final deliverable
-turn (full prose). The agent's own understanding is never reduced; only the
-output is suppressed. Nothing is lost, it is deferred.
+| Token | Means |
+| --- | --- |
+| `P:` | planning |
+| `E:` | executing |
+| `V:` | verifying |
+| `F:` | finalizing |
 
-It is a **behavior overlay, not a capability** — load alongside `lean-turns` and
-specialist skills.
+## Use it when
 
-## When it fires
+- You say "strict mode", "ultra lean", "one token per turn", "I only want the
+  final answer".
+- A long, tool-heavy run where you won't read progress anyway.
 
-- Explicit asks: "strict mode", "ultra lean", "one token per turn", "suppress
-  the play-by-play", "I only want the final answer".
-- Long tool-heavy runs where the user won't read progress.
+## When it breaks silence
 
-A full turn is emitted (suppression skipped) for single-turn deliverables,
-explicit reasoning-trace requests, and any active skill that **hard-mandates**
-immediate disclosure for the section in question — that mandate wins.
+- Single-turn answers.
+- You ask for the reasoning trace.
+- Another active skill requires a fact to be shown right now. That rule wins.
+  Strict mode never hides a required disclosure.
 
-## Hard rules
+The agent's thinking is not reduced. Only what it prints is.
 
-- Exactly one token visible per intermediate turn; no prose, symbols, or
-  abbreviations in between.
-- Agent understanding intact — internal reasoning is never reduced.
-- Everything deferred surfaces verbatim in the final turn.
-- Safety outranks suppression: a mandated disclosure forces a full turn; strict
-  mode never hides a mandated fact.
+## Honest result
 
-See [`SKILL.md`](./SKILL.md) for the full rules, precedence, and anti-patterns.
-
-## Related
-
-- [`../`](../) — `lean-turns`, the base dialect (intermediate turns stay
-  informative rather than one-token).
+With/without A/B on a clean base agent: **0.50 → 0.42 (−0.08)**. The
+benchmark rubric rewards visible progress, and strict mode hides it on
+purpose. Use it when you truly want silence until the end.
+[Method and chart →](./human.md)
 
 ## Install
 
 ```bash
-npx skills add leviathofnoesia/skills/meta/lean-turns/lean-turns-strict
+npx skills add https://github.com/leviathofnoesia/skills --skill lean-turns-strict
 ```
+
+## Related
+
+- [lean-turns](../): short but informative in-between turns.
+- [SKILL.md](./SKILL.md): the full rules, precedence and anti-patterns.
+- [human.md](./human.md): the human guide and the benchmark.
