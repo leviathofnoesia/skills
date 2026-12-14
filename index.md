@@ -94,7 +94,7 @@
 [gaunt-lite-loop Skill]|source:leviathofnoesia/skills
 |path:meta/gauntlet/gaunt-lite-loop
 |Gaunt-Lite Loop: write and run a Gauntlet Loop kit on low limits, with one agent and no subagents or ultra mode. Harvests the owner's own words into a master vision, picks one bar a critic can open, gathers verified references (uncut footage, papers, moodboards, docs) and writes the loop prompt in the owner's voice through sharpen and reframe. Works for any project. Fresh critics come from cleared context, script-shuffled blind pairs and measurements before taste. Use when the owner asks for Gaunt-Lite or the loop must run without subagents.
-|Steps: 1. **Harvest.** Collect the owner's own words: every prompt, note,
+|Steps: 1. **Harvest.** Read every backlog prompt, note, correction and transcript
 |The kit: Put it in one folder in the project, such as `gauntlet/`.
 |Progressive disclosure, twice: **In the product.** If the product has a user interface, the visio...
 |FULL: ./meta/gauntlet/gaunt-lite-loop/SKILL.md
@@ -102,7 +102,7 @@
 [john-wick Skill]|source:leviathofnoesia/skills
 |path:meta/gauntlet/john-wick
 |John Wick: write and run a Gauntlet Loop kit when subagents run on cheap models (OpenCode with DeepSeek or free models, a cheap second subscription). Harvests the owner's own words into a master vision, picks one bar a critic can open, gathers verified references (uncut footage, papers, moodboards, docs) and writes the loop prompt in the owner's voice through sharpen and reframe. Works for any project. Detects the worker setup or asks for it, gives cheap workers mechanical work under tight contracts, and keeps all creative work on the main model: art, 3D models, animation, UI and UX, effects, complex physics and their verdicts. Use when the owner asks for John Wick.
-|Steps: 1. **Harvest.** Collect the owner's own words: every prompt, note,
+|Steps: 1. **Harvest.** Read every backlog prompt, note, correction and transcript
 |The kit: Put it in one folder in the project, such as `gauntlet/`.
 |Progressive disclosure, twice: **In the product.** If the product has a user interface, the visio...
 |FULL: ./meta/gauntlet/john-wick/SKILL.md
@@ -110,7 +110,7 @@
 [juice-mode Skill]|source:leviathofnoesia/skills
 |path:meta/gauntlet/juice-mode
 |Juice-Mode: write and run a Gauntlet Loop kit as a swarm. Harvests the owner's own words into a master vision, picks one bar a critic can open, gathers verified references (uncut footage, papers, moodboards, docs) and writes the loop prompt in the owner's voice through sharpen and reframe. Works for any project. The loop runs as departments of subagents with an independent critic bureau, mixed-model blind panels, QA, and the harness's ultra or persistent mode (Claude Code ultracode and /loop, Codex ultra or persistent effort, T3 delegate_task). Use when the owner asks for Juice-Mode or a swarm.
-|Steps: 1. **Harvest.** Collect the owner's own words: every prompt, note,
+|Steps: 1. **Harvest.** Read every backlog prompt, note, correction and transcript
 |The kit: Put it in one folder in the project, such as `gauntlet/`.
 |Progressive disclosure, twice: **In the product.** If the product has a user interface, the visio...
 |FULL: ./meta/gauntlet/juice-mode/SKILL.md
