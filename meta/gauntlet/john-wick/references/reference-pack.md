@@ -33,6 +33,9 @@ Gather these kinds, in order of value. Use the row that fits the project.
    postmortems for the techniques the vision needs.
 7. **Real-world material.** For anything physical or photoreal: real photos
    for scale, materials and light, as the pool prompt asks.
+8. **Concept frames.** One generated or drawn frame per hero moment can show
+   builders the target composition, light and layout. Label it `concept`. It
+   guides building only and never replaces the bar.
 
 ## Verify everything
 
@@ -50,6 +53,10 @@ refs/videos.md    product | moment | title | URL | length | timestamps
 refs/papers.md    by theme: title | authors, year | URL | take
 refs/art.md       talks, docs, UI databases: title | URL | take
 refs/moodboard.json (+ optional moodboard.html)   boards of images with takes
+concept/*         generated or drawn concept frames, marked concept
+CAPTURES.md       bar capture recipes, matched cards, controlled pairs,
+                  bug reproductions and regression checks
+captures/*        captured frames and recordings listed in CAPTURES.md
 ```
 
 `REFERENCES.md` must fit on one or two screens. A critic for one piece opens
@@ -58,6 +65,10 @@ only that piece's line, then the details it needs. End it with a Gaps section.
 ## Turning footage into a bar
 
 For blind A/B, capture frames from the reference at the chosen timestamps (for
-example `yt-dlp`, then `ffmpeg -ss <t> -frames:v 1`). Capture the build at the
-same moment, at the same resolution, with no labels that show which is which.
-Keep the frames local and use them only for comparison. Never ship them.
+example `yt-dlp`, then `ffmpeg -ss <t> -frames:v 1`). Write the capture recipe
+first: starting state, view or step, viewport, resolution and settings. Capture
+the build with the same recipe, with no labels that show which is which. Keep
+the frames local and use them only for comparison. Never ship them.
+
+Follow [captures.md](captures.md) for capture cards, matched pairs, controlled
+on/off proofs and regression views.

@@ -1,8 +1,7 @@
 # Skills
 
-Agent skills for Claude Code, Codex, OpenCode, Cursor and any harness that
-reads `SKILL.md`. They cover quality loops, engineering method, token savings,
-technical writing, UI polish, housekeeping and security scans.
+Drop-in skills that make your agent better at one job each. They work in
+Claude Code, Codex, OpenCode, Cursor and any harness that reads `SKILL.md`.
 
 [![skills.sh](https://skills.sh/b/leviathofnoesia/skills)](https://skills.sh/b/leviathofnoesia/skills)
 
@@ -12,7 +11,14 @@ Maintained by [leviathofnoesia](https://github.com/leviathofnoesia).
 npx skills add leviathofnoesia/skills
 ```
 
+**Jump to:** [Gauntlet Loop](#gauntlet-loop) · [Kraken](#kraken) ·
+[Token economy](#token-economy) · [Writing](#writing) · [Creative](#creative) ·
+[Software development](#software-development) · [Operations](#operations) ·
+[Security](#security) · [Install](#install)
+
 ## Pick a skill
+
+Start from what you want. The right column is the skill to call.
 
 | I want to. | Use |
 | --- | --- |
@@ -32,18 +38,21 @@ npx skills add leviathofnoesia/skills
 
 ## Gauntlet Loop
 
-Build, have a separate critic compare the real output blind against a real
-bar, fix the biggest gap, and repeat until ours wins. Each skill first writes
-the kit the loop runs on: a master vision from the owner's own words, one bar
-a critic can open, verified references (uncut footage, papers, moodboards) and
-a prompt in the owner's voice. Pick by budget. Each skill is complete on its
-own, and the one you call is the one that runs.
+**Your build versus the best thing in its genre.** A blind critic compares
+them. The biggest gap gets fixed. Repeat until yours wins.
+
+Before the loop starts, the skill reads every backlog prompt you ever wrote
+about the project, finds what you actually want, picks a real bar to beat, and
+writes the loop prompt in your voice. You get a usable build early, and your
+notes steer the next round. [How it all fits together →](./meta/gauntlet/README.md)
+
+Same loop, three budgets. Pick by wallet:
 
 | Skill | Budget | How it runs |
 | --- | --- | --- |
-| [gaunt-lite-loop](./meta/gauntlet/gaunt-lite-loop/) | Low limits | One agent, no subagents. Cleared-context critique, script-shuffled blind pairs, measurements first. |
-| [juice-mode](./meta/gauntlet/juice-mode/) | No limits | Departments of subagents, an independent critic bureau with mixed-model panels, QA, and ultra or persistent mode. Chat, we're going in. |
-| [john-wick](./meta/gauntlet/john-wick/) | Cheap subagents | Cheap models (OpenCode with DeepSeek, free tiers) do the mechanical work. The main model keeps art, animation, UI, effects, physics and every taste verdict. |
+| 🪫 [gaunt-lite-loop](./meta/gauntlet/gaunt-lite-loop/) | Low limits | One agent, no subagents. Cleared-context critique, script-shuffled blind pairs, measurements first. |
+| 🧃 [juice-mode](./meta/gauntlet/juice-mode/) | No limits | Departments of subagents, an independent critic bureau with mixed-model panels, QA, and ultra or persistent mode. Chat, we're going in. |
+| 🐕 [john-wick](./meta/gauntlet/john-wick/) | Cheap subagents | Cheap models (OpenCode with DeepSeek, free tiers) do the mechanical work. The main model keeps art, animation, UI, effects, physics and every taste verdict. |
 
 ## Kraken
 

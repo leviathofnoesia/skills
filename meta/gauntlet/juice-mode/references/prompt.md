@@ -27,7 +27,11 @@ coming through holes in the roof. These are its patterns:
 | Method without architecture | "Build the scene in code" | Constrain only what makes the test honest. |
 | Name the key tradeoff, leave the call | "Work out what you can bake ahead of time and what needs to react as I move" | Name the one tradeoff that decides quality and let the agent work it out. |
 | A narrow start | "Start with one room" | Name the first slice. |
+| Walkthrough before a new area | "Walk me through the transition and what I'd see and hear room by room. Don't implement it yet." | Ask for the beat-by-beat walkthrough before building a new area, so the owner can steer it. |
 | An early, usable result | "Give me a local link as soon as I can walk around" | Ask for the first usable build early, then keep improving it. |
+| Play it while you build | "I opened the local URL it gave me and walked around" | Keep the early build open so the owner can send notes while the loop runs, without a restart. |
+| A report you can reproduce | "The light blinks in this corridor as I walk in and out." | Reproduce from the owner's view and action, save the view, repeat the movement and keep a regression check. |
+| Proof of the feature, not the angle | bounced light on and off with the camera and exposure held fixed | Judge matched captures and controlled on/off pairs. |
 
 Write it in the owner's voice, in first person and plain words. Use paragraphs,
 not bullet lists. Name no frameworks or techniques unless they are the test.
@@ -46,7 +50,18 @@ Study [rawest material] for [what to take]. [Method constraint]. Work out [the k
 The bar is [the real thing that owns each moment]. [LOOP PARAGRAPH: copy it from
 the end of SKILL.md and fill it in.]
 
-Start with [first slice]. Give me [a link or build] as soon as I can [use it].
+Start with [first slice]. Write a short walkthrough of each new area before you
+build it: what I see and hear, beat by beat. Give me [a link or build] as soon
+as I can [use it], and keep it open so I can send notes while you work. Fold my
+notes into the plan without starting over.
+
+When I report something wrong, reproduce it from the view, state and action I
+describe. Save the bad capture, repeat the same view and movement after the
+fix, and check nearby views that share the system. Keep a regression check for
+every reported bug and rerun it every round. Judge changes in matched captures
+with the same state, view, viewport and settings. To show what one feature
+adds, capture it on and off in the same view with camera, state and exposure
+locked. Mark generated concept images as concept, never as the bar.
 ```
 
 Do not prescribe the architecture, the split or a round count. The loop paragraph
@@ -59,8 +74,9 @@ Based on pstack `sharpen`
 Before you rewrite the draft, answer these four questions:
 
 1. What would a top professional do here that the owner did not ask for? For
-   example: a vertical slice first, or cold playtests where the tester thinks
-   aloud.
+   example: a vertical slice first, cold playtests where the tester thinks
+   aloud, a walkthrough before a new area, matched captures and on/off proofs,
+   or a regression check from every reported bug.
 2. What is the rawest material? For example: uncut footage instead of store
    shots, exported builds instead of editor captures, and the owner's exact
    quotes.
@@ -107,9 +123,14 @@ al., "The impact of tutorials on games of varying complexity" (CHI 2012).
 - [ ] Names how the owner will try to break it, and requires the worst view or
       path to match the best one.
 - [ ] Names the one key tradeoff and leaves the decision to the agent.
-- [ ] Names a narrow first slice and asks for a usable build as soon as it
-      works.
+- [ ] Names a narrow first slice and asks for a walkthrough and a usable build
+      as soon as it works.
+- [ ] Can be steered by the owner while the loop runs, without a restart.
 - [ ] Names the bar in one sentence and the rawest material for it.
+- [ ] Requires matched captures, a controlled on/off pair for each feature
+      claim, and a saved regression check for each reported bug.
+- [ ] `CAPTURES.md` has a capture recipe for each bar moment. Generated concept
+      frames are marked concept and never named as the bar.
 - [ ] The loop paragraph comes from SKILL.md and follows
       `critics.md`: cold use, blind pairs with the order swapped, calibration
       against the owner's notes, and one named cheat.

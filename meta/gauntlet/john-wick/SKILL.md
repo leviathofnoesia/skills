@@ -25,25 +25,31 @@ disliked the result.
 
 ## Steps
 
-1. **Harvest.** Collect the owner's own words: every prompt, note,
-   correction and reaction about the project, oldest first. Keep exact quotes
-   with dates. Load [references/harvest.md](references/harvest.md).
-2. **Vision.** Write the master vision. A stranger must understand it and the
+1. **Harvest.** Read every backlog prompt, note, correction and transcript
+   about the project raw, with recency bias. Keep exact quotes with dates and
+   infer the real intent behind them. For each correction, keep the view,
+   action and state behind it when known. Load [references/harvest.md](references/harvest.md).
+2. **Vision.** Write the master vision, including one beat-by-beat
+   walkthrough of the user's path. A stranger must understand it and the
    owner must agree with it. Load [references/vision.md](references/vision.md).
 3. **Bar.** Choose the strongest concrete bar an agent can open and compare
    against, and state it in one sentence. Load
    [references/bar.md](references/bar.md).
-4. **Reference pack.** Gather and verify the rawest references for each piece
-   of the vision. Load
-   [references/reference-pack.md](references/reference-pack.md).
+4. **Reference pack and captures.** Gather and verify the rawest references
+   for each piece of the vision. Write a capture recipe for each bar moment in
+   `CAPTURES.md`, with saved regression views for the owner's reported defects.
+   Load [references/reference-pack.md](references/reference-pack.md) and
+   [references/captures.md](references/captures.md).
 5. **Prompt.** Draft the loop prompt in the owner's voice, then sharpen it and
    reframe it. Load [references/prompt.md](references/prompt.md) and
    [references/critics.md](references/critics.md). Use the loop paragraph at
    the end of this file.
 6. **Hand off.** Put the kit in the project where the loop's agents can read
-   it. Show the owner the vision summary, the bar sentence and the final
-   prompt. Taste calls stay with the owner. Start the loop only when the owner
-   says so, by running the final prompt.
+   it. Show the owner the vision summary, the walkthrough, the bar sentence and
+   the final prompt. Taste calls stay with the owner. Start the loop only when
+   the owner says so, by running the final prompt. Give the owner the first
+   usable slice as soon as it works, and fold their notes back in as dated
+   quotes and calibration items without a restart.
 
 ## The kit
 
@@ -53,7 +59,8 @@ Put it in one folder in the project, such as `gauntlet/`.
 | --- | --- | --- |
 | `VISION.md` | people, lead agent | the product, the hero moments, the loop, unlock order, owner quotes, done-means |
 | `REFERENCES.md` | lead agent | an index: one line per piece, pointing into `refs/` |
-| `refs/*` | one builder or critic | footage with timestamps, papers, moodboards, docs |
+| `refs/*` | one builder or critic | footage with timestamps, papers, moodboards, docs, concept frames |
+| `CAPTURES.md` | lead, builders, critics | capture recipes per bar moment, matched cards, controlled on/off pairs, bug views and regression checks |
 | `GAUNTLET.md` | lead agent | the final prompt, in the owner's voice |
 
 ## Progressive disclosure, twice
@@ -75,11 +82,23 @@ only its piece of the vision and the references.
 - [ ] Every link was opened in this run. Links that failed are dropped or
       listed as gaps.
 - [ ] The bar is something a fresh critic can open, not a description of it.
-- [ ] Each reference names the piece and the moment of use it is for.
+- [ ] Every bar moment has a capture recipe in `CAPTURES.md`; matched captures
+      use the same state, view, viewport and settings.
+- [ ] Each reference names the piece and the moment of use it is for. Generated
+      concept frames are marked concept, never bar.
+- [ ] The vision has one beat-by-beat walkthrough. Each new area is walked
+      through before it is built.
 - [ ] The prompt leaves the architecture, the split and the round count to the
       agent, and leaves taste calls to the owner.
+- [ ] The prompt was drafted in the owner's voice, then put through `sharpen`
+      and `reframe` as two separate passes (`references/prompt.md`).
 - [ ] Critics must reproduce the owner's past reactions on the old build
-      before their verdicts count.
+      before their verdicts count, and rerun saved regression views every round.
+- [ ] Every feature claim has a controlled on/off pair with camera, state and
+      exposure held fixed.
+- [ ] The first usable slice reaches the owner early. Owner notes during the
+      run are dated quotes and calibration items that steer the next round
+      without a restart.
 - [ ] The prompt's loop paragraph matches this skill's budget.
 
 ## Not for
@@ -122,17 +141,21 @@ Write the answer at the top of the progress page as the worker roster.
 - complex physics, simulation maths and anything where a subtle error is
   hard to see
 - architecture decisions and the final merge
-- the vision, the prompt, sharpen and reframe
-- every blind verdict on a creative piece
+- the vision, the walkthrough, the prompt, sharpen and reframe
+- capture recipes, controlled on/off proofs and every blind verdict on a
+  creative piece
 
 **Cheap workers get:**
 
 - harvest scripts and transcript searches
 - link, image and quote checks
-- finding footage and pulling frames at given timestamps
+- finding footage and pulling frames at given timestamps under a capture recipe
+- matched bar and build captures under a fixed card, and on/off captures with
+  settings locked
 - first-pass paper search (the main model checks each take before it is used)
 - running tests, headless checks and balance sweeps, and reporting the numbers
-- reproducing bugs and bisecting regressions
+- reproducing owner-reported bugs from the saved view and action, bisecting
+  regressions, and rerunning saved regression checks across nearby views
 - data, save and config plumbing, and boilerplate
 - mechanical refactors listed file by file
 - measurable critique: first-view element counts, timings, frame budgets and
@@ -146,16 +169,20 @@ Every task given to a cheap worker states:
 - one command that proves it is done, such as a test, a check or a script
 - the output format, such as a diff, a table or a JSON file
 - when to stop and report instead of guessing
+- for any capture, the capture card fields: build, state, view, settings and
+  action
 
 The main model runs the proof command and reads the diff before a merge. If a
 worker fails the same task twice, the main model does it.
 
 ## Two kinds of critic
 
-- **Measurable axes:** cheap critics run the scripts and report numbers. A
-  number that gets worse blocks a merge.
-- **Creative axes:** only the main model judges, blind and in pairs, twice
-  with the order swapped.
+- **Measurable axes:** cheap critics run the scripts and report numbers,
+  including matched captures, on/off measurements and saved regression views.
+  A number or view that gets worse blocks a merge.
+- **Creative axes:** only the main model judges from matched captures, blind
+  and in pairs, twice with the order swapped. For a claim about one feature,
+  it judges the controlled on/off pair.
 
 A cheap model's opinion on taste never counts as a verdict.
 
@@ -165,13 +192,18 @@ Copy this into the prompt and fill in the brackets.
 
 ```
 Your subagents run on cheaper models: [worker roster]. Give them the
-mechanical work only: searches, link checks, frame pulls, test runs,
-measurements, bug repros, plumbing and listed refactors. Give each one the
-files it owns, one command that proves it is done and an output format. Keep
-everything creative yourself: art, models, animation, UI and UX, effects,
-complex physics and the final merge. Cheap critics report the measurable
-axes. You judge the creative axes, blind and in pairs against the bar, twice
-with the order swapped, after you find my notes in [VISION.md calibration
-section] on the old build. Keep a live progress page. Loop until ours
-wins or I stop you.
+mechanical work only: searches, link checks, frame pulls under the capture
+recipes in [CAPTURES.md], matched captures, on/off captures with settings
+locked, test runs, measurements, bug repros and their saved regression checks
+across nearby views, plumbing and listed refactors. Give each one the files it
+owns, one command that proves it is done, an output format and the capture
+card for any capture. Keep everything creative yourself: art, models,
+animation, UI and UX, effects, complex physics and the final merge. Cheap
+critics report the measurable axes. You judge the creative axes from matched
+captures, blind and in pairs against the bar, twice with the order swapped,
+after you find my notes in [VISION.md calibration section] on the old build
+and reproduce the saved bug views. Give me a usable build early so I can try
+it and send notes while you work; write the walkthrough of each new area
+before you build it, and fold my notes in without restarting. Keep a live
+progress page. Loop until ours wins or I stop you.
 ```

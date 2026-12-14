@@ -7,7 +7,7 @@ thing that plays that role for this project.
 
 ## Tests for a bar
 
-A good bar passes all four:
+A good bar passes all five:
 
 1. **Openable.** A critic can load it now: a file, a frame, a page, a number.
    "As good as Stripe" is not a bar. Stripe's checkout page, captured at the
@@ -18,6 +18,10 @@ A good bar passes all four:
    bars. One product rarely owns every moment.
 4. **Blindable.** Labels, logos and file names can be stripped so the critic
    cannot tell which side is ours.
+5. **Reproducible.** The bar and our build can be captured with the same
+   recipe: same starting state, view or step, viewport, resolution and
+   settings. A frame without its moment cannot be matched. See
+   [captures.md](captures.md).
 
 ## Bars by kind of project
 
@@ -32,11 +36,14 @@ A good bar passes all four:
 If no real comparable exists, the bar is a measurable property any critic can
 check without taste: a frame budget, an error bound, a pass rate. Say which.
 
+A generated or concept image is not a bar. It can show builders the intended
+composition, light or layout. Only a real artifact owns the bar.
+
 ## The sentence
 
 State the bar in one sentence: what it is, for which moments, and how the
 critic compares. Example:
 
 > The bar is frames from uncut no-commentary footage of the genre's best games
-> at the same moment of play, compared blind and in pairs with our exported
-> build at that moment.
+> at the same moment of play, captured and compared blind and in pairs with
+> our exported build at that same moment, view and settings.

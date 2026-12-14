@@ -10,8 +10,9 @@ The skill's budget section decides who plays the critic.
    the problems in the owner's calibration notes (see `harvest.md`) on its own.
    If it finds fewer than most of them, change the critic, not the build.
 2. **Name the cheat.** The critic writes one sentence on how a builder could
-   pass its test without improving the product. That cheat is then checked for
-   every round.
+   pass its test without improving the product, for example a staged angle, a
+   changed exposure, a cherry-picked frame or a fix that works at only one
+   saved view. That cheat is checked for every round.
 
 ## How a critic judges
 
@@ -19,16 +20,29 @@ The skill's budget section decides who plays the critic.
   description, a diff or a plan.
 - **Use it cold first.** Use it as a stranger would, thinking aloud, before
   reading anything the builder wrote.
-- **Compare blind and in pairs.** Two items per call: our capture and the bar
-  at the same moment. Strip names, logos and file names. Use a script to
-  assign random A/B labels.
+- **Match the conditions.** Count only captures made under the same card:
+  state, view, viewport, resolution and settings. Strip names, logos and file
+  names, and use a script to assign random A/B labels. A moved camera or a
+  changed exposure makes the pair invalid. See [captures.md](captures.md).
 - **Swap the order.** Judge each pair twice with the order swapped. A verdict
   that flips is a tie.
+- **Prove one feature at a time.** When a claim is about what one system adds,
+  judge a controlled pair with that system on and off. The camera, state,
+  exposure and other settings stay fixed.
 - **Ask for evidence.** Each claim points at something visible in the
   capture.
 - **Name one gap.** Name the biggest remaining gap and send it back as the next
   round's goal. Do not send a list.
 - **Win, tie or lose.** Never "improved". A tie counts as a win.
+
+## Bug reports and regression views
+
+Treat an owner's bug report as a symptom. The owner may name the wrong system.
+Reproduce it from the reported view, action and state before judging a fix.
+Repeat the same view and movement after the fix, then check nearby views or
+states that share the system. Rerun every saved regression check each round.
+A fix that fails its saved view, a neighbor view or a regression check is a
+lose.
 
 ## Over many rounds
 
