@@ -259,4 +259,12 @@
 |How to Run: When writing or revising, apply the rules in the Procedure section directly.
 |FULL: ./meta/ste-writing/SKILL.md
 
+[swarm-king Skill]|source:leviathofnoesia/skills
+|path:meta/swarm-king
+|Trigger this if the user says 'Swarm King'. Main session stays quiet; one orchestrator runs parallel workers and wakes it once.
+|When to Use: - The user says "Swarm King". Saying it is the explicit request to spawn
+|Roles: ```text
+|Steps: 1. **Brief.** Turn the request into a contract: the goal, the deliverable,
+|FULL: ./meta/swarm-king/SKILL.md
+
 <!-- END SKILL-COMPILER MANAGED SECTION -->
