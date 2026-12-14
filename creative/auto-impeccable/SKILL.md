@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [design, impeccable, tour, loop, refine, ui, quality-bar]
-    related_skills: [impeccable, kraken-engineer, kraken-gauntlet-loop, command-code-cli]
+    related_skills: [impeccable, kraken-engineer, juice-mode, command-code-cli]
 ---
 
 # Auto-Impeccable — Guided Skill Tour / Refine Loop

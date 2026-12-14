@@ -7,13 +7,13 @@ license: MIT
 metadata:
   hermes:
     tags: [prompting, planning, gauntlet, quality-loop, spec-writing]
-    related_skills: [kraken-gauntlet-loop, kraken-cartographer, kraken-scylla]
+    related_skills: [juice-mode, kraken-cartographer, kraken-scylla]
 ---
 
 # kraken-prompt-gauntlet
 
 Upgrade a raw user brief/prompt into a build-grade prompt (spec) using the
-kraken-gauntlet-loop quality loop composed with kraken-cartographer planning.
+Gauntlet Loop (`meta/gauntlet/`) composed with kraken-cartographer planning.
 The artifact under iteration is the PROMPT itself; the bar is buildability
 (completeness, specificity, executability, coherence, low ambiguity).
 
