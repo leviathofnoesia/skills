@@ -62,10 +62,18 @@ User  <->  Main session  ->  Orchestrator  ->  Workers (builders, reviewers)
 ## Rules
 
 - No progress pings. Worker and reviewer messages never reach the user.
-- One orchestrator per swarm. Workers do not spawn workers.
+- One orchestrator per swarm. Only the orchestrator gets the spawn tool.
+  Workers are leaves: give them no spawn tool.
 - Report faithfully. A failed check or a skipped step goes in the report.
-- If the harness cannot nest agents, the main session acts as orchestrator:
-  run workers in the background, read only their final results, and still
-  speak to the user only at a human-in-the-loop ask or the final report.
 - Stop each worker when its piece is done. Stop the orchestrator if the user
   cancels or changes the goal.
+
+## Nested or flat
+
+- **Nested (default):** the orchestrator spawns the workers. In Claude Code
+  this needs the `Agent` tool on the orchestrator and a spawn depth of at
+  least 2 (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`, default 3).
+- **Flat:** if nesting is off (depth 1) or the harness has no nesting, the
+  main session acts as orchestrator. It runs workers in the background, reads
+  only their final results, and still speaks to the user only at a
+  human-in-the-loop ask or the final report.
