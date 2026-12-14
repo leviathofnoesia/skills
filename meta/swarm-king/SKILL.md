@@ -39,14 +39,15 @@ User  <->  Main session  ->  Orchestrator  ->  Workers (builders, reviewers)
 1. **Brief.** Turn the request into a contract: the goal, the deliverable,
    the done-checks (tests, typecheck, a render, a measurement), and the stop
    points that need the user. Ask the user only if a must-have is unknown.
-2. **Launch one orchestrator** in the background with that brief. Use the
-   harness's background or delegate tool, never a foreground call that blocks
-   the chat.
+2. **Launch one orchestrator** in the background with that brief, in full
+   access mode (see Permissions). Use the harness's background or delegate
+   tool, never a foreground call that blocks the chat.
 3. **Orchestrator plans.** It writes a spec that names each worker's file
    ownership and interfaces up front, so parallel workers never touch the same
    file.
-4. **Orchestrator spawns builders in parallel,** one per piece. Each gets its
-   slice of the spec, its owned files, and its done-check.
+4. **Orchestrator spawns builders in parallel,** one per piece, each in full
+   access mode. Each gets its slice of the spec, its owned files, and its
+   done-check.
 5. **Orchestrator checks.** It runs the done-checks itself. Then it spawns
    fresh-context reviewers for the pieces that matter. It sends fixes back to
    builders and repeats until the checks pass and the reviewers find nothing
@@ -67,6 +68,21 @@ User  <->  Main session  ->  Orchestrator  ->  Workers (builders, reviewers)
 - Report faithfully. A failed check or a skipped step goes in the report.
 - Stop each worker when its piece is done. Stop the orchestrator if the user
   cancels or changes the goal.
+
+## Permissions
+
+- Run every agent in full access mode: the main session, the orchestrator,
+  and every worker and reviewer.
+- On OpenCode, `auto` does not cover most commands. A worker has no channel
+  to ask the user for approval, so a permission prompt stalls or fails the
+  swarm.
+- A child cannot exceed its parent's mode. Before launch, confirm the main
+  session is `full-access`. If it is narrower, ask the user to switch it, or
+  get the approval up front. Do not launch a narrower swarm.
+- Where the spawn tool takes a runtime mode, pass `full-access` explicitly
+  instead of `inherit`. The orchestrator passes the same mode to each worker.
+- On a harness without runtime modes, use its full-access or bypass setting
+  when it has one.
 
 ## Nested or flat
 
