@@ -74,6 +74,7 @@ long prompts onto cheaper transports.
 | [ste-writing](./meta/ste-writing/) | Rewrite and check technical text against ASD-STE100 rules. |
 | [gauntlet-loop](./meta/gauntlet-loop/) | Build, blind-critic, rebuild until the output wins or ties. |
 | [file-organizer](./meta/file-organizer/) | Clean up a folder or disk without losing a file. |
+| [game-mode](./meta/game-mode/) | Free RAM for gaming by stopping leftover agent and dev processes. |
 
 ### 🔐 Security
 
