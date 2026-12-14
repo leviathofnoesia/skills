@@ -16,6 +16,8 @@ def main() -> int:
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     output = result.stdout + result.stderr
@@ -27,9 +29,8 @@ def main() -> int:
 
     found = re.search(r"Found (\d+) skills", output)
     required = [
-        "Render a text prompt as a compact monospace PNG image",
-        "Compress a text prompt with gzip and encode it as a sequence",
-        "Differentiator:",
+        "Render a text prompt as a compact monospace PNG image.",
+        "Compress a prompt and encode it as binary QR PNGs.",
     ]
     missing = []
     if not found or int(found.group(1)) < 16:
