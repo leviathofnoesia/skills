@@ -41,8 +41,8 @@ still have the idea.
 
 - Use short sentences and common words, with one idea per sentence.
 - Use the owner's names for things.
-- Put real intent above literal requests. Drop details that do not change the
-  result.
+- Put real intent above literal requests. Trace active decisions back to the raw
+  messages. A narrow first slice must still lead to the full goal.
 - Question big-picture choices as you write: what is this for, who uses it,
   and what would make it simpler? Keep only what survives.
 - Leave out roadmap dates, implementation details and file paths.

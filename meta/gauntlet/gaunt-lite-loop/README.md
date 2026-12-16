@@ -23,7 +23,7 @@ fights it like this:
 | --- | --- |
 | **Separate passes** | Build first. Critique later, from a cleared context (`/clear` or a new session). The progress page carries the state. |
 | **Critic cards** | The critic sees only the bar captures and ours, made with the same recipe and labeled by a script. It can't tell which one is ours. |
-| **Swap and judge again** | Every pair is judged twice with the order swapped. A verdict that flips is a tie. |
+| **Swap and judge again** | Every pair is judged twice with the order swapped. A flip needs another comparison. |
 | **Measure first** | Counts, timings, frame budgets and saved regression checks run before any taste call. |
 | **Calibrate once** | Before round one, the critic must find your old complaints on the old build. If it can't, its verdicts don't count. |
 

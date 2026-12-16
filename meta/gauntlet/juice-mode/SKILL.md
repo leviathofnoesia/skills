@@ -8,7 +8,7 @@ description: >-
   The loop runs as departments of subagents with an independent critic bureau,
   mixed-model blind panels, QA, and the harness's ultra or persistent mode
   (Claude Code ultracode and /loop, Codex ultra or persistent effort, T3
-  delegate_task). Use when the owner asks for Juice-Mode or a swarm.
+  delegate_task). Use when the owner asks for Juice-Mode.
 ---
 
 # Juice-Mode
@@ -16,10 +16,10 @@ description: >-
 This version swarms: departments of subagents, an independent critic bureau
 and the harness's strongest persistent mode.
 
-Write the brief that a Gauntlet Loop runs on, then run it. A loop is only as
-good as its goal, its bar and its critics. Most failed loops had a vague goal,
-a bar no critic could open, or critics that scored high while the owner still
-disliked the result.
+Follow the requested scope. For prompt only, return just the prompt with
+the vision, walkthrough and bar inline. Defer worker setup to execution.
+For a full kit, write the files below. For a run, use the kit and start
+without another approval. Respect the owner's limits in every mode.
 
 ## Steps
 
@@ -28,8 +28,8 @@ disliked the result.
    infer the real intent behind them. For each correction, keep the view,
    action and state behind it when known. Load [references/harvest.md](references/harvest.md).
 2. **Vision.** Write the master vision, including one beat-by-beat
-   walkthrough of the user's path. A stranger must understand it and the
-   owner must agree with it. Load [references/vision.md](references/vision.md).
+   walkthrough of the user's path. A stranger must understand it and it must reflect
+   the owner's decisions. Load [references/vision.md](references/vision.md).
 3. **Bar.** Choose the strongest concrete bar an agent can open and compare
    against, and state it in one sentence. Load
    [references/bar.md](references/bar.md).
@@ -42,12 +42,25 @@ disliked the result.
    reframe it. Load [references/prompt.md](references/prompt.md) and
    [references/critics.md](references/critics.md). Use the loop paragraph at
    the end of this file.
-6. **Hand off.** Put the kit in the project where the loop's agents can read
-   it. Show the owner the vision summary, the walkthrough, the bar sentence and
-   the final prompt. Taste calls stay with the owner. Start the loop only when
-   the owner says so, by running the final prompt. Give the owner the first
-   usable slice as soon as it works, and fold their notes back in as dated
-   quotes and calibration items without a restart.
+6. **Run or deliver.** For a kit request, show the vision summary, walkthrough,
+   bar and short final prompt. For a run request, execute it now.
+   On continuation, read the existing kit and progress, apply new instructions
+   and resume at the unresolved gap. Respect explicit scope and round limits.
+   Give the owner the first usable slice early and keep working as notes arrive.
+
+## What must survive the handoff
+
+Read the final prompt as a new lead with only the kit. Could you tell what
+the owner wants to experience, which decision you must preserve, what real
+example to open, how to break the result and what would force another round?
+If the same prompt fits a different project with a name swap, rewrite it.
+Carry the run rules in the prompt itself. Workers need no installed skill.
+
+For each important moment in the walkthrough, connect the owner's words to
+a concrete behavior, an inspected example or measurement and a check. Keep
+these together in the vision. Reuse them in the prompt and progress page.
+A round should change the experience or settle a real uncertainty. Preparing
+the kit, assigning workers and collecting screenshots do not count as rounds.
 
 ## The kit
 
@@ -86,12 +99,12 @@ only its piece of the vision and the references.
       concept frames are marked concept, never bar.
 - [ ] The vision has one beat-by-beat walkthrough. Each new area is walked
       through before it is built.
-- [ ] The prompt leaves the architecture, the split and the round count to the
-      agent, and leaves taste calls to the owner.
+- [ ] The lead chooses architecture, pieces and rounds within the owner's
+      constraints. The owner keeps unresolved preference decisions.
 - [ ] The prompt was drafted in the owner's voice, then put through `sharpen`
       and `reframe` as two separate passes (`references/prompt.md`).
-- [ ] Critics must reproduce the owner's past reactions on the old build
-      before their verdicts count, and rerun saved regression views every round.
+- [ ] Where prior evidence exists, calibrate critics before counting verdicts.
+      Rerun saved regression checks every round.
 - [ ] Every feature claim has a controlled on/off pair with camera, state and
       exposure held fixed.
 - [ ] The first usable slice reaches the owner early. Owner notes during the
@@ -99,12 +112,12 @@ only its piece of the vision and the references.
       without a restart.
 - [ ] The prompt's loop paragraph matches this skill's budget.
 
-## Not for
+## Scale to the request
 
-- One artifact that already has a clear bar. Skip the harvest and the vision,
-  and write only the prompt (step 5).
-- A project the owner has not reacted to yet. There is nothing to calibrate
-  the critics against, so get one round of reactions first.
+For one artifact with a clear bar, use the relevant history and run the
+same comparison directly. Skip redundant kit files. With no prior reactions,
+start from the brief and observable outcomes. Mark calibration unavailable
+and use the first real feedback when it arrives.
 
 ## Find the strongest modes
 
@@ -166,8 +179,8 @@ Two groups report to the lead and not to any department:
   come from at least two model families. Each pair is judged blind, twice
   with the order swapped, by a panel of 3 or more. For a claim about one
   feature, the panel judges the controlled on/off pair. A Bradley-Terry
-  ledger ranks builds against the bar across rounds. The bureau calibrates on
-  the owner's notes before round one and recalibrates when a new judge joins.
+  ledger ranks builds against the bar across rounds. When prior evidence exists, calibrate
+  each judge on the old build before showing the owner's notes.
 - **QA.** Runs the existing checks, reproduces each owner-reported bug from
   its view and action, and reruns saved regression views plus neighboring
   views that share the system. It also runs cold-use agents with different
@@ -177,31 +190,19 @@ Two groups report to the lead and not to any department:
 The lead gives the owner an early usable build as soon as the first slice
 works. At each round boundary, the lead adds the owner's notes as dated
 quotes, calibration items and next-round gaps without a restart. The lead
-merges a piece only when the bureau rules a win or a tie and QA is green. The
+merges a piece only when the bureau rules a win and QA is green. The
 lead stops a department whose last two rounds closed no gap, and moves its
 budget to the department furthest behind.
 
 ## Loop paragraph for the prompt
 
-Copy this into the prompt and fill in the brackets.
+Insert this role split into the short prompt in [references/prompt.md](references/prompt.md).
+Keep the comparison and repeat instructions that follow it.
 
 ```
-Run this as a swarm, in [the harness's strongest persistent mode]. Split the
-goal into departments, each with a head, parallel builders in their own
-worktrees and declared file ownership. Keep an independent critic bureau and
-a QA team that report to you, not to the departments. Give me a usable build
-early so I can try it and send notes while you work; fold my notes into the
-vision and next rounds without restarting. Write the walkthrough of each new
-area before you build it. Record a capture recipe for every bar moment in
-[CAPTURES.md]. Reference runners capture matched bar and build views under the
-same card; for any feature claim, capture it on and off with camera, state and
-exposure locked. Critics use the real build cold, then judge blind matched
-pairs against the bar, twice with the order swapped, on a panel that mixes
-model families. Before a critic counts, it must find my notes in [VISION.md
-calibration section] on the old build. QA reproduces every reported bug from
-the view and action I gave and reruns the saved regression view and neighboring
-views each round. Rank builds over rounds, not on one verdict. Merge only a
-win or a tie with green checks. Move budget from stalled departments to the
-ones furthest behind. Keep a live progress page that shows every department's
-latest captures and verdicts. Loop until ours wins or I stop you.
+Run [persistent mode] with departments, parallel builders in separate
+worktrees and explicit file ownership. Independent QA and fresh panels of
+at least three critics across two model families report to the lead. Rank
+builds over rounds. Move capacity to the largest unresolved gap. Require a
+win and green QA before accepting a piece.
 ```

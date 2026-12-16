@@ -30,8 +30,10 @@ flowchart LR
   E --> F[GAUNTLET.md]
   F --> G[Build]
   G --> H{Blind critic<br/>vs. the bar}
-  H -- lose --> I[Biggest gap] --> G
-  H -- win or tie --> J[Ship]
+  H -- tie or loss --> I[Biggest gap] --> G
+  H -- win --> J[Replay full journey]
+  J -- gap --> I
+  J -- win --> K[Done]
 ```
 
 1. **Harvest** every prompt, note and correction, raw. Newest wins.
@@ -66,15 +68,14 @@ prompts to a build that beats a real bar. Each link fixes a different way a
 loop fails. Open any link for the full story.
 
 <details>
-<summary><b>1. Backlog prompts become the master intent.</b> Read it all, raw, newest first. Keep the 10% that matters.</summary>
+<summary><b>1. Backlog prompts become the master intent.</b> Read it all, raw, newest first. Preserve active decisions.</summary>
 
 Start from
 [gabriel's master prompt](https://x.com/gabriel1/status/2130749150522114306).
 Read every prompt, note, correction and transcript about the project, raw,
 not summaries, with strong recency bias. Recent prompts outrank old wishes
 unless the older one is still a clear must. Step back and infer what the owner
-is actually trying to get, not the literal list: find the 10% that carries the
-real goal and drop the noise. Question the big-picture decisions. Write that
+is trying to get. Compress repetition and keep every active decision. Question the big-picture decisions. Write that
 real intent in the owner's wording as the north star. That is Harvest and
 Vision: the rest of the kit answers to it.
 
@@ -104,7 +105,7 @@ can try it and send notes while the work continues.
 
 Matt Shumer's Claude of Duty gives the loop: a real bar, a builder, a separate
 harsh critic, a blind side-by-side comparison with the real product, one named
-gap, and repetition until the build wins or ties.
+gap, and repetition until the build wins.
 
 The bar is a real artifact a fresh critic can open and match: uncut
 no-commentary footage, a live page, a spec, a benchmark, or a measurable
@@ -148,11 +149,11 @@ it.
 
 Claude of Duty supplies the round protocol: build real output, critique blind
 against the bar, state win, tie or lose per axis, send back the single biggest
-gap, and stop only on a win or tie or an explicit stop. A live progress page
+gap, and stop only on a win or an explicit stop. A live progress page
 records every round.
 
-- **Calibration.** Before a critic's verdicts count, it must find the owner's
-  old complaints, from the calibration notes, on the old build.
+- **Calibration.** When prior evidence exists, critics must find the old
+  problems before seeing the owner's notes.
 - **Name the cheat.** Each critic names how a builder could pass the test
   without improving the product. That is the guard against Goodhart's law and
   reward hacking.
