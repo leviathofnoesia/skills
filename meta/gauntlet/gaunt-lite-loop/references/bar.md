@@ -16,8 +16,8 @@ A good bar passes all five:
    judged: the first screen, the first payday, the first error.
 3. **Best in class for that moment.** Different pieces can have different
    bars. One product rarely owns every moment.
-4. **Blindable.** Labels, logos and file names can be stripped so the critic
-   cannot tell which side is ours.
+4. **Fair.** Hide identities when possible. When the source is recognizable,
+   disclose that and use matched tasks with observable outcomes.
 5. **Reproducible.** The bar and our build can be captured with the same
    recipe: same starting state, view or step, viewport, resolution and
    settings. A frame without its moment cannot be matched. See

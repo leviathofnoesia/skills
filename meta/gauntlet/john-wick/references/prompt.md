@@ -33,39 +33,41 @@ coming through holes in the roof. These are its patterns:
 | A report you can reproduce | "The light blinks in this corridor as I walk in and out." | Reproduce from the owner's view and action, save the view, repeat the movement and keep a regression check. |
 | Proof of the feature, not the angle | bounced light on and off with the camera and exposure held fixed | Judge matched captures and controlled on/off pairs. |
 
-Write it in the owner's voice, in first person and plain words. Use paragraphs,
-not bullet lists. Name no frameworks or techniques unless they are the test.
+Write a short first-person brief. Fill the brackets with project facts.
+Keep research notes and the full walkthrough in the kit. Adapt the physical
+examples to the task. Preserve explicit limits and choices through both rewrites.
 
 ```
-Build me [the most X Y you can get running in Z]. I want to see how far we can push [hard thing].
+Build [goal from VISION.md]. I want to push [hard problem]. When I [action
+in a specific situation], I should [experience the payoff]. Even if I [stress
+the weak path], [second observable moment]. Keep [owner decision]. Start with
+[smallest usable slice]. Walk me through new areas before building them.
+Give me [usable result] early and fold in my notes as you go.
 
-I'm imagining [one concrete place and moment, in sensory detail, with a contrast].
-I want to see [hero moment 1] and [hero moment 2].
+Study [specific source and moment in REFERENCES.md] for [what to borrow].
+The bar is [one sentence naming the comparison and win condition]. Work out
+[decisive tradeoff]. Prototype alternatives where evidence can settle it.
+[For UI, specify what I see first, what stays hidden and what reveals it.]
 
-I want to feel like [how I use it, first person]. Let me [ways I will try to break it].
-[The worst view] should be just as convincing as [the best view].
+Split this into the smallest pieces you can improve and judge independently.
+[Insert this skill's role paragraph.]
 
-Study [rawest material] for [what to take]. [Method constraint]. Work out [the key tradeoff].
-
-The bar is [the real thing that owns each moment]. [LOOP PARAGRAPH: copy it from
-the end of SKILL.md and fill it in.]
-
-Start with [first slice]. Write a short walkthrough of each new area before you
-build it: what I see and hear, beat by beat. Give me [a link or build] as soon
-as I can [use it], and keep it open so I can send notes while you work. Fold my
-notes into the plan without starting over.
-
-When I report something wrong, reproduce it from the view, state and action I
-describe. Save the bad capture, repeat the same view and movement after the
-fix, and check nearby views that share the system. Keep a regression check for
-every reported bug and rerun it every round. Judge changes in matched captures
-with the same state, view, viewport and settings. To show what one feature
-adds, capture it on and off in the same view with camera, state and exposure
-locked. Mark generated concept images as concept, never as the bar.
+Review each piece separately from building. Give critics only the task and evidence. Use the real output cold,
+then compare each piece against its bar using CAPTURES.md.
+Keep builder notes and expected answers out of review. Calibrate on prior
+failures where available. Check [likely shortcut]. Compare blind when possible,
+swap order and cite what decided it. A flip is inconclusive. On a tie or loss,
+send the biggest gap back, change the work and repeat. Reproduce my bug reports,
+recheck the same and nearby cases each round and isolate feature claims with
+matched on/off runs. Show before, after, verdict and next gap on a live page.
+Replay the whole journey each round. Keep going until every required
+piece and the combined result win or I stop you.
 ```
 
-Do not prescribe the architecture, the split or a round count. The loop paragraph
-says who builds, who judges and how hard to run.
+Replace the last sentence with any requested stop condition. At a limit,
+report remaining gaps honestly. For a single artifact, inline the relevant
+facts in place of file pointers. For nonvisual work, use matched inputs and
+actual outputs or measurements.
 
 ## 2. Sharpen: make it deeper, not bigger
 
@@ -114,33 +116,16 @@ appeared before the user needed it. Sources: NN/g, "Progressive Disclosure"
 (https://www.nngroup.com/articles/progressive-disclosure/), and Andersen et
 al., "The impact of tutorials on games of varying complexity" (CHI 2012).
 
-## 4. Final prompt checklist
+## 4. Check the rewrite
 
-- [ ] In the owner's voice. Point to `VISION.md` and
-      `REFERENCES.md`; do not paste their contents.
-- [ ] One concrete scene, with 2–3 hero moments that stress the hardest
-      system.
-- [ ] Names how the owner will try to break it, and requires the worst view or
-      path to match the best one.
-- [ ] Names the one key tradeoff and leaves the decision to the agent.
-- [ ] Names a narrow first slice and asks for a walkthrough and a usable build
-      as soon as it works.
-- [ ] Can be steered by the owner while the loop runs, without a restart.
-- [ ] Names the bar in one sentence and the rawest material for it.
-- [ ] Requires matched captures, a controlled on/off pair for each feature
-      claim, and a saved regression check for each reported bug.
-- [ ] `CAPTURES.md` has a capture recipe for each bar moment. Generated concept
-      frames are marked concept and never named as the bar.
-- [ ] The loop paragraph comes from SKILL.md and follows
-      `critics.md`: cold use, blind pairs with the order swapped, calibration
-      against the owner's notes, and one named cheat.
-- [ ] Each builder and critic gets only its piece of the vision and the
-      references.
-- [ ] For a UI: builders apply progressive disclosure to every screen, intro
-      and tutorial, following the unlock order in the vision. Critics check
-      each first view for things shown too early.
-- [ ] Experiments settle what they can. Taste calls go to the owner.
-- [ ] A live progress page: pieces, rounds, before and after captures, and the
-      current verdict.
-- [ ] The run ends with a build that real people can test, plus questions for
-      them.
+Read it without this guide. Keep the strongest change from each pass in
+the actual request. A technical term earns space only if it changes an action
+or a judgment. Verify each cited source uses the term that way.
+
+For example, “make onboarding intuitive” could become “I want to finish my
+first order without a tour. Show me the order and the next action. Reveal
+the queue when a second order arrives. Watch a cold user try both orders
+without hints and compare where they hesitate with the reference run.”
+
+Check the references resolve, the role split survived and the final result
+is usable by real people. Give them questions about the remaining uncertainty.

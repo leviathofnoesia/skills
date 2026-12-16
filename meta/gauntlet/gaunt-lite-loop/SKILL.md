@@ -16,10 +16,10 @@ description: >-
 This version runs on a small budget with one agent: no subagents, no ultra
 mode and no persistent mode.
 
-Write the brief that a Gauntlet Loop runs on, then run it. A loop is only as
-good as its goal, its bar and its critics. Most failed loops had a vague goal,
-a bar no critic could open, or critics that scored high while the owner still
-disliked the result.
+Follow the requested scope. For prompt only, return just the prompt with
+the vision, walkthrough and bar inline. Defer worker setup to execution.
+For a full kit, write the files below. For a run, use the kit and start
+without another approval. Respect the owner's limits in every mode.
 
 ## Steps
 
@@ -28,8 +28,8 @@ disliked the result.
    infer the real intent behind them. For each correction, keep the view,
    action and state behind it when known. Load [references/harvest.md](references/harvest.md).
 2. **Vision.** Write the master vision, including one beat-by-beat
-   walkthrough of the user's path. A stranger must understand it and the
-   owner must agree with it. Load [references/vision.md](references/vision.md).
+   walkthrough of the user's path. A stranger must understand it and it must reflect
+   the owner's decisions. Load [references/vision.md](references/vision.md).
 3. **Bar.** Choose the strongest concrete bar an agent can open and compare
    against, and state it in one sentence. Load
    [references/bar.md](references/bar.md).
@@ -42,12 +42,25 @@ disliked the result.
    reframe it. Load [references/prompt.md](references/prompt.md) and
    [references/critics.md](references/critics.md). Use the loop paragraph at
    the end of this file.
-6. **Hand off.** Put the kit in the project where the loop's agents can read
-   it. Show the owner the vision summary, the walkthrough, the bar sentence and
-   the final prompt. Taste calls stay with the owner. Start the loop only when
-   the owner says so, by running the final prompt. Give the owner the first
-   usable slice as soon as it works, and fold their notes back in as dated
-   quotes and calibration items without a restart.
+6. **Run or deliver.** For a kit request, show the vision summary, walkthrough,
+   bar and short final prompt. For a run request, execute it now.
+   On continuation, read the existing kit and progress, apply new instructions
+   and resume at the unresolved gap. Respect explicit scope and round limits.
+   Give the owner the first usable slice early and keep working as notes arrive.
+
+## What must survive the handoff
+
+Read the final prompt as a new lead with only the kit. Could you tell what
+the owner wants to experience, which decision you must preserve, what real
+example to open, how to break the result and what would force another round?
+If the same prompt fits a different project with a name swap, rewrite it.
+Carry the run rules in the prompt itself. Workers need no installed skill.
+
+For each important moment in the walkthrough, connect the owner's words to
+a concrete behavior, an inspected example or measurement and a check. Keep
+these together in the vision. Reuse them in the prompt and progress page.
+A round should change the experience or settle a real uncertainty. Preparing
+the kit, assigning workers and collecting screenshots do not count as rounds.
 
 ## The kit
 
@@ -86,12 +99,12 @@ only its piece of the vision and the references.
       concept frames are marked concept, never bar.
 - [ ] The vision has one beat-by-beat walkthrough. Each new area is walked
       through before it is built.
-- [ ] The prompt leaves the architecture, the split and the round count to the
-      agent, and leaves taste calls to the owner.
+- [ ] The lead chooses architecture, pieces and rounds within the owner's
+      constraints. The owner keeps unresolved preference decisions.
 - [ ] The prompt was drafted in the owner's voice, then put through `sharpen`
       and `reframe` as two separate passes (`references/prompt.md`).
-- [ ] Critics must reproduce the owner's past reactions on the old build
-      before their verdicts count, and rerun saved regression views every round.
+- [ ] Where prior evidence exists, calibrate critics before counting verdicts.
+      Rerun saved regression checks every round.
 - [ ] Every feature claim has a controlled on/off pair with camera, state and
       exposure held fixed.
 - [ ] The first usable slice reaches the owner early. Owner notes during the
@@ -99,12 +112,12 @@ only its piece of the vision and the references.
       without a restart.
 - [ ] The prompt's loop paragraph matches this skill's budget.
 
-## Not for
+## Scale to the request
 
-- One artifact that already has a clear bar. Skip the harvest and the vision,
-  and write only the prompt (step 5).
-- A project the owner has not reacted to yet. There is nothing to calibrate
-  the critics against, so get one round of reactions first.
+For one artifact with a clear bar, use the relevant history and run the
+same comparison directly. Skip redundant kit files. With no prior reactions,
+start from the brief and observable outcomes. Mark calibration unavailable
+and use the first real feedback when it arrives.
 
 ## Budget rules
 
@@ -123,7 +136,7 @@ only its piece of the vision and the references.
 ## Writing the brief
 
 1. **Harvest.** Search all sources with one script for user messages that
-   name the project. Read the hits, not the transcripts.
+   belong to project threads. Include follow-ups that omit the project name.
 2. **Vision.** Write it in one pass. Check the quotes with the same script.
 3. **Bar.** Pick it for the first slice only. Add bars for later pieces when
    the loop reaches them.
@@ -153,28 +166,18 @@ critic, in separate passes.
   regression check and neighboring bug view first.
 - **Prove a feature with an on/off pair.** Capture the view with the feature
   on and off, with camera, state, exposure and other settings locked.
-- **Calibrate once.** Before round one, critique the old build from a cleared
+- **Calibrate once.** If prior evidence exists, critique the old build from a cleared
   context and check that you find the owner's calibration notes and reproduce
   the saved bug views.
 
 ## Loop paragraph for the prompt
 
-Copy this into the prompt and fill in the brackets.
+Insert this role split into the short prompt in [references/prompt.md](references/prompt.md).
+Keep the comparison and repeat instructions that follow it.
 
 ```
-You have no subagents, so run every role yourself, one piece at a time. Build
-a narrow first slice and give me a usable build early so I can try it and send
-notes while you work; fold my notes in without restarting. Write the
-walkthrough of each new area before you build it. Build, then critique in a
-separate pass from a cleared context. Use only a card with the bar and our
-captures made under the same recipe in [CAPTURES.md], shuffled by a script so
-you cannot tell which is ours. Judge each pair twice with the order swapped. To
-show what one feature adds, capture it on and off with camera, state and
-exposure fixed. Before your verdicts count, find my notes in [VISION.md
-calibration section] on the old build, reproduce the saved bug views from the
-view and action I reported, and rerun every saved regression check each round.
-Name the biggest gap and fix only that, then repeat the reported view and
-movement and check nearby views. Keep the live progress page current enough
-that a new session can pick up where you left off. Loop until ours wins or I
-stop you.
+Work solo, one piece at a time, without subagents or ultra mode. Measure
+first. Separate building from review with a shuffled evidence card and clear
+context when possible. Flag self-review. Leave enough on the progress page
+to resume from the exact build, evidence and next gap.
 ```

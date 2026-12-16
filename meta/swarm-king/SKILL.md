@@ -34,6 +34,15 @@ User  <->  Main session  ->  Orchestrator  ->  Workers (builders, reviewers)
 - **Workers:** short-lived agents on the cheapest model that can do the piece.
   They report only to the orchestrator.
 
+## When paired with another skill
+
+Pass the named skill, original request, relevant history and any existing
+kit to the orchestrator. Preserve its role limits and definition of done.
+With John Wick, the strong orchestrator owns architecture, creative work,
+UX, integration and final judgment. Workers only handle mechanical tasks.
+Green checks alone cannot end the loop. Relay the first usable slice as a
+deliverable and forward owner corrections to the same orchestrator.
+
 ## Steps
 
 1. **Brief.** Turn the request into a contract: the goal, the deliverable,
@@ -51,7 +60,7 @@ User  <->  Main session  ->  Orchestrator  ->  Workers (builders, reviewers)
    fresh-context reviewers for the pieces that matter. It sends fixes back to
    builders and repeats until the checks pass and the reviewers find nothing
    real. All of this stays inside the orchestrator.
-6. **One wake-up.** The orchestrator surfaces to the main session only for:
+6. **Hand off.** In addition to any requested early deliverable, surface only for:
    - a human-in-the-loop ask (an approval, a credential, a decision only the
      user can make), or
    - the final report: what was built, where it is, the check results, and

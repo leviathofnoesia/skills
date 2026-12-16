@@ -6,8 +6,9 @@ The skill's budget section decides who plays the critic.
 
 ## Before a critic's verdicts count
 
-1. **Calibrate.** Give the critic the old build and nothing else. It must find
-   the problems in the owner's calibration notes (see `harvest.md`) on its own.
+1. **Calibrate when possible.** With no old build or reactions, record the
+   gap and use direct evidence. Otherwise give the critic only the old build.
+   It must find the problems in the owner's calibration notes (see `harvest.md`) on its own.
    If it finds fewer than most of them, change the critic, not the build.
 2. **Name the cheat.** The critic writes one sentence on how a builder could
    pass its test without improving the product, for example a staged angle, a
@@ -24,8 +25,7 @@ The skill's budget section decides who plays the critic.
   state, view, viewport, resolution and settings. Strip names, logos and file
   names, and use a script to assign random A/B labels. A moved camera or a
   changed exposure makes the pair invalid. See [captures.md](captures.md).
-- **Swap the order.** Judge each pair twice with the order swapped. A verdict
-  that flips is a tie.
+- **Swap the order.** Judge each pair twice with the order swapped. A flip is inconclusive. Check for bias and repeat with fresh evidence.
 - **Prove one feature at a time.** When a claim is about what one system adds,
   judge a controlled pair with that system on and off. The camera, state,
   exposure and other settings stay fixed.
@@ -33,7 +33,16 @@ The skill's budget section decides who plays the critic.
   capture.
 - **Name one gap.** Name the biggest remaining gap and send it back as the next
   round's goal. Do not send a list.
-- **Win, tie or lose.** Never "improved". A tie counts as a win.
+- **Win, tie or lose.** Never "improved". A tie leaves the piece open.
+  For a threshold, meeting the stated target is a win. If identities are
+  obvious or the builder remembers the work, disclose that limit. Use an
+  independent measurement where possible. Never label self-review blind.
+
+After each change, replay the path across pieces. A shorter first screen
+can still make the next action impossible to find. Check the promised payoff
+and preserved decisions, then record the evidence and biggest gap on the
+live page. If the same gap persists, change the hypothesis or comparison.
+A missing prerequisite is a blocker, never a win.
 
 ## Bug reports and regression views
 

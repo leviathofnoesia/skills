@@ -44,7 +44,7 @@ round, Chat." (It is not the last round.)
 
 ## Rules, chat edition
 
-- **No gamba.** A verdict that flips when you swap A and B is a tie, not a W.
+- **No gamba.** A verdict that flips when you swap A and B is inconclusive. Run it again.
   We don't spin the wheel on quality.
 - **One W is not a trend.** Builds get ranked over many blind rounds with
   Bradley-Terry. One W in chat is not a W on the scoreboard. Chat is this
@@ -68,7 +68,7 @@ round, Chat." (It is not the last round.)
 **Can I talk to it while it runs?** Yes. Your notes become dated quotes and
 calibration items. They steer the next round without a restart.
 
-**Can I make it stop?** It stops on a win, a tie, or you saying stop. Not on a
+**Can I make it stop?** It stops on a win or your stop condition. Not on a
 timer. Not on vibes. Not when it gets bored. It does not get bored.
 
 **Does it actually beat the bar or does it just say it did?** The critics are
