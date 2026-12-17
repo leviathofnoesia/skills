@@ -42,8 +42,8 @@ without another approval. Respect the owner's limits in every mode.
    [references/captures.md](references/captures.md).
 5. **Prompt.** Draft the loop prompt in the owner's voice, then sharpen it and
    reframe it. Load [references/prompt.md](references/prompt.md) and
-   [references/critics.md](references/critics.md). Use the loop paragraph at
-   the end of this file.
+   [references/critics.md](references/critics.md). Include the entire loop
+   below in the final prompt and every lead handoff.
 6. **Run or deliver.** For a kit request, show the vision summary, walkthrough,
    bar and short final prompt. For a run request, execute it now.
    On continuation, read the existing kit and progress, apply new instructions
@@ -61,8 +61,10 @@ Carry the run rules in the prompt itself. Workers need no installed skill.
 For each important moment in the walkthrough, connect the owner's words to
 a concrete behavior, an inspected example or measurement and a check. Keep
 these together in the vision. Reuse them in the prompt and progress page.
-A round should change the experience or settle a real uncertainty. Preparing
-the kit, assigning workers and collecting screenshots do not count as rounds.
+Check the rewritten prompt against every required beat. If the owner asked
+for a complete game experience and reported camera shake, keep the full
+journey in the goal and add the shake to regression checks. A narrow first
+slice or a focused fix never defines a round.
 
 ## The kit
 
@@ -85,8 +87,9 @@ smallest set that completes the core loop once. Each system appears when the
 user needs it and says what unlocked it. Each screen shows the key number and
 the next action first. Critics count what a cold user sees on each first view.
 
-**In the kit.** Each file starts with a summary. Each builder and critic gets
-only its piece of the vision and the references.
+**In the kit.** Each file starts with a summary. Scope mechanical tasks to
+their piece. The independent critic gets the whole journey and its bars
+after the cold run. Withhold builder notes and prior verdicts.
 
 ## Gates
 
@@ -112,7 +115,8 @@ only its piece of the vision and the references.
 - [ ] The first usable slice reaches the owner early. Owner notes during the
       run are dated quotes and calibration items that steer the next round
       without a restart.
-- [ ] The prompt's loop paragraph matches this skill's budget.
+- [ ] The prompt includes the full loop below. For runs, verify each round's
+      evidence before claiming a win, including on continuation.
 
 ## Scale to the request
 
@@ -124,7 +128,9 @@ and use the first real feedback when it arrives.
 ## With Swarm King
 
 The strong background orchestrator is the lead. Give it the full request,
-the selected skill and kit paths, worker constraints and stop conditions.
+the full loop below, accessible kit paths, worker constraints and stop
+conditions. If the kit is missing or incomplete, have it finish steps 1–5
+before counting rounds.
 It owns creative work and final judgment. Only it dispatches workers. Relay
 the first usable build and new owner notes without pausing for approval.
 
@@ -200,22 +206,55 @@ worker fails the same task twice, the main model does it.
 - **Measurable axes:** cheap critics run the scripts and report numbers,
   including matched captures, on/off measurements and saved regression views.
   A number or view that gets worse blocks a merge.
-- **Creative axes:** use a fresh context on the main model when available.
+- **Creative axes:** require a fresh main-model critic who did not build
+  the work for signoff. The lead owns the final decision.
   Judge matched pairs twice with the order swapped, blind when possible.
   Judge individual features with the controlled on/off pair.
 
 A cheap model's opinion on taste never counts as a verdict.
 
-## Loop paragraph for the prompt
+## Required loop for the prompt and handoff
 
-Insert this role split into the short prompt in [references/prompt.md](references/prompt.md).
-Keep the comparison and repeat instructions that follow it.
+In the shared prompt template, replace everything from “Split this into”
+through the end of the example with this block. Fill in the roster and
+include the kit paths or inline facts. Preserve owner stop limits.
 
 ```
 Use [worker roster or detect at launch and ask if unclear] for mechanical
 work only. Give each worker owned files, a proof command, output, stop condition and any capture recipe. Verify their
 diff and proof. Use fresh workers for independent measurements. Keep the
 vision, architecture, art, models, animation, UI, UX, effects, complex physics,
-creative judgments and integration on the strong lead model. For creative
-review use that model in a clean context when available. Flag self-review.
+creative judgments and integration on the strong lead model.
+
+Before round one, check the full vision and walkthrough against my request
+and corrections. For each required beat and the overall payoff, name the
+external example you opened, the exact moment to compare, the matching
+conditions and what would win. Keep these in the reference pack and capture
+recipes. A previous build shows progress only.
+
+Every round, use an independent main-model critic in a fresh context within
+the approved setup. Give them the real build and a cold task without hints.
+Then have them challenge the full walkthrough,
+including the weakest path and transitions. Calibrate on known failures
+when available. Try to expose a shortcut that would fool the checks.
+For games, play the full loop at least twice on this build. Record separate
+verdicts with actions and timestamps for each run. Rewatching a clip or
+swapping labels does not count as another playthrough.
+
+Compare every required beat and the combined experience to the external
+bar under matched conditions. Judge blind where possible, swap presentation
+order and judge again. Cite the decisive difference and strongest objection.
+Reproduce my reports, rerun saved and nearby cases and isolate feature
+claims with controlled on/off pairs. On the live progress page show the
+build, before and after, matched reference evidence, both judgments, play
+verdicts and biggest remaining gap for each round.
+
+A round counts only after the full comparison, even if the fix touched
+one feature. A tie or loss stays open. Fix the biggest gap and repeat the whole journey.
+For a flip or mismatched pair, correct the comparison and judge again.
+Self-review is provisional. If independent review or required evidence is
+unavailable, report the blocker. Only claim a win when every required beat
+and the whole experience win consistently on the current build, regressions
+pass and the lead has inspected the evidence. Honor my round and stop
+limits and report unresolved gaps at the limit.
 ```

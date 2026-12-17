@@ -43,6 +43,28 @@ UX, integration and final judgment. Workers only handle mechanical tasks.
 Green checks alone cannot end the loop. Relay the first usable slice as a
 deliverable and forward owner corrections to the same orchestrator.
 
+## Creative work
+
+Put these requirements in the orchestrator's brief. With John Wick, include
+its complete loop verbatim, even when the orchestrator can open the skill.
+
+- Preserve the owner's full intended experience, decisions and limits. A
+  reported flaw gives you a regression case. It narrows the goal only if
+  the owner says so.
+- Before counting rounds, open or assemble the full vision, walkthrough,
+  verified external reference pack and matching instructions for each key
+  moment. Pass the material or accessible paths. Check coverage on resume.
+- Every round, have an independent critic use the integrated result cold,
+  challenge its weakest path and compare each required moment and the whole
+  journey against the references under matched conditions. For games, require
+  repeated playthroughs with separate verdicts. Feature milestones do not count.
+- Require a reason to prefer the result at each comparison. Record the
+  evidence, verdicts and strongest objection per round. Fix the biggest gap
+  and repeat the whole review after changes. Self-review cannot sign off.
+- The main session checks the returned evidence against the original brief.
+  Send omissions back to the same orchestrator. At a stop limit or blocked
+  review, report what remains unproved. Never turn that stop into a win.
+
 ## Steps
 
 1. **Brief.** Turn the request into a contract: the goal, the deliverable,
@@ -58,13 +80,14 @@ deliverable and forward owner corrections to the same orchestrator.
    slice of the spec, its owned files, and its done-check.
 5. **Orchestrator checks.** It runs the done-checks itself. Then it spawns
    fresh-context reviewers for the pieces that matter. It sends fixes back to
-   builders and repeats until the checks pass and the reviewers find nothing
-   real. All of this stays inside the orchestrator.
+   builders until checks pass and defects are resolved. For creative work,
+   the orchestrator must also satisfy the creative review above.
 6. **Hand off.** In addition to any requested early deliverable, surface only for:
    - a human-in-the-loop ask (an approval, a credential, a decision only the
      user can make), or
    - the final report: what was built, where it is, the check results, and
-     anything left open.
+     anything left open. Include links or direct evidence for each creative
+     round and distinguish technical results from creative verdicts.
 7. **Main session replies** with a short, clean answer, or with the one
    targeted question.
 

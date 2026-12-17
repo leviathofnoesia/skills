@@ -36,7 +36,9 @@ You  <->  Main session  ->  Orchestrator  ->  Workers (builders, reviewers)
 3. **Build in parallel.** One builder per piece.
 4. **Check and review.** The orchestrator runs the checks itself, then sends
    fresh-context reviewers at the pieces that matter. Fixes loop until the
-   checks pass and reviewers find nothing real.
+   checks pass and defects are resolved. Creative work also needs independent
+   comparisons against external references across the whole experience every
+   round. Games require repeated playthroughs. Unproved claims stay open.
 5. **One wake-up.** A question only you can answer, or the final report: what
    was built, where, the check results, and anything still open.
 
