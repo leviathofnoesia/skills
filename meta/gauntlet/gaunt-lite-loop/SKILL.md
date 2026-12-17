@@ -40,8 +40,8 @@ without another approval. Respect the owner's limits in every mode.
    [references/captures.md](references/captures.md).
 5. **Prompt.** Draft the loop prompt in the owner's voice, then sharpen it and
    reframe it. Load [references/prompt.md](references/prompt.md) and
-   [references/critics.md](references/critics.md). Use the loop paragraph at
-   the end of this file.
+   [references/critics.md](references/critics.md). Include the entire loop
+   below in the final prompt and every handoff to a new session.
 6. **Run or deliver.** For a kit request, show the vision summary, walkthrough,
    bar and short final prompt. For a run request, execute it now.
    On continuation, read the existing kit and progress, apply new instructions
@@ -59,8 +59,24 @@ Carry the run rules in the prompt itself. Workers need no installed skill.
 For each important moment in the walkthrough, connect the owner's words to
 a concrete behavior, an inspected example or measurement and a check. Keep
 these together in the vision. Reuse them in the prompt and progress page.
-A round should change the experience or settle a real uncertainty. Preparing
-the kit, assigning workers and collecting screenshots do not count as rounds.
+Check the rewritten prompt against every required beat. If the owner asked
+for a complete game experience and reported camera shake, keep the full
+journey in the goal and add the shake to regression checks. A narrow first
+slice or a focused fix never defines a round.
+
+For an overhaul, list every requested subject and what must visibly or
+behaviorally change for each. Preserve explicit strengths. Establish a
+baseline and an external bar per outcome. A sample cannot certify a set.
+Research, setup and isolated measurements do not count as implementation
+rounds. Each attempt changes the product and replays the whole journey.
+For research-only work judge the requested finding directly.
+
+Start with the owner's most recent failure. Reproduce the actual sequence
+including transitions, repeated inputs and recovery. Try variations without
+the scripted path. Test the strongest alternative explanation for a pass.
+If repeated tweaks leave the experience unchanged, revisit the underlying
+design before tuning again. Apply the current request's stopping rule.
+At a limit record losses as open. Never carry an expired limit into a new run.
 
 ## The kit
 
@@ -83,8 +99,9 @@ smallest set that completes the core loop once. Each system appears when the
 user needs it and says what unlocked it. Each screen shows the key number and
 the next action first. Critics count what a cold user sees on each first view.
 
-**In the kit.** Each file starts with a summary. Each builder and critic gets
-only its piece of the vision and the references.
+**In the kit.** Each file starts with a summary. Scope each build pass to
+its piece. The critic pass gets the whole journey and its bars after the
+cold run. Withhold builder notes and prior verdicts.
 
 ## Gates
 
@@ -110,7 +127,11 @@ only its piece of the vision and the references.
 - [ ] The first usable slice reaches the owner early. Owner notes during the
       run are dated quotes and calibration items that steer the next round
       without a restart.
-- [ ] The prompt's loop paragraph matches this skill's budget.
+- [ ] For an overhaul, every requested subject has its own baseline,
+      external bar and evidence. Attempts are tracked separately from
+      accepted outcomes, and no expired round limit was inherited.
+- [ ] The prompt includes the full loop below. For runs, verify each round's
+      evidence before claiming a win, including on continuation.
 
 ## Scale to the request
 
@@ -138,10 +159,10 @@ and use the first real feedback when it arrives.
 1. **Harvest.** Search all sources with one script for user messages that
    belong to project threads. Include follow-ups that omit the project name.
 2. **Vision.** Write it in one pass. Check the quotes with the same script.
-3. **Bar.** Pick it for the first slice only. Add bars for later pieces when
-   the loop reaches them.
-4. **References and captures.** Gather only the references for the first
-   slice: 2–3 recordings, 3–5 papers or docs, one moodboard and optional
+3. **Bar.** Pick one for the overall payoff and one for the first slice. Add
+   each later beat's bar before the loop builds it.
+4. **References and captures.** Gather only the references for the overall
+   payoff and the first slice: 2–3 recordings, 3–5 papers or docs, one moodboard and optional
    concept frames marked concept. Verify the links with one script. Write its
    bar capture recipe and saved bug views in `CAPTURES.md`. Add more when the
    loop reaches the next piece.
@@ -158,9 +179,11 @@ critic, in separate passes.
   captures and our captures, made under the same recipe in `CAPTURES.md`, with
   random labels assigned by a script. Nothing else. If the harness can clear
   context (for example `/clear`, or a new session), clear it before you
-  critique. The progress page carries the state.
+  critique. The progress page carries the state. A verdict written without
+  clearing context is self-review: provisional, never a win.
 - **Critique before you read builder notes.** Write the verdict from the card
-  alone, then swap the order and judge again.
+  alone, then swap the order and judge again. Then play the whole journey
+  cold and challenge its weakest path.
 - **Measure first.** Check the measurable axes with scripts before any taste
   verdict: counts, timings, pass rates, frame budgets. Rerun every saved
   regression check and neighboring bug view first.
@@ -170,14 +193,54 @@ critic, in separate passes.
   context and check that you find the owner's calibration notes and reproduce
   the saved bug views.
 
-## Loop paragraph for the prompt
+## Required loop for the prompt and handoff
 
-Insert this role split into the short prompt in [references/prompt.md](references/prompt.md).
-Keep the comparison and repeat instructions that follow it.
+In the shared prompt template, replace everything from “Split this into”
+through the end of the example with this block. Include the kit paths or
+inline facts. Preserve owner stop limits.
 
 ```
 Work solo, one piece at a time, without subagents or ultra mode. Measure
-first. Separate building from review with a shuffled evidence card and clear
-context when possible. Flag self-review. Leave enough on the progress page
-to resume from the exact build, evidence and next gap.
+first. Leave enough on the progress page to resume from the exact build,
+evidence and next gap.
+
+Before round one, check the full vision and walkthrough against my request
+and corrections. For the overall payoff and each beat built so far, name
+the external example you opened, the exact moment to compare, the matching
+conditions and what would win. Add each later beat's bar before you build
+it. Keep these in the reference pack and capture recipes. A previous build
+shows progress only. For an overhaul, name every requested subject and the
+substantive change required for each; a sample cannot certify the set.
+
+Every round, separate building from review. Clear context or start a new
+session, then critique from a shuffled evidence card and the progress page
+only. Use the real build cold without hints. Then challenge the full
+walkthrough, including the weakest path and transitions. Calibrate on known
+failures when available. Try to expose a shortcut that would fool the checks.
+For games, play the full loop at least twice on this build. Record separate
+verdicts with actions and timestamps for each run. Rewatching a clip or
+swapping labels does not count as another playthrough.
+
+Compare every required beat and the combined experience to the external
+bar under matched conditions. Judge blind where possible, swap presentation
+order and judge again. Cite the decisive difference and strongest objection.
+Reproduce my reports, rerun saved and nearby cases and isolate feature
+claims with controlled on/off pairs. After each change replay the whole
+journey from a fresh start, then vary the timing, route or subject. Show
+the worst attempt alongside the best. On the live progress page show the
+build, before and after, matched reference evidence, both judgments, play
+verdicts and biggest remaining gap for each round.
+
+A round counts only after the full comparison, even if the fix touched
+one feature. A tie or loss stays open. Fix the biggest gap and repeat the whole journey.
+For a flip or mismatched pair, correct the comparison and judge again.
+A verdict written without clearing context is self-review and stays
+provisional. If you cannot clear context or gather required evidence,
+report the blocker. Only claim a win when every required beat and the
+whole experience win consistently on the current build in a cleared-context
+review and regressions pass. Track attempts separately from wins; research
+and setup are not implementation rounds. Never inherit a prior run's cap.
+An owner-reported failure reopens an accepted outcome until it is replayed
+on the current build. Honor my round and stop limits and report unresolved
+gaps at the limit.
 ```

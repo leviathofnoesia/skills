@@ -60,7 +60,10 @@ swap order and cite what decided it. A flip is inconclusive. On a tie or loss,
 send the biggest gap back, change the work and repeat. Reproduce my bug reports,
 recheck the same and nearby cases each round and isolate feature claims with
 matched on/off runs. Show before, after, verdict and next gap on a live page.
-Replay the whole journey each round. Keep going until every required
+After each change replay the whole journey from a fresh start, then vary
+the timing, route or subject. Show the worst attempt alongside the best.
+For an overhaul name every required subject and its substantive change.
+Track attempts separately from wins. Keep going until every required
 piece and the combined result win or I stop you.
 ```
 
