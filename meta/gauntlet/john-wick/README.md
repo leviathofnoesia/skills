@@ -50,7 +50,9 @@ npx skills add https://github.com/leviathofnoesia/skills --skill john-wick
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the steps, the kit, the gates, the work split, and
-  the loop paragraph for the prompt.
+  the complete review loop for every handoff. Each round compares the whole
+  experience to external references. Games need at least two full plays per
+  round. Self-review cannot earn a win.
 - [references/](./references/): harvest, vision, bar, references, captures,
   prompt and critics. Shared with the other two Gauntlet skills.
 - [How the ideas fit together, and who we credit →](../README.md)
