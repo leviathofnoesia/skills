@@ -66,6 +66,20 @@ for a complete game experience and reported camera shake, keep the full
 journey in the goal and add the shake to regression checks. A narrow first
 slice or a focused fix never defines a round.
 
+For an overhaul, list every requested subject and what must visibly or
+behaviorally change for each. Preserve explicit strengths. Establish a
+baseline and an external bar per outcome. A sample cannot certify a set.
+Research, setup and isolated measurements do not count as implementation
+rounds. Each attempt changes the product and replays the whole journey.
+For research-only work judge the requested finding directly.
+
+Start with the owner's most recent failure. Reproduce the actual sequence
+including transitions, repeated inputs and recovery. Try variations without
+the scripted path. Test the strongest alternative explanation for a pass.
+If repeated tweaks leave the experience unchanged, revisit the underlying
+design before tuning again. Apply the current request's stopping rule.
+At a limit record losses as open. Never carry an expired limit into a new run.
+
 ## The kit
 
 Put it in one folder in the project, such as `gauntlet/`.
@@ -115,6 +129,9 @@ after the cold run. Withhold builder notes and prior verdicts.
 - [ ] The first usable slice reaches the owner early. Owner notes during the
       run are dated quotes and calibration items that steer the next round
       without a restart.
+- [ ] For an overhaul, every requested subject has its own baseline,
+      external bar and evidence. Attempts are tracked separately from
+      accepted outcomes, and no expired round limit was inherited.
 - [ ] The prompt includes the full loop below. For runs, verify each round's
       evidence before claiming a win, including on continuation.
 
@@ -230,7 +247,9 @@ Before round one, check the full vision and walkthrough against my request
 and corrections. For each required beat and the overall payoff, name the
 external example you opened, the exact moment to compare, the matching
 conditions and what would win. Keep these in the reference pack and capture
-recipes. A previous build shows progress only.
+recipes. A previous build shows progress only. For an overhaul, name every
+requested subject and the substantive change required for each; a sample
+cannot certify the set.
 
 Every round, use an independent main-model critic in a fresh context within
 the approved setup. Give them the real build and a cold task without hints.
@@ -245,7 +264,9 @@ Compare every required beat and the combined experience to the external
 bar under matched conditions. Judge blind where possible, swap presentation
 order and judge again. Cite the decisive difference and strongest objection.
 Reproduce my reports, rerun saved and nearby cases and isolate feature
-claims with controlled on/off pairs. On the live progress page show the
+claims with controlled on/off pairs. After each change replay the whole
+journey from a fresh start, then vary the timing, route or subject. Show
+the worst attempt alongside the best. On the live progress page show the
 build, before and after, matched reference evidence, both judgments, play
 verdicts and biggest remaining gap for each round.
 
@@ -255,6 +276,9 @@ For a flip or mismatched pair, correct the comparison and judge again.
 Self-review is provisional. If independent review or required evidence is
 unavailable, report the blocker. Only claim a win when every required beat
 and the whole experience win consistently on the current build, regressions
-pass and the lead has inspected the evidence. Honor my round and stop
+pass and the lead has inspected the evidence. Track attempts separately
+from wins; research and setup are not implementation rounds. Never
+inherit a prior run's cap. An owner-reported failure reopens an accepted
+outcome until it is replayed on the current build. Honor my round and stop
 limits and report unresolved gaps at the limit.
 ```

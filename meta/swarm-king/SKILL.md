@@ -61,6 +61,10 @@ its complete loop verbatim, even when the orchestrator can open the skill.
 - Require a reason to prefer the result at each comparison. Record the
   evidence, verdicts and strongest objection per round. Fix the biggest gap
   and repeat the whole review after changes. Self-review cannot sign off.
+- Track attempts separately from accepted outcomes. Research, setup and
+  isolated measurements do not count as implementation rounds. Reopen
+  rejected outcomes when the owner reports a failure, and carry them
+  through every handoff until replayed. Never inherit a prior run's cap.
 - The main session checks the returned evidence against the original brief.
   Send omissions back to the same orchestrator. At a stop limit or blocked
   review, report what remains unproved. Never turn that stop into a win.
@@ -80,8 +84,16 @@ its complete loop verbatim, even when the orchestrator can open the skill.
    slice of the spec, its owned files, and its done-check.
 5. **Orchestrator checks.** It runs the done-checks itself. Then it spawns
    fresh-context reviewers for the pieces that matter. It sends fixes back to
-   builders until checks pass and defects are resolved. For creative work,
-   the orchestrator must also satisfy the creative review above.
+   builders and repeats until the original acceptance conditions hold. A
+   paired skill's outcome requirements take precedence over routine checks.
+   Give fresh reviewers the actual output and prior failure cases without
+   expected answers. Empty reviews, skipped checks and self-review cannot
+   stand in for independent evidence. Keep review within the allowed roles.
+   Reopen rejected outcomes when the owner reports a failure. Carry them
+   through every handoff until replayed. At a stop limit report attempts
+   separately from accepted outcomes. Never inherit a prior run's cap. For
+   creative work, the orchestrator must also satisfy the creative review
+   above.
 6. **Hand off.** In addition to any requested early deliverable, surface only for:
    - a human-in-the-loop ask (an approval, a credential, a decision only the
      user can make), or
