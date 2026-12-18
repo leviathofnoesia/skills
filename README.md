@@ -11,7 +11,7 @@ Maintained by [leviathofnoesia](https://github.com/leviathofnoesia).
 npx skills add leviathofnoesia/skills
 ```
 
-**Jump to:** [Gauntlet Loop](#gauntlet-loop) · [Kraken](#kraken) ·
+**Jump to:** [Hill Climb Loop](#hill-climb-loop) · [Kraken](#kraken) ·
 [Token economy](#token-economy) · [Writing](#writing) · [Creative](#creative) ·
 [Software development](#software-development) · [Operations](#operations) ·
 [Security](#security) · [Install](#install)
@@ -22,7 +22,7 @@ Start from what you want. The right column is the skill to call.
 
 | I want to. | Use |
 | --- | --- |
-| Push a project until it beats the best thing in its genre | a Gauntlet Loop: [gaunt-lite-loop](./meta/gauntlet/gaunt-lite-loop/), [juice-mode](./meta/gauntlet/juice-mode/) or [john-wick](./meta/gauntlet/john-wick/) |
+| Climb an existing build until its score reaches a fixed reference | a Hill Climb Loop: [hillclimb-lite-loop](./meta/hillclimb/hillclimb-lite-loop/), [juice-mode](./meta/hillclimb/juice-mode/) or [john-wick](./meta/hillclimb/john-wick/) |
 | Give an agent one engineering method for a whole task | [kraken-engineer](./harness/kraken-skill/kraken-engineer/) |
 | Plan, search, research or design with one discipline | a [Kraken specialist](#kraken) |
 | Turn a raw brief into a build-grade prompt | [kraken-prompt-gauntlet](./harness/kraken-skill/kraken-prompt-gauntlet/) |
@@ -36,23 +36,25 @@ Start from what you want. The right column is the skill to call.
 | Run many workers and wake the main session once | [swarm-king](./meta/swarm-king/) |
 | Scan for security issues with deepsec | [deepsec-luna](./security/deepsec-luna/), [deepsec-orchestrator](./security/deepsec-orchestrator/) or a [deepsec variant](#security) |
 
-## Gauntlet Loop
+## Hill Climb Loop
 
-**Your build versus the best thing in its genre.** A blind critic compares
-them. The biggest gap gets fixed. Repeat until yours wins.
+**Your build, scored against a reference.** A fresh agent audits it every
+round. Change one lever. Keep the win or revert. Climb until the score reaches
+the reference.
 
-Before the loop starts, the skill reads every backlog prompt you ever wrote
-about the project, finds what you actually want, picks a real bar to beat, and
-writes the loop prompt in your voice. You get a usable build early, and your
-notes steer the next round. [How it all fits together →](./meta/gauntlet/README.md)
+Before the climb starts, the skill reads the existing build and every backlog
+prompt you wrote about the project, fixes the target and freeze line, picks a
+reference and rubric, pins fixed fixtures, and writes the loop prompt in your
+voice. You get a usable build early, and your notes steer the next round.
+[How it all fits together →](./meta/hillclimb/README.md)
 
 Same loop, three budgets. Pick by wallet:
 
 | Skill | Budget | How it runs |
 | --- | --- | --- |
-| 🪫 [gaunt-lite-loop](./meta/gauntlet/gaunt-lite-loop/) | Low limits | One agent, no subagents. Cleared-context critique, script-shuffled blind pairs, measurements first. |
-| 🧃 [juice-mode](./meta/gauntlet/juice-mode/) | No limits | Departments of subagents, an independent critic bureau with mixed-model panels, QA, and ultra or persistent mode. Chat, we're going in. |
-| 🐕 [john-wick](./meta/gauntlet/john-wick/) | Cheap subagents | Cheap models (OpenCode with DeepSeek, free tiers) do the mechanical work. The main model keeps art, animation, UI, effects, physics and every taste verdict. |
+| 🪫 [hillclimb-lite-loop](./meta/hillclimb/hillclimb-lite-loop/) | Low limits | One agent, no subagents. A fresh pass from cleared context every round, fixed fixtures, scripted scoring, measurements first. |
+| 🧃 [juice-mode](./meta/hillclimb/juice-mode/) | No limits | Parallel subagents in worktrees, independent fresh scorer panels, QA, and ultra or persistent mode. Chat, we're going in. |
+| 🐕 [john-wick](./meta/hillclimb/john-wick/) | Cheap subagents | Cheap models (OpenCode with DeepSeek, free tiers) run fixtures and mechanical work. The main model keeps art, animation, UI, effects, physics, the one lever and every fresh audit score. |
 
 ## Kraken
 
@@ -147,7 +149,7 @@ Without the CLI, link or copy a skill folder into your harness's skills
 folder:
 
 ```bash
-ln -s "$PWD/meta/gauntlet/juice-mode" ~/.claude/skills/juice-mode
+ln -s "$PWD/meta/hillclimb/juice-mode" ~/.claude/skills/juice-mode
 ```
 
 ## Layout
