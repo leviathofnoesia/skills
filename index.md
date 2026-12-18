@@ -91,29 +91,29 @@
 |Measure: ```powershell
 |FULL: ./meta/game-mode/SKILL.md
 
-[gaunt-lite-loop Skill]|source:leviathofnoesia/skills
-|path:meta/gauntlet/gaunt-lite-loop
-|Gaunt-Lite Loop: write and run a Gauntlet Loop kit on low limits, with one agent and no subagents or ultra mode. Harvests the owner's own words into a master vision, picks one bar a critic can open, gathers verified references (uncut footage, papers, moodboards, docs) and writes the loop prompt in the owner's voice through sharpen and reframe. Works for any project. Fresh critics come from cleared context, script-shuffled blind pairs and measurements before taste. Use when the owner asks for Gaunt-Lite or the loop must run without subagents.
-|Steps: 1. **Harvest.** Read every backlog prompt, note, correction and transcript
-|What must survive the handoff: Read the final prompt as a new lead with only the kit. Could you t...
-|The kit: Put it in one folder in the project, such as `gauntlet/`.
-|FULL: ./meta/gauntlet/gaunt-lite-loop/SKILL.md
+[hillclimb-lite-loop Skill]|source:leviathofnoesia/skills
+|path:meta/hillclimb/hillclimb-lite-loop
+|Hill Climb Lite Loop: run a Hill Climb Loop on low limits with one agent and no subagents. Turns the owner's notes and current build into a target, freeze line, fixed reference score, verified references and fixed fixtures, and writes the loop prompt in the owner's voice. Each round a fresh pass from cleared context audits the build against the reference, names one dominant failure mode, changes one lever, remeasures the same fixtures and keeps or reverts. Use for Hill Climb Lite or when subagents are unavailable.
+|How a run goes: 1. **Target and freeze line.** Read the current build and every backlog prompt,
+|Kit: Put it in one folder such as `hillclimb/`. `TARGET.md` holds the target and
+|Rules that earn their place: - **Fresh auditor each round** because a builder scoring its own wor...
+|FULL: ./meta/hillclimb/hillclimb-lite-loop/SKILL.md
 
 [john-wick Skill]|source:leviathofnoesia/skills
-|path:meta/gauntlet/john-wick
-|John Wick: write and run a Gauntlet Loop kit when subagents run on cheap models (OpenCode with DeepSeek or free models, a cheap second subscription). Harvests the owner's own words into a master vision, picks one bar a critic can open, gathers verified references (uncut footage, papers, moodboards, docs) and writes the loop prompt in the owner's voice through sharpen and reframe. Works for any project. Detects the worker setup or asks for it, gives cheap workers mechanical work under tight contracts, and keeps all creative work on the main model: art, 3D models, animation, UI and UX, effects, complex physics and their verdicts. Use when the owner asks for John Wick.
-|Steps: 1. **Harvest.** Read every backlog prompt, note, correction and transcript
-|What must survive the handoff: Read the final prompt as a new lead with only the kit. Could you t...
-|The kit: Put it in one folder in the project, such as `gauntlet/`.
-|FULL: ./meta/gauntlet/john-wick/SKILL.md
+|path:meta/hillclimb/john-wick
+|Hill Climb John Wick: run a Hill Climb Loop when subagents run on cheap models (OpenCode with DeepSeek or free models, a cheap second subscription). Turns the owner's notes and current build into a target, freeze line, fixed reference score, verified references and fixed fixtures, and writes the loop prompt in the owner's voice. Delegates mechanical or context-heavy work to cheap workers when that saves cost, while the main model owns creative work, the one lever and every fresh audit score. Use when the owner asks for John Wick.
+|How a run goes: 1. **Target and freeze line.** Read the current build and every backlog prompt,
+|Kit: Put it in one folder such as `hillclimb/`. `TARGET.md` holds the target and
+|Rules that earn their place: - **A fresh auditor each round** because a builder scoring its own w...
+|FULL: ./meta/hillclimb/john-wick/SKILL.md
 
 [juice-mode Skill]|source:leviathofnoesia/skills
-|path:meta/gauntlet/juice-mode
-|Juice-Mode: write and run a Gauntlet Loop kit as a swarm. Harvests the owner's own words into a master vision, picks one bar a critic can open, gathers verified references (uncut footage, papers, moodboards, docs) and writes the loop prompt in the owner's voice through sharpen and reframe. Works for any project. The loop runs as departments of subagents with an independent critic bureau, mixed-model blind panels, QA, and the harness's ultra or persistent mode (Claude Code ultracode and /loop, Codex ultra or persistent effort, T3 delegate_task). Use when the owner asks for Juice-Mode.
-|Steps: 1. **Harvest.** Read every backlog prompt, note, correction and transcript
-|What must survive the handoff: Read the final prompt as a new lead with only the kit. Could you t...
-|The kit: Put it in one folder in the project, such as `gauntlet/`.
-|FULL: ./meta/gauntlet/juice-mode/SKILL.md
+|path:meta/hillclimb/juice-mode
+|Hill Climb Juice-Mode: run a Hill Climb Loop as a swarm when limits and harness fan-out are large. Turns the owner's notes and current build into a target, freeze line, fixed reference score, verified references and fixed fixtures, and writes the loop prompt in the owner's voice. Parallel builders, fresh multi-model scorer panels and QA report to the lead; each round the panels audit the build against the reference, the swarm changes one lever, remeasures the same fixtures and keeps or reverts. Use when the owner asks for Juice-Mode or a swarm.
+|How a run goes: 1. **Target and freeze line.** Read the current build and every backlog prompt,
+|Kit: Put it in one folder such as `hillclimb/`. `TARGET.md` holds the target and
+|Rules that earn their place: - **A fresh scorer every round** because a builder scoring its own w...
+|FULL: ./meta/hillclimb/juice-mode/SKILL.md
 
 [kraken-abyssal Skill]|source:leviathofnoesia/skills
 |path:harness/kraken-skill/kraken-abyssal
