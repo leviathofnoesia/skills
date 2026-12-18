@@ -38,36 +38,40 @@ User  <->  Main session  ->  Orchestrator  ->  Workers (builders, reviewers)
 
 Pass the named skill, original request, relevant history and any existing
 kit to the orchestrator. Preserve its role limits and definition of done.
-With John Wick, the strong orchestrator owns architecture, creative work,
-UX, integration and final judgment. Workers only handle mechanical tasks.
-Green checks alone cannot end the loop. Relay the first usable slice as a
-deliverable and forward owner corrections to the same orchestrator.
+With John Wick, the strong orchestrator owns the target, freeze line,
+reference, one-lever choice, architecture, creative work, UX, integration and
+final keep/revert judgment. Workers only handle mechanical tasks and fixed
+fixtures. Green checks alone cannot end the climb. Relay the first usable
+build as a deliverable and forward owner corrections to the same orchestrator.
 
 ## Creative work
 
 Put these requirements in the orchestrator's brief. With John Wick, include
 its complete loop verbatim, even when the orchestrator can open the skill.
 
-- Preserve the owner's full intended experience, decisions and limits. A
-  reported flaw gives you a regression case. It narrows the goal only if
-  the owner says so.
-- Before counting rounds, open or assemble the full vision, walkthrough,
-  verified external reference pack and matching instructions for each key
+- Preserve the owner's full intended experience, decisions, freeze line and
+  limits. A reported flaw gives you a regression case. It narrows the target
+  only if the owner says so.
+- Before counting rounds, open or assemble the target, walkthrough, fixed
+  score rubric, verified external references and fixed fixtures for each key
   moment. Pass the material or accessible paths. Check coverage on resume.
-- Every round, have an independent critic use the integrated result cold,
-  challenge its weakest path and compare each required moment and the whole
-  journey against the references under matched conditions. For games, require
-  repeated playthroughs with separate verdicts. Feature milestones do not count.
-- Require a reason to prefer the result at each comparison. Record the
-  evidence, verdicts and strongest objection per round. Fix the biggest gap
-  and repeat the whole review after changes. Self-review cannot sign off.
-- Track attempts separately from accepted outcomes. Research, setup and
-  isolated measurements do not count as implementation rounds. Reopen
-  rejected outcomes when the owner reports a failure, and carry them
-  through every handoff until replayed. Never inherit a prior run's cap.
+- Every round, have a fresh independent auditor use the integrated result cold,
+  read its traces, score it against the reference on the fixed rubric, challenge
+  its weakest path and compare each required moment and the whole journey under
+  matched conditions. For games, require repeated playthroughs with separate
+  verdicts. Feature milestones do not count.
+- Require a per-axis and overall score delta and a reason at each comparison.
+  Record the evidence, traces, score, keep/revert verdict and strongest
+  objection per round. Change one lever for the single dominant failure mode,
+  remeasure the same fixtures and repeat the full review after changes.
+  Self-review cannot sign off. Never weaken a gate or move the rubric.
+- Track attempts separately from keeps. Research, setup and isolated
+  measurements do not count as implementation rounds. Reopen rejected results
+  when the owner reports a failure, and carry them through every handoff until
+  replayed. Never inherit a prior run's cap.
 - The main session checks the returned evidence against the original brief.
   Send omissions back to the same orchestrator. At a stop limit or blocked
-  review, report what remains unproved. Never turn that stop into a win.
+  review, report what remains unproved. Never turn that stop into a keep.
 
 ## Steps
 

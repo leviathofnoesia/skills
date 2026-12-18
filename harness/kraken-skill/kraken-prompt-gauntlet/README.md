@@ -3,8 +3,9 @@
 **Your paragraph goes in. A spec a builder can run without asking a single
 question comes out.**
 
-The artifact in the ring is the prompt itself. A harsh blind critic scores it,
-names the one biggest gap, and the prompt gets rebuilt until it wins.
+The artifact in the ring is the prompt itself. A fresh agent scores it against
+a fixed reference, names the one biggest gap, and the prompt gets rebuilt one
+lever at a time until its score reaches the reference.
 
 ## Use it when
 
@@ -52,6 +53,6 @@ npx skills add https://github.com/leviathofnoesia/skills --skill kraken-prompt-g
 
 - [kraken-cartographer](../kraken-cartographer/) for the planning moves it
   borrows.
-- The [Gauntlet Loop](../../../meta/gauntlet/) for the full build loop this is
-  based on.
+- The [Hill Climb Loop](../../../meta/hillclimb/) for the full climb loop this
+  is based on.
 - [SKILL.md](./SKILL.md) · [human.md](./human.md)

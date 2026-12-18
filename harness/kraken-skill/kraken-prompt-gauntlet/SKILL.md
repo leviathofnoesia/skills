@@ -13,9 +13,10 @@ metadata:
 # kraken-prompt-gauntlet
 
 Upgrade a raw user brief/prompt into a build-grade prompt (spec) using the
-Gauntlet Loop (`meta/gauntlet/`) composed with kraken-cartographer planning.
-The artifact under iteration is the PROMPT itself; the bar is buildability
-(completeness, specificity, executability, coherence, low ambiguity).
+Hill Climb Loop (`meta/hillclimb/`) composed with kraken-cartographer planning.
+The artifact under iteration is the PROMPT itself; the fixed reference score
+is buildability (completeness, specificity, executability, coherence, low
+ambiguity).
 
 ## When to Use
 - User asks to "upgrade/overhaul this prompt", "make this brief build-ready",
