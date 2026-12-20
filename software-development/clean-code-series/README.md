@@ -33,19 +33,8 @@ it says so instead of forcing the book.
 This skill has `disable-model-invocation: true`. The agent will not load it on
 its own. Ask for it: "use clean-code-series".
 
-## Measured
-
-With/without A/B on a clean base agent: **0.47 → 0.80 (+0.33)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill clean-code-series
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the process and the core mental models.
 - [references/](./references/): one file per book.
-- [human.md](./human.md): the human guide and the benchmark.
+- [human.md](./human.md): the human guide.

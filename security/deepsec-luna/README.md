@@ -25,17 +25,6 @@ pnpm deepsec revalidate --model gpt-5.6-luna
 - You run deepsec and want Luna. You say "Luna", "5.6-luna" or
   "gpt-5.6-luna".
 
-## Measured
-
-With/without A/B on a clean base agent: **0.24 → 0.86 (+0.62)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill deepsec-luna
-```
-
 ## Related
 
 - [deepsec-codex-luna](../deepsec-codex-luna/): deepsec plus Codex Security,

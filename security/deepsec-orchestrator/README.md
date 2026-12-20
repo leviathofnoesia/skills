@@ -57,21 +57,10 @@ No target, sets, judge or policy? It does not start.
 A progress file tracks every pass: set, tool, findings, verdict, applied,
 round.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.41 → 0.98 (+0.57)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill deepsec-orchestrator
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): config, graph, judge, apply rules and stop rules.
 - [references/graph.md](./references/graph.md): every node and edge.
 - [references/judge-prompt.md](./references/judge-prompt.md): the judge's
   prompt template.
-- [human.md](./human.md): the human guide and the benchmark.
+- [human.md](./human.md): the human guide.

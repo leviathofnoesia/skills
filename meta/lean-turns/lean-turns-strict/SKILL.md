@@ -7,9 +7,11 @@ description: "Ultra-lean turns: summary-only until the final deliverable."
 
 The strict variant of lean-turns. Same goal — spend intermediate turns like
 tokens, the final turn like prose — but taken to its limit: **the user sees
-exactly one token per intermediate turn.** All substance (paths, errors,
-decisions, risks, findings, and the agent's full reasoning) is retained
-internally and emitted only in the final deliverable turn.
+exactly one token per intermediate turn during routine work.** All substance
+(paths, errors, decisions, risks, findings, and the agent's full reasoning) is
+collected during the run and emitted in the final deliverable turn. Failures,
+blockers, and anything that needs a decision are raised immediately; they are
+never hidden.
 
 Crucially, strict mode changes **output**, not **understanding**. The agent
 reasons, explores, calls tools, and verifies exactly as it otherwise would;
@@ -31,6 +33,8 @@ Skip suppression (emit a full turn) when:
 
 - The reply is a single turn with no tool calls — it **is** the deliverable.
 - The user asks for a full reasoning trace or "show every step".
+- A check fails, a blocker or risk appears, or the user must decide or approve
+  something — report it immediately.
 - An active skill requires immediate disclosure (e.g. a security stop or audit
   trace) for the section in question — that requirement wins over one-token
   suppression for the traced section.
@@ -41,10 +45,12 @@ Skip suppression (emit a full turn) when:
    token; nothing else reaches the user.
 2. **Agent understanding intact** — internal reasoning is never reduced; only
    output is suppressed.
-3. **Deferred disclosure** — every path, error, decision, and risk is held and
-   emitted in the final turn, verbatim where required.
+3. **Deferred routine progress** — paths, decisions, and findings are collected
+   during the run and reported in the final turn, verbatim where required.
+   Failures, blockers, and risks are raised as soon as they appear.
 4. **Safety outranks suppression** — a hard mandate to disclose forces a full
-   turn; strict mode never licenses hiding a mandated fact mid-run.
+   turn; strict mode never conceals an error, risk, refusal, or required
+   disclosure.
 5. **Final turn full prose** — identical to lean-turns: full, readable,
    structured as any active specialist skill requires.
 
@@ -81,8 +87,8 @@ notes — are deliverables: full prose, never compressed.
 ## Precedence
 
 - **Hard constraints of any active skill win.** lean-turns-strict never
-  licenses skipping a safety rule, hiding an error a mandate requires
-  disclosing, or breaking a mandated output format to save tokens.
+  licenses skipping a safety rule, concealing an error or risk, or breaking a
+  mandated output format to save tokens.
 - **Structure/transparency skills:** if a skill mandates a visible section
   mid-run, that requirement wins over one-token suppression for the traced
   section.

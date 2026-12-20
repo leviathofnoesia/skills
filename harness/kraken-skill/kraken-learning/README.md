@@ -22,17 +22,6 @@ No database needed. A notes file or a memory tool is enough.
 
 - A non-trivial task just finished and something in it was not obvious.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.67 → 1.00 (+0.33)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-learning
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/). It is the "Act" step

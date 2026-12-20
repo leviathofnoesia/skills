@@ -21,20 +21,6 @@ findings with absolute paths and a "did we miss anything?" checklist.
 - The search spans several modules or several angles.
 - A missed call site would hurt: a rename, a security fix, a deprecation.
 
-## Honest result
-
-With/without A/B on a clean base agent: **0.87 → 0.87 (+0.00)**. On that
-benchmark the base agent already searched well, so the skill added nothing.
-It is built for big, multi-module hunts where one missed match matters, and
-the benchmark did not test that case.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-nautilus
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/).

@@ -81,29 +81,6 @@ and risks. Paths, errors, and identifiers appear verbatim. Written artifacts
   turn, verbatim where required.
 - **suppression** — collapsing visible output, not understanding.
 
-## Measured impact
-
-We ran a with/without benchmark. A clean base agent got the task. The base
-agent has no skills and no tools. The same agent then got the task with this
-skill's documentation. A deterministic rubric scored each answer. We ran each
-arm three times.
-
-| Arm | Score |
-|---|---|
-| Without skill | 0.50 |
-| With skill | **0.42** (−0.08) |
-
-![Benchmark: with vs without skill](./assets/bench.svg)
-
-This result is negative, and that is honest. The benchmark task did not bind
-to the skill's specific rules — the rubric rewarded detail the strict mode
-defers by design, so the with-skill arm scored lower on that task. The
-token saving is the point of the skill; the rubric did not measure it.
-
-Method: SkillsBench-style A/B. The model is upstage/solar-pro4:free. The rubric and the
-runner stay internal. Any clean base agent with the same prompts can
-reproduce these results.
-
 ## See also
 
 - `lean-turns` — the base skill: lean intermediate turns, full final turn.

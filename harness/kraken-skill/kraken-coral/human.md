@@ -36,21 +36,3 @@ flowchart LR
     B --> C[Polish: micro-interactions, 60fps performance]
     C --> D[Output: design report + accessibility checks]
 ```
-
-## Measured impact
-
-We ran a with/without benchmark. A clean base agent got the task. The base
-agent has no skills and no tools. The same agent then got the task with this
-skill's documentation. A deterministic rubric scored each answer. We ran each
-arm three times.
-
-| Arm | Score |
-|---|---|
-| Without skill | 0.75 |
-| With skill | **0.92** (+0.17) |
-
-![Benchmark: with vs without skill](./assets/bench.svg)
-
-Method: SkillsBench-style A/B. The model is upstage/solar-pro4:free. The rubric and the
-runner stay internal. Any clean base agent with the same prompts can
-reproduce these results.

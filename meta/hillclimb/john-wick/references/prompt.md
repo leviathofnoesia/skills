@@ -67,7 +67,7 @@ single dominant failure mode and name how a builder could raise the score
 without improving the build. Keep builder notes and prior verdicts out of
 review. Calibrate on prior failures where available.
 
-Change one lever: the smallest change in the build or harness that targets
+Change one lever: the smallest change in the build that targets
 that failure mode. State the hypothesis: if we X, score Y should move because
 Z. Change nothing else. Rerun the same fixtures and all saved regression
 locks. Hire a fresh auditor to score again, blind where possible, with the

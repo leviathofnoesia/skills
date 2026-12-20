@@ -62,24 +62,6 @@ def reassemble(frames):
     return b"".join(c[1] for c in chunks)
 
 
-def resolve_input(path):
-    """Map harness URIs (local://, etc.) to a real filesystem path. Harness
-    tools auto-resolve these, but open() needs a real path. Falls back to the
-    path as-is if no mapping applies."""
-    if "://" not in path:
-        return path
-    scheme, _, name = path.partition("://")
-    name = name.lstrip("/")
-    if scheme == "local":
-        root = os.path.join(os.path.expanduser("~"), ".omp", "agent", "sessions")
-        if os.path.isdir(root):
-            for session in sorted(os.listdir(root), reverse=True):
-                cand = os.path.join(root, session, "local", name)
-                if os.path.isfile(cand):
-                    return cand
-    return path
-
-
 def main():
     parser = argparse.ArgumentParser(description="Encode text as QR codes.")
     parser.add_argument("input", nargs="?", default="-",
@@ -91,7 +73,7 @@ def main():
     if args.input == "-" or args.input == "":
         text = sys.stdin.read()
     else:
-        with open(resolve_input(args.input), "r", encoding="utf-8", errors="replace") as f:
+        with open(args.input, "r", encoding="utf-8", errors="replace") as f:
             text = f.read()
 
     if not text.strip():

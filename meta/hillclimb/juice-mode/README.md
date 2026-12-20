@@ -30,12 +30,12 @@ warned. D:
 
 ## Stream schedule
 
-It runs in the harness's strongest persistent mode, and it does not stop to
-read chat:
+It runs in the strongest effort mode you have already enabled, and it does not
+stop to read chat unless you ask for status or a stop:
 
 | Harness | Setting |
 | --- | --- |
-| Claude Code | ultracode plus a self-paced `/loop` |
+| Claude Code | ultracode with background agents |
 | Codex | `ultra` or `persistent` effort |
 | T3 Code | `delegate_task` |
 
@@ -84,12 +84,6 @@ Not on a timer. Not on vibes. Not when it gets bored. It does not get bored.
 scorers are fresh, blind, swapped, mixed-family panels on a fixed rubric, and
 every score needs matched fixtures and a trace. GIGACHAD standards. Clueless
 scorers get benched.
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill juice-mode
-```
 
 ## What's inside
 

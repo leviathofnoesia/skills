@@ -33,20 +33,9 @@ Before `git branch -D`, it checks that the work survives elsewhere, including
 squash and rebase merges that leave the branch tip out of the target's
 history.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.27 → 0.47 (+0.20)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-git-verify
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the checklist and the failure story.
 - [references/repo-ambiguity-cheatsheet.md](./references/repo-ambiguity-cheatsheet.md):
   the one-page version.
-- [human.md](./human.md): the human guide and the benchmark.
+- [human.md](./human.md): the human guide.

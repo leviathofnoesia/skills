@@ -36,17 +36,6 @@ gets it as `--knowledge-base`, so both scanners start from the same picture.
 - Codex Security auth: `npx @openai/codex-security login`, or
   `OPENAI_API_KEY` / `CODEX_API_KEY`.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.53 → 0.80 (+0.27)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill deepsec-codex-luna
-```
-
 ## Related
 
 - [deepsec-luna](../deepsec-luna/): deepsec alone, on Luna.

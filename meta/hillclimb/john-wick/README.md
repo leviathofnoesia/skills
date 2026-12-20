@@ -44,12 +44,6 @@ CLI just to probe it. If it still can't tell, it asks three questions in one
 message: which workers, how many at once, and what you don't trust them with.
 Your answer goes at the top of the progress page as the worker roster.
 
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill john-wick
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the steps, the kit, the gates, the work split, and

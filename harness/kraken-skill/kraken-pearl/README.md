@@ -29,17 +29,6 @@ what is unclear.
 - Extract everything, even the parts that look irrelevant.
 - Say where content is partial or unreadable, and state a confidence level.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.56 → 0.94 (+0.39)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-pearl
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/).

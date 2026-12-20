@@ -20,20 +20,6 @@ code example before it ships.
    runnable examples that show success *and* failure.
 4. **Check it.** Examples tested, signatures match the code, cross-links work.
 
-## Honest result
-
-With/without A/B on a clean base agent: **0.50 → 0.44 (−0.06)**. The base
-model already wrote solid docs for the tested prompt, so the skill's
-structure added no score there. We publish the number anyway. Use it for the
-structure and the checklist, and judge the result yourself.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-siren
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/). For controlled

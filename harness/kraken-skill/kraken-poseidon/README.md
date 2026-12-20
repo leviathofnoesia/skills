@@ -26,17 +26,6 @@ the agent ask, on paper, before it plans.
 The rule: uncertainty stays uncertainty. Poseidon writes down what it does not
 know instead of guessing.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.19 → 0.81 (+0.62)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-poseidon
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/) (the process). Its

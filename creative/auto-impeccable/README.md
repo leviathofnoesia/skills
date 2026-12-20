@@ -63,21 +63,10 @@ scope you set.
 The impeccable skill, installed where
 your harness loads skills. Load both.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.17 → 0.73 (+0.57)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill auto-impeccable
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the 23-command table, the state machine and the exit
   rules.
 - [references/tell-sweep.md](./references/tell-sweep.md): the ten tells and
   the core-rules floor.
-- [human.md](./human.md): the human guide and the benchmark.
+- [human.md](./human.md): the human guide.

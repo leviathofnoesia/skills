@@ -30,17 +30,6 @@ flowchart TD
 Every finding lands in one of three buckets. Empty buckets are named as
 empty, so you know they were checked.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.27 → 0.57 (+0.30)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill deepsec-codex-v4-pro
-```
-
 ## Related
 
 - [deepsec-codex-v4-flash](../deepsec-codex-v4-flash/): the same dual scan on

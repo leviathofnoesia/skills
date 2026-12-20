@@ -23,17 +23,6 @@ does not touch data fetching, state or business logic.
 The report lists every file changed, the tokens used, the breakpoints, and the
 contrast level (AA or AAA).
 
-## Measured
-
-With/without A/B on a clean base agent: **0.75 → 0.92 (+0.17)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-coral
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/). For a full design

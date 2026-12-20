@@ -31,17 +31,6 @@ hard, countable gates. It returns a verdict, not a vibe.
 4. **Verdict.** `APPROVED`, `REJECTED` or `CONDITIONAL`, with must-fix and
    should-fix lists.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.57 → 1.00 (+0.43)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-scylla
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/). It audits what
