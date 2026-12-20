@@ -38,17 +38,6 @@ CHECK: time_used <= time_limit AND cost_used <= budget → true
 If that line is `false`, the plan does not ship. It also never says "optimal".
 It says "best found after 5 seeds and local search".
 
-## Measured
-
-With/without A/B on a clean base agent: **0.56 → 0.67 (+0.11)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-cartographer
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/). Pair it with

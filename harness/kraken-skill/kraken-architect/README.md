@@ -25,17 +25,6 @@ simpler one wins.
 - You inherited a codebase and want to know where the bodies are buried:
   god modules, circular deps, shotgun surgery.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.33 → 0.67 (+0.33)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-architect
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/).

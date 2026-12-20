@@ -3,9 +3,10 @@
 **A whole swarm works. You hear one voice, once.**
 
 Multi-agent runs are noisy: progress pings, worker chatter, reviewer
-back-and-forth. Swarm King hides all of it. One orchestrator runs the workers
-in the background. The main session stays quiet and speaks only to ask you
-something only you can answer, or to hand you the final report.
+back-and-forth. Swarm King keeps all of it out of your chat. One orchestrator
+runs the workers in the background and logs their activity. The main session
+answers any status question, speaks up when only you can answer something, and
+hands you the final report, including failures and open items.
 
 ## Say it
 
@@ -57,12 +58,6 @@ Skip it for one-pass work. A single agent is cheaper there.
   (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`, default 3).
 - **Flat:** no nesting? The main session plays orchestrator, runs workers in
   the background, and still stays quiet until the one wake-up.
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill swarm-king
-```
 
 ## What's inside
 

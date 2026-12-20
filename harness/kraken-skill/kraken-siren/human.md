@@ -90,29 +90,6 @@ Before the task is done:
 - **runnable example** — code a reader can copy, run, and see work.
 - **quality checklist** — the five boxes ticked before completion.
 
-## Measured impact
-
-We ran a with/without benchmark. A clean base agent got the task. The base
-agent has no skills and no tools. The same agent then got the task with this
-skill's documentation. A deterministic rubric scored each answer. We ran each
-arm three times.
-
-| Arm | Score |
-|---|---|
-| Without skill | 0.50 |
-| With skill | **0.44** (−0.06) |
-
-![Benchmark: with vs without skill](./assets/bench.svg)
-
-This result is negative, and that is honest. The benchmark task did not bind
-to the skill's specific rules — the base model already writes solid
-documentation for the tested prompt, so the skill's structure added no
-measurable score on that task.
-
-Method: SkillsBench-style A/B. The model is upstage/solar-pro4:free. The rubric and the
-runner stay internal. Any clean base agent with the same prompts can
-reproduce these results.
-
 ## See also
 
 - `kraken-engineer` — the process overlay this skill composes with.

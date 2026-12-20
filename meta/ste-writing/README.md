@@ -50,21 +50,10 @@ It checks structure only. It cannot check the ~900-word approved dictionary,
 which is copyrighted and not shipped here. Get the free official spec (Issue 9,
 January 2025) from [asd-ste100.org](https://www.asd-ste100.org) for that.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.57 → 0.86 (+0.29)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill ste-writing
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the rules and the 10-step procedure.
 - [scripts/ste_check.py](./scripts/ste_check.py): the structural linter.
 - [references/ste-spec.md](./references/ste-spec.md): sourced notes on the
   spec.
-- [human.md](./human.md): the human guide and the benchmark.
+- [human.md](./human.md): the human guide.

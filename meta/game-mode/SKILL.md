@@ -33,7 +33,11 @@ parent: the agent session, terminal, or dev server that started it is gone.
 - **User apps need a yes.** Browsers, chat, memory apps, and editors the user
   opened are not leftovers, even when they are large. List them as optional.
 - **Leave system and game services alone**: `svchost`, antivirus, GPU drivers,
-  game launchers, anti-cheat.
+  game launchers, anti-cheat. Never install or edit services, startup entries,
+  scheduled tasks, or system settings.
+- **Ask before stopping.** Show each candidate with PID, command line, and RAM.
+  Stop only after the user confirms, or when a process is provably orphaned and
+  clearly a dev server.
 
 ## Measure
 
@@ -73,7 +77,9 @@ started from a temp folder.
 ## Stop and Report
 
 ```powershell
-foreach ($id in $ids) { Stop-Process -Id $id -Force }
+# Stop each approved PID gracefully first; use -Force only if a normal stop
+# fails and the user agrees.
+foreach ($id in $ids) { Stop-Process -Id $id }
 ```
 
 Measure again, then report: stopped processes with their RAM, the free RAM

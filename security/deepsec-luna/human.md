@@ -73,24 +73,6 @@ Every AI deepsec command in the turn includes `--model gpt-5.6-luna` and no
 - **AI command** — `process`, `revalidate`, `triage` (including under
   `sandbox`).
 
-## Measured impact
-
-We ran a with/without benchmark. A clean base agent got the task. The base
-agent has no skills and no tools. The same agent then got the task with this
-skill's documentation. A deterministic rubric scored each answer. We ran each
-arm three times.
-
-| Arm | Score |
-|---|---|
-| Without skill | 0.24 |
-| With skill | **0.86** (+0.62) |
-
-![Benchmark: with vs without skill](./assets/bench.svg)
-
-Method: SkillsBench-style A/B. The model is upstage/solar-pro4:free. The rubric and the
-runner stay internal. Any clean base agent with the same prompts can
-reproduce these results.
-
 ## See also
 
 - `deepsec-codex-luna` — adds the Codex Security scanner, also on Luna.

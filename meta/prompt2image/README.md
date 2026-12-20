@@ -52,17 +52,6 @@ python3 -c "import PIL" 2>/dev/null || pip install Pillow --break-system-package
   warning.
 - Invalid UTF-8 is read with replacement characters, not a crash.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.22 → 0.72 (+0.50)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill prompt2image
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md) · [scripts/prompt2image.py](./scripts/prompt2image.py)

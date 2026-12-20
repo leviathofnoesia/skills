@@ -6,7 +6,7 @@ author: Leviath
 license: MIT
 metadata:
   hermes:
-    tags: [filesystem, storage, cleanup, duplicates, bdu, powershell]
+    tags: [filesystem, storage, cleanup, duplicates, powershell]
 ---
 
 # File Organizer
@@ -49,39 +49,39 @@ A few things are worth fixing in advance. Everything else is judgment.
 Sizes decide the plan. Measure before proposing, and say which tool produced
 the numbers, because before/after comparisons hold only within one tool.
 
-`bdu` is the default. It counts hardlinks once, does not follow junctions, and
-runs about 8x faster than `du`.
+Use the built-in tools, so there is nothing extra to install:
 
 ```powershell
-bdu -d 1 --top 20 $root
-bdu --by-ext --top 20 $root
-bdu --json $root | ConvertFrom-Json | Select-Object total_bytes, file_count, dir_count
+Get-ChildItem -LiteralPath $root -Recurse -File -Force |
+  Sort-Object Length -Descending | Select-Object -First 20 FullName, Length
+Get-ChildItem -LiteralPath $root -Recurse -File -Force |
+  Group-Object Extension | ForEach-Object {
+    [pscustomobject]@{ Ext = $_.Name; MB = [math]::Round(($_.Group | Measure-Object Length -Sum).Sum / 1MB) }
+  } | Sort-Object MB -Descending | Select-Object -First 20
 ```
 
 ```bash
-brew install anomalyco/tap/bdu
-curl -fsSL https://blood-lang.org/install-bdu.sh | sh   # Linux
+du -sh "$root"/* | sort -rh | head -20
+du --apparent-size -sh "$root"/* | sort -rh | head -20
 ```
 
-```powershell
-irm https://blood-lang.org/install-bdu.ps1 | iex          # Windows
-```
+Traps:
 
-Fallbacks, with their traps:
-
-- `du -sh "$root"/* | sort -rh | head -20` reads disk blocks, so totals differ
-  from apparent size on sparse or compressed files. `du --apparent-size` gives
-  bytes.
+- `du` reads disk blocks, so totals differ from apparent size on sparse or
+  compressed files. `du --apparent-size` gives bytes.
 - `Get-ChildItem -Recurse | Measure-Object Length -Sum` on Windows counts
-  hardlinked content more than once, and it is slow on large trees.
+  hardlinked content more than once, and it is slow on large trees, so scope it
+  to the folder you are inspecting.
+- If `bdu` is already installed, it counts hardlinks once, does not follow
+  junctions, and is faster on large trees. Use it only when it is already on
+  the machine; do not install it from a remote script.
 
 ## What To Look At
 
 Use the distribution to pick what matters. A group with little space is not
 worth reorganizing.
 
-- Extension mix from `--by-ext`: video, installers, and archives usually carry
-  the bytes.
+- Extension mix: video, installers, and archives usually carry the bytes.
 - Age: exports, old project trees, completed work.
 - Project markers (`.git`, `package.json`, `pyproject.toml`): that folder is a
   unit, not loose files.
@@ -139,8 +139,8 @@ both.
 ## Platform Notes
 
 - Windows: `Move-Item` keeps timestamps; a cross-volume move copies and deletes.
-  Neither `Move-Item` nor `bdu` follows junctions, so targets are not counted
-  twice.
+  `Move-Item` does not follow junctions, and neither do the built-in directory
+  commands above, so targets are not counted twice.
 - Unsure about a delete? Send to the Recycle Bin instead:
 
 ```powershell

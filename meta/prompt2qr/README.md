@@ -81,17 +81,6 @@ decoder at the end of `references/decoding.md` handles this for you.
 - segno missing: prints the install command, exits 1.
 - More than 255 chunks: "too large", exits 1.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.67 → 0.93 (+0.27)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill prompt2qr
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md) · [scripts/prompt2qr.py](./scripts/prompt2qr.py) ·

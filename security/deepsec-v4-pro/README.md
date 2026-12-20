@@ -35,17 +35,6 @@ flowchart LR
 | --- | --- | --- |
 | Example ID | `deepseek-chat` | `deepseek-reasoner` |
 
-## Measured
-
-With/without A/B on a clean base agent: **0.21 → 0.58 (+0.36)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill deepsec-v4-pro
-```
-
 ## Related
 
 - [deepsec-codex-v4-pro](../deepsec-codex-v4-pro/): add Codex Security for a

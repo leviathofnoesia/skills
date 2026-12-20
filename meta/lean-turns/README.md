@@ -44,20 +44,9 @@ audit or security work that needs a full trace.
 It is an overlay, not a capability. It sits on top of other skills and never
 overrides their rules.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.00 → 0.33 (+0.33)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill lean-turns
-```
-
 ## Related
 
 - [lean-turns-strict](./lean-turns-strict/): the extreme sibling. One status
   token per in-between turn, nothing else.
 - [SKILL.md](./SKILL.md): the full dialect, precedence and anti-patterns.
-- [human.md](./human.md): the human guide and the benchmark.
+- [human.md](./human.md): the human guide.

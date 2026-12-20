@@ -38,17 +38,6 @@ lever at a time until its score reaches the reference.
 5. **Rebuild and confirm.** A second fresh critic re-derives the math. Stop on
    win or tie, never on a timer.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.72 → 0.89 (+0.17)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-prompt-gauntlet
-```
-
 ## Related
 
 - [kraken-cartographer](../kraken-cartographer/) for the planning moves it

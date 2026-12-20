@@ -53,12 +53,6 @@ The same kit as the other Hill Climb skills: `TARGET.md`, `SCORE.md`,
 the loop prompt in your voice, passed through `sharpen` and `reframe`. Then the
 climb runs, and you get a usable build early so your notes can steer it.
 
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill hillclimb-lite-loop
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the steps, the kit, the gates, and the complete hill

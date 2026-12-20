@@ -57,19 +57,8 @@ like that specialist. Each one also ships as its own skill.
 | PDFs, images, charts | `references/multimedia.md` | [kraken-pearl](../kraken-pearl/) |
 | Learning after the task | `references/learning.md` | [kraken-learning](../kraken-learning/) |
 
-## Measured
-
-With/without A/B on a clean base agent: **0.39 → 0.72 (+0.33)**.
-[Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-engineer
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the method the agent follows.
 - [references/](./references/): the eleven specialist mindsets.
-- [human.md](./human.md): the human guide and the benchmark.
+- [human.md](./human.md): the human guide.

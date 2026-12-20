@@ -17,9 +17,9 @@ all back.
 
 ## How it works
 
-1. **Measure.** [`bdu`](https://blood-lang.org) by default: it counts hardlinks
-   once, skips junctions, and runs about 8× faster than `du`. Same tool, same
-   path, before and after.
+1. **Measure.** Built-in `du` or PowerShell commands, so nothing extra is
+   installed. `bdu` is an optional fallback only if it is already present.
+   Same tool, same path, before and after.
 2. **Look.** Extension mix, age, project folders (they move as one unit),
    duplicates, and orphaned caches.
 3. **Find duplicates the cheap way.** Group by size, then hash only the groups
@@ -40,12 +40,6 @@ all back.
 - **Hands off** `.git`, `node_modules`, lockfiles, dotfiles and databases,
   unless you ask.
 - **Not sure? Recycle Bin**, not a hard delete.
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill file-organizer
-```
 
 ## What's inside
 

@@ -101,30 +101,6 @@ def build_image(text, width, fontsize):
     return img
 
 
-def resolve_input(path):
-    """Map harness URIs (local://, artifact://, agent://, etc.) to a real
-    filesystem path. Harness tools auto-resolve these, but open() needs a real
-    path. Falls back to the path as-is if no mapping applies."""
-    if "://" not in path:
-        return path
-    scheme, _, name = path.partition("://")
-    name = name.lstrip("/")
-    if scheme == "local":
-        # Search harness session local/ dirs for the named file.
-        roots = [
-            os.path.join(os.path.expanduser("~"), ".omp", "agent", "sessions"),
-        ]
-        for root in roots:
-            if not os.path.isdir(root):
-                continue
-            for session in sorted(os.listdir(root), reverse=True):
-                cand = os.path.join(root, session, "local", name)
-                if os.path.isfile(cand):
-                    return cand
-    # Unknown scheme or not found: return original and let open() report it.
-    return path
-
-
 def main():
     parser = argparse.ArgumentParser(description="Render text as a PNG.")
     parser.add_argument("input", nargs="?", default="-",
@@ -140,7 +116,8 @@ def main():
     if args.input == "-" or args.input == "":
         text = sys.stdin.read()
     else:
-        text = open(resolve_input(args.input), "r", encoding="utf-8", errors="replace").read()
+        with open(args.input, "r", encoding="utf-8", errors="replace") as f:
+            text = f.read()
     if not text.strip():
         sys.stderr.write("No input\n")
         return 1

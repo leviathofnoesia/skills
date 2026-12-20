@@ -37,17 +37,6 @@ flowchart LR
 Plans get a cap too: no implementation step above 3 on a 1–10 complexity
 scale. Bigger steps get split.
 
-## Measured
-
-With/without A/B on a clean base agent: **0.17 → 0.88 (+0.71)**. The biggest
-jump in the Kraken family. [Method and chart →](./human.md)
-
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill kraken-blitzkrieg-tdd
-```
-
 ## Part of the Kraken family
 
 Load it next to [kraken-engineer](../kraken-engineer/).

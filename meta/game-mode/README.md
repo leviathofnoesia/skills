@@ -40,12 +40,6 @@ WSL and Docker VMs and old dev-server ports are worth a look too, after a yes.
 
 Windows, PowerShell.
 
-## Install
-
-```bash
-npx skills add https://github.com/leviathofnoesia/skills --skill game-mode
-```
-
 ## What's inside
 
 - [SKILL.md](./SKILL.md): the measure, find, stop and report commands.
